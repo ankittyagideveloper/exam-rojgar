@@ -744,6 +744,31 @@ export const freeTestsData = {
         },
       },
     },
+    "full-length-test": {
+      id: "full-length-test",
+      image: "/rrb-ntpc.webp",
+      alt: "RRB NTPC Full Length Test",
+      title: "Full Length Test (FLT)",
+      name: "Full Length Test",
+      slug: "full-length-test",
+      description: "Full length mock tests for RRB NTPC exam preparation",
+      tests: [
+        {
+          id: "rrb-ntpc-exam-full-test-1-mock-test",
+          image: "/rrb-ntpc.webp",
+          alt: "RRB NTPC Exam Full Test 1",
+          title: "RRB NTP Exam Full Test 1",
+          name: "RRB NTPC Exam Full Test 1",
+          difficulty: "Hard",
+          languages: ["English", "Hindi"],
+          questions: "100",
+          marks: "100",
+          duration: "80",
+          isSpecialMock: true,
+          route: "/free-mock-test/rrb-ntpc-exam-full-test-1",
+        },
+      ],
+    },
   },
 };
 

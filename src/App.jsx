@@ -521,7 +521,7 @@ const router = createBrowserRouter([
       { path: "nervous-endocrine-systems-test-1", element: <NervousEndocrineSystemsTest1MockTestPage /> },
 
       { path: "vitamins-minerals-human-diseases-test-1", element: <VitaminsMineralsHumanDiseasesTest1MockTestPage /> },
-    
+
       { path: "rrb-ntpc-exam-full-test-1", element: <RrbNtpcExamFullTest1MockTestPage /> },
     ],
   },
@@ -566,6 +566,8 @@ const router = createBrowserRouter([
       { path: "nervous-endocrine-systems-test-1", element: <NervousEndocrineSystemsTest1MockTestPage /> },
 
       { path: "vitamins-minerals-human-diseases-test-1", element: <VitaminsMineralsHumanDiseasesTest1MockTestPage /> },
+
+      { path: "rrb-ntpc-exam-full-test-1", element: <RrbNtpcExamFullTest1MockTestPage /> },
     ],
   },
   {
