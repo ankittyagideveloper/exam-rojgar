@@ -98,14 +98,18 @@ registerRoute(
 );
 
 // When registerType is "prompt", the new SW waits in the "installed" state.
-// UpdateToast calls updateServiceWorker(true) which posts SKIP_WAITING here,
-// then skipWaiting() activates the SW and clientsClaim() takes control of all
-// open tabs. clientsClaim() must run AFTER skipWaiting() so it only claims
-// clients when the user explicitly approved the update — calling it
-// unconditionally at module scope would bypass the "prompt" gate.
+// UpdateToast calls updateServiceWorker(true) which posts SKIP_WAITING here;
+// skipWaiting() then activates the SW immediately.
+// clientsClaim() only registers an "activate" listener, and listeners must be
+// added during the initial script evaluation (not inside a message handler),
+// so it is called at module scope. It does not bypass the "prompt" gate: the
+// "activate" event only fires after skipWaiting() (user approved) or on the
+// very first install.
+clientsClaim();
+
 self.addEventListener('message', (event) => {
   if (event.data && event.data.type === 'SKIP_WAITING') {
-    self.skipWaiting().then(() => clientsClaim());
+    self.skipWaiting();
   }
 });
 
