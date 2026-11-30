@@ -1683,9 +1683,9 @@ export const mockData = {
                 {
                   id: "military-exercise-test-1-mock-test",
                   image: "/rrb-ntpc.webp",
-                  alt: "Military Exercise Test 1 Mock Test",
-                  title: "Military Exercise Mock Test",
-                  name: "Military Exercise Mock Test",
+                  alt: "Military Exercise Test 1",
+                  title: "Military Exercise",
+                  name: "Military Exercise",
                   difficulty: "Hard",
                   languages: ["English", "Hindi"],
                   questions: "30",
