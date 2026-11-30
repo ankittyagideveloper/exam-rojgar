@@ -1771,7 +1771,22 @@ export const mockData = {
                   route: "/mock-test/cbt2-ug-test-1",
                   storageKey: "ExamRojgaar_cbt2UgTest1MockData",
                 },
-              ],
+              
+                    {
+                      id: "rrb-ntpc-exam-full-test-1-mock-test",
+                      image: "/rrb-ntpc.webp",
+                      alt: "Rrb Ntpc Exam Full Test 1 Mock Test",
+                      title: "Rrb Ntpc Exam Full Test 1 - Mock Test",
+                      name: "Rrb Ntpc Exam Full Test 1 Mock",
+                      difficulty: "Hard",
+                      languages: ["English", "Hindi"],
+                      questions: "100",
+                      marks: "100",
+                      duration: "80",
+                      isSpecialMock: true,
+                      route: "/mock-test/rrb-ntpc-exam-full-test-1",
+                    },
+                  ],
             },
             "revision-test": {
               id: "revision-test",

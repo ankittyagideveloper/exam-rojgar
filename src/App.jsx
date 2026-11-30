@@ -34,6 +34,7 @@ import AnimalTissuesBloodSkeletalSystemTest1MockTestPage from "./pages/AnimalTis
 import CirculatoryLymphaticExcretoryRespiratorySystemsTest1MockTestPage from "./pages/CirculatoryLymphaticExcretoryRespiratorySystemsTest1MockTestPage";
 import NervousEndocrineSystemsTest1MockTestPage from "./pages/NervousEndocrineSystemsTest1MockTestPage";
 import VitaminsMineralsHumanDiseasesTest1MockTestPage from "./pages/VitaminsMineralsHumanDiseasesTest1MockTestPage";
+import RrbNtpcExamFullTest1MockTestPage from "./pages/RrbNtpcExamFullTest1MockTestPage";
 
 // Lazy-loaded pages and secondary routes to dramatically decrease initial bundle size & JavaScript execution time
 const QuizPage = lazy(() => import("./pages/QuizPage"));
@@ -520,6 +521,8 @@ const router = createBrowserRouter([
       { path: "nervous-endocrine-systems-test-1", element: <NervousEndocrineSystemsTest1MockTestPage /> },
 
       { path: "vitamins-minerals-human-diseases-test-1", element: <VitaminsMineralsHumanDiseasesTest1MockTestPage /> },
+    
+      { path: "rrb-ntpc-exam-full-test-1", element: <RrbNtpcExamFullTest1MockTestPage /> },
     ],
   },
   {
