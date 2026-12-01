@@ -2,7 +2,7 @@ import { useUser } from "@clerk/clerk-react";
 import React, { useState, useEffect, useCallback, useRef, useContext } from "react";
 import { Button } from "@/components";
 import { Link, useSearchParams } from "react-router";
-import { useFullscreen } from "@/hooks";
+import { useFullscreen, useLeaveWarning } from "@/hooks";
 import {
   IconMaximize, IconMinimize
 } from "@tabler/icons-react";
@@ -167,6 +167,9 @@ const TestSeries = ({ testData, isfreeTest = false }) => {
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);
   }, [mockStarted, mockSubmitted]);
+
+  // warn on browser back / in-app navigation (native confirm)
+  useLeaveWarning(mockStarted && !mockSubmitted);
 
   // ─── helpers ──────────────────────────────────────────────────────────────
   const triggerDanger = useCallback(() => {

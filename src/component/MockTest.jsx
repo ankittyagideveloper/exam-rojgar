@@ -9,6 +9,7 @@ import {
   IconChevronRight,
 } from "@tabler/icons-react";
 import { Button } from "@/components/ui";
+import { useLeaveWarning } from "@/hooks";
 
 const MockTest = ({ testData, onComplete }) => {
   // Screen states
@@ -51,6 +52,9 @@ const MockTest = ({ testData, onComplete }) => {
     window.addEventListener("beforeunload", handleBeforeUnload);
     return () => window.removeEventListener("beforeunload", handleBeforeUnload);
   }, [mockStarted, mockSubmitted]);
+
+  // Warn on browser back / in-app navigation (native confirm)
+  useLeaveWarning(mockStarted && !mockSubmitted);
 
   // Timer effect
   useEffect(() => {

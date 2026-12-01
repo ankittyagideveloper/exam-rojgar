@@ -1,5 +1,6 @@
 import { useState, useEffect, useCallback, useRef } from "react";
 import { Button } from "@/components/ui";
+import { useLeaveWarning } from "@/hooks";
 
 // ─── Safe localStorage wrapper ──────────────────────────────────────────────
 const safeStorage = {
@@ -143,6 +144,9 @@ export default function RailwayMockTest({ mockData, onExit }) {
     window.addEventListener("beforeunload", handler);
     return () => window.removeEventListener("beforeunload", handler);
   }, [screen, isSubmitted]);
+
+  // Warn on browser back / in-app navigation (native confirm)
+  useLeaveWarning(screen === "mock" && !isSubmitted);
 
   // ── Focus tracking ─────────────────────────────────────────────────────────────
   useEffect(() => {
