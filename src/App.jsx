@@ -36,6 +36,7 @@ import NervousEndocrineSystemsTest1MockTestPage from "./pages/NervousEndocrineSy
 import VitaminsMineralsHumanDiseasesTest1MockTestPage from "./pages/VitaminsMineralsHumanDiseasesTest1MockTestPage";
 import RrbNtpcExamFullTest1MockTestPage from "./pages/RrbNtpcExamFullTest1MockTestPage";
 import RrbNtpcExamFullTest2MockTestPage from "./pages/RrbNtpcExamFullTest2MockTestPage";
+import RrbNtpcExamFullTest3MockTestPage from "./pages/RrbNtpcExamFullTest3MockTestPage";
 
 // Lazy-loaded pages and secondary routes to dramatically decrease initial bundle size & JavaScript execution time
 const QuizPage = lazy(() => import("./pages/QuizPage"));
@@ -526,6 +527,8 @@ const router = createBrowserRouter([
       { path: "rrb-ntpc-exam-full-test-1", element: <RrbNtpcExamFullTest1MockTestPage /> },
 
       { path: "rrb-ntpc-exam-full-test-2", element: <RrbNtpcExamFullTest2MockTestPage /> },
+
+      { path: "rrb-ntpc-exam-full-test-3", element: <RrbNtpcExamFullTest3MockTestPage /> },
     ],
   },
   {
@@ -573,6 +576,8 @@ const router = createBrowserRouter([
       { path: "rrb-ntpc-exam-full-test-1", element: <RrbNtpcExamFullTest1MockTestPage /> },
 
       { path: "rrb-ntpc-exam-full-test-2", element: <RrbNtpcExamFullTest2MockTestPage /> },
+
+      { path: "rrb-ntpc-exam-full-test-3", element: <RrbNtpcExamFullTest3MockTestPage /> },
     ],
   },
   {
