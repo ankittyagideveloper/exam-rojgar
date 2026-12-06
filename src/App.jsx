@@ -1,5 +1,5 @@
 import "./App.css";
-import React, { lazy, Suspense } from "react";
+import React, { lazy, Suspense, useEffect } from "react";
 import { UpdateToast } from "./component/UpdateToast";
 import AutoNotificationPrompt from "./component/AutoNotificationPrompt";
 import Layout from "./component/Layout";
@@ -592,6 +592,18 @@ const router = createBrowserRouter([
 
 const PUBLISHABLE_KEY = import.meta.env.VITE_CLERK_PUBLISHABLE_KEY;
 function App() {
+  // Scroll to the top whenever the pathname changes, across all route trees
+  useEffect(() => {
+    let lastPathname = router.state.location.pathname;
+    return router.subscribe((state) => {
+      const { pathname } = state.location;
+      if (pathname !== lastPathname) {
+        lastPathname = pathname;
+        window.scrollTo(0, 0);
+      }
+    });
+  }, []);
+
   return (
     <>
       <HelmetProvider>
