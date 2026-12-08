@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Flame, ArrowRight } from "lucide-react";
+import { useUser } from "@clerk/clerk-react";
 
 // Seconds left until the next local midnight (12 AM)
 function secondsToMidnight() {
@@ -50,6 +51,9 @@ const css = `
 
 export default function OfferBanner() {
   const [secondsLeft, setSecondsLeft] = useState(secondsToMidnight);
+  const { isLoaded, user } = useUser();
+  const roles = user?.publicMetadata?.roles;
+  const isPaid = isLoaded && (roles?.includes("premium") || roles?.includes("test-series"));
 
   useEffect(() => {
     const id = setInterval(() => setSecondsLeft(secondsToMidnight()), 1000);
@@ -61,8 +65,12 @@ export default function OfferBanner() {
     <div className="mx-3 mb-2 mt-[68px] md:mx-0 lg:mt-0">
       <style>{css}</style>
       <Link
-        to="/target-series#program"
-        aria-label="Get all tests and quizzes for just 49 rupees"
+        to={isPaid ? "/online-test-series/rrb/rrb-ntpc" : "/target-series#program"}
+        aria-label={
+          isPaid
+            ? "Go to test series"
+            : "Get all tests and quizzes for just 49 rupees"
+        }
         className="group relative flex items-center gap-2.5 overflow-hidden rounded-xl bg-gradient-to-r from-[#0f5f9c] via-[#1272ba] to-[#0ea5e9] px-3 py-2 shadow-md shadow-[#1272ba]/25 ring-1 ring-[#FF7D07]/50 transition-transform duration-200 active:scale-[0.98] sm:px-4"
       >
         {/* glow + shimmer */}
@@ -79,33 +87,39 @@ export default function OfferBanner() {
           <p className="truncate text-[13px] font-extrabold text-white sm:text-base">
             All Tests &amp; Quizzes
           </p>
-          <div className="mt-1 flex items-center gap-1.5">
-            <span
-              className="offer-tick inline-flex items-center gap-1 rounded-md bg-[#FF7D07] px-2 py-0.5 font-mono text-base font-black tabular-nums leading-tight text-white shadow sm:text-lg"
-              aria-label={`Offer ends in ${formatTime(secondsLeft)}`}
-            >
-              {formatTime(secondsLeft)
-                .split(":")
-                .map((part, i) => (
-                  <span key={i} className="inline-flex items-center gap-1">
-                    {i > 0 && <span className="offer-blink">:</span>}
-                    {part}
-                  </span>
-                ))}
-            </span>
-            <span className="hidden text-[10px] font-bold uppercase tracking-wider text-[#FFD9B0] min-[400px]:inline sm:text-xs">
-              left
-            </span>
-          </div>
+          {!isPaid && (
+            <div className="mt-1 flex items-center gap-1.5">
+              <span
+                className="offer-tick inline-flex items-center gap-1 rounded-md bg-[#FF7D07] px-2 py-0.5 font-mono text-base font-black tabular-nums leading-tight text-white shadow sm:text-lg"
+                aria-label={`Offer ends in ${formatTime(secondsLeft)}`}
+              >
+                {formatTime(secondsLeft)
+                  .split(":")
+                  .map((part, i) => (
+                    <span key={i} className="inline-flex items-center gap-1">
+                      {i > 0 && <span className="offer-blink">:</span>}
+                      {part}
+                    </span>
+                  ))}
+              </span>
+              <span className="hidden text-[10px] font-bold uppercase tracking-wider text-[#FFD9B0] min-[400px]:inline sm:text-xs">
+                left
+              </span>
+            </div>
+          )}
         </div>
 
         {/* price + cta */}
         <div className="relative flex shrink-0 items-center gap-2">
-          <span className="offer-glow rounded-lg bg-white px-2.5 py-1 text-lg font-black leading-none text-[#1272ba] sm:text-xl">
-            ₹49
-          </span>
+          {!isPaid && (
+            <span className="offer-glow rounded-lg bg-white px-2.5 py-1 text-lg font-black leading-none text-[#1272ba] sm:text-xl">
+              ₹49
+            </span>
+          )}
           <span className="inline-flex items-center gap-1 rounded-lg bg-[#FF7D07] px-3 py-1.5 text-xs font-extrabold text-white shadow transition group-hover:bg-[#e86f00] sm:text-sm">
-            <span className="hidden sm:inline">Grab</span>
+            <span className={isPaid ? "" : "hidden sm:inline"}>
+              {isPaid ? "Go to Test Series" : "Grab"}
+            </span>
             <ArrowRight className="offer-nudge h-3.5 w-3.5" />
           </span>
         </div>

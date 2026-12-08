@@ -77,7 +77,8 @@ function Landing() {
 
   const { hash } = useLocation();
   const { user } = useUser();
-  const isPaid = user?.publicMetadata?.roles?.includes("premium");
+  const roles = user?.publicMetadata?.roles;
+  const isPaid = roles?.includes("premium") || roles?.includes("test-series");
   useEffect(() => {
     if (!hash) return;
     const id = hash.replace("#", "");
@@ -98,7 +99,7 @@ function Landing() {
 
       <main className="relative pt-24">
         <AppBreadcrumb className="relative border-none mx-auto max-w-6xl px-5 bg-transparent dark:bg-transparent" />
-        <Hero />
+        <Hero isPaid={isPaid} />
         <Marquee />
         <Mission />
         <Program isPaid={isPaid} />
@@ -108,7 +109,7 @@ function Landing() {
         <Why />
         <Reviews />
         <Faqs />
-        <FinalCta />
+        <FinalCta isPaid={isPaid} />
       </main>
 
       <Footer />
@@ -198,7 +199,7 @@ function Header({ onToggle, isPaid }) {
   );
 }
 
-function Hero() {
+function Hero({ isPaid }) {
   const { t } = useTranslation();
   return (
     <section id="top" className="relative mx-auto max-w-6xl px-5 pb-24 pt-2 md:pt-1">
@@ -221,13 +222,23 @@ function Hero() {
           </h1>
 
           <div className="mt-9 flex flex-wrap gap-3">
-            <a
-              href="#program"
-              className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03]"
-            >
-              {t("mentorship.hero.ctaPrimary")}
-              <span className="transition-transform group-hover:translate-x-1">→</span>
-            </a>
+            {isPaid ? (
+              <Link
+                to={TARGET_SERIES}
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03]"
+              >
+                {t("mentorship.header.targetSeries")}
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </Link>
+            ) : (
+              <a
+                href="#program"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-7 py-3.5 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03]"
+              >
+                {t("mentorship.hero.ctaPrimary")}
+                <span className="transition-transform group-hover:translate-x-1">→</span>
+              </a>
+            )}
             <a
               href="#faqs"
               className="inline-flex items-center rounded-full border border-border bg-surface-2 px-7 py-3.5 text-sm font-semibold transition-colors hover:bg-secondary"
@@ -868,7 +879,7 @@ function Faqs() {
   );
 }
 
-function FinalCta() {
+function FinalCta({ isPaid }) {
   const { t } = useTranslation();
   return (
     <section className="mx-auto max-w-6xl px-5 pb-28">
@@ -895,12 +906,21 @@ function FinalCta() {
             {t("mentorship.finalCta.body")}
           </p>
 
-          <a
-            href="#program"
-            className="mt-9 inline-flex rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03]"
-          >
-            {t("mentorship.finalCta.cta")}
-          </a>
+          {isPaid ? (
+            <Link
+              to={TARGET_SERIES}
+              className="mt-9 inline-flex rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03]"
+            >
+              {t("mentorship.header.targetSeries")}
+            </Link>
+          ) : (
+            <a
+              href="#program"
+              className="mt-9 inline-flex rounded-full bg-primary px-8 py-4 text-sm font-semibold text-primary-foreground shadow-glow transition-transform hover:scale-[1.03]"
+            >
+              {t("mentorship.finalCta.cta")}
+            </a>
+          )}
         </div>
       </div>
     </section>
