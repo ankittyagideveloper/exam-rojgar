@@ -430,6 +430,79 @@ function Program({ isPaid }) {
       </div>
 
       <div className="mt-10 grid gap-5 sm:mt-14 lg:grid-cols-2">
+
+        {/* ── Test Series Only card ── */}
+        <article className="relative rounded-2xl p-5 sm:rounded-3xl sm:p-8 glass-card ring-1 ring-border/60">
+          <h3 className="font-display text-xl font-bold leading-snug sm:text-2xl">
+            Test Series Only
+          </h3>
+          <p className="mt-1 text-sm text-violet">Practice at your own pace</p>
+
+          {/* Pricing block */}
+          <div className="mt-5 flex flex-wrap items-center gap-x-3 gap-y-1 sm:mt-6">
+            <span className="font-display text-4xl font-extrabold tracking-tight text-foreground sm:text-5xl">
+              ₹49
+            </span>
+            <span className="font-display text-xl font-medium text-muted-foreground line-through decoration-2 sm:text-2xl">
+              ₹499
+            </span>
+            <span className="inline-flex items-center gap-1 rounded-md border border-emerald-300/60 bg-emerald-50 px-2 py-0.5 font-mono text-xs font-bold text-emerald-700 dark:border-emerald-500/30 dark:bg-emerald-950/40 dark:text-emerald-300">
+              🏷️ 90% OFF
+            </span>
+          </div>
+
+          {/* One-time payment assurance */}
+          <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs text-muted-foreground">
+            <span className="flex items-center gap-1">
+              <span className="text-emerald-600 dark:text-emerald-400">✓</span> One-time payment
+            </span>
+            <span className="flex items-center gap-1">
+              <span className="text-emerald-600 dark:text-emerald-400">✓</span> No recurring subscription
+            </span>
+          </div>
+
+          <p className="mt-4 text-sm leading-relaxed text-muted-foreground sm:mt-5">
+            Get instant access to our complete bank of 100+ mock tests. No mentorship, no targets — just pure exam practice with unlimited attempts.
+          </p>
+
+          <ul className="mt-6 space-y-3 sm:mt-7">
+            {[
+              "<b>20 Full Length mock test</b>",
+              "<b>100+ Sectional Topic wise Test</b>",
+              "Unlimited attempts on every test",
+              "Detailed solutions & explanations",
+              "Section-wise & topic-wise tests",
+              "Performance analytics after each attempt",
+              "Available 24/7, practice anytime",
+            ].map((f, i) => {
+              const isHighlighted = f.startsWith("<b>") || f.startsWith("<B>");
+              return (
+                <li key={i} className="flex gap-3 text-sm">
+                  <span className="mt-0.5 shrink-0 text-emerald">✓</span>
+                  <span
+                    className={isHighlighted ? "font-semibold text-foreground" : "text-muted-foreground"}
+                    dangerouslySetInnerHTML={{ __html: f }}
+                  />
+                </li>
+              );
+            })}
+          </ul>
+
+          {isPaid ? (
+            <Link
+              to={TARGET_SERIES}
+              className="mt-8 block w-full rounded-full bg-secondary/80 px-5 py-3.5 text-center text-sm font-semibold text-foreground transition-transform hover:scale-[1.03] backdrop-blur-sm shadow-md sm:mt-10 sm:max-w-md"
+            >
+              Go to Test Series
+            </Link>
+          ) : (
+            <div className="mt-8 sm:mt-10 sm:max-w-md enroll-btn-wrapper">
+              <RazorpayButton id="pl_TmX2PlwxFwuwzt" />
+            </div>
+          )}
+        </article>
+
+        {/* ── Full Mentorship card (Most Selected) ── */}
         <article className="relative rounded-2xl p-5 sm:rounded-3xl sm:p-8 glass-card ring-1 ring-accent/60 shadow-glow">
           {/* Most Selected badge */}
           <span className="absolute -top-3 left-1/2 -translate-x-1/2 rounded-full bg-accent px-3 py-1 font-mono text-[10px] uppercase tracking-widest text-accent-foreground whitespace-nowrap sm:left-auto sm:right-8 sm:translate-x-0">

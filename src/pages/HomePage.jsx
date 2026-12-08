@@ -10,6 +10,7 @@ import { StickyBannerDemo } from "../component/sticky-banner/StickyBanner";
 import { testimonials } from "@/constants";
 import { Link } from "react-router";
 import SpotlightPreview from "../components/ui/spotlight-demo";
+import OfferBanner from "../component/OfferBanner";
 
 const InfiniteMovingCards = lazy(() =>
   import("../components/ui/infinite-moving-cards").then((module) => ({
@@ -107,6 +108,7 @@ function HomePage() {
         {/* Main Content */}
         {/* <StickyBannerDemo /> */}
         <main className="px-0 py-0 md:px-4 md:pt-6 md:pb-0">
+          <OfferBanner />
           <div className="lg:flex lg:items-center xl:flex-row justify-between gap-6 xl:gap-10">
             {/* Hero Section */}
             <div className="hidden lg:flex flex-col mb-8 flex-1 min-w-0 max-w-2xl xl:max-w-3xl px-4">

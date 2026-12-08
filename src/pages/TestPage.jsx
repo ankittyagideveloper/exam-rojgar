@@ -221,7 +221,8 @@ const TestPage = () => {
   const location = useLocation();
   const navigate = useNavigate();
 
-  const isPaid = user?.publicMetadata?.roles?.includes("premium");
+  const roles = user?.publicMetadata?.roles;
+  const isPaid = roles?.includes("premium") || roles?.includes("test-series");
 
   const pathSegments = location.pathname
     .replace("/online-test-series", "")

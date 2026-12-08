@@ -22,7 +22,8 @@ const Quiz = () => {
   const [attemptMap, setAttemptMap] = useState({});
   const [openRegistaration, setOpenRegistration] = useState(false);
   const [selectedTest, setSelectedTest] = useState(null);
-  const isPaid = user?.publicMetadata?.roles?.includes("premium");
+  const roles = user?.publicMetadata?.roles;
+  const isPaid = roles?.includes("premium") || roles?.includes("test-series");
 
   useEffect(() => {
     // Wait until user is loaded, tests are loaded, and we have tests

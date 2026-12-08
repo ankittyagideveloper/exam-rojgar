@@ -60,7 +60,7 @@ const Slider = () => {
 
   return (
     <BackgroundGradient
-      containerClassName="w-full max-w-[760px] mx-auto mt-16 md:mt-0"
+      containerClassName="w-full max-w-[760px] mx-auto"
       className="rounded-[22px] overflow-hidden bg-slate-900/90 dark:bg-zinc-950/90 p-1.5 shadow-2xl backdrop-blur-md border border-slate-700/50 dark:border-zinc-800"
     >
       {/* Sleek App Window Header */}

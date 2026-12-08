@@ -21,7 +21,13 @@ export default function ProtectedRoute({ children, requirePremium = false }) {
   }
 
   // If premium is required, check the user's roles metadata
-  if (requirePremium && !user?.publicMetadata?.roles?.includes("premium")) {
+  // ("test-series" role also grants access to tests and quizzes)
+  const roles = user?.publicMetadata?.roles;
+  if (
+    requirePremium &&
+    !roles?.includes("premium") &&
+    !roles?.includes("test-series")
+  ) {
     return <Navigate to="/target-series#program" replace />;
   }
 
