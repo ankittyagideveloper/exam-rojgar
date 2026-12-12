@@ -529,7 +529,7 @@ const router = createBrowserRouter([
 
       { path: "rrb-ntpc-exam-full-test-1", element: <RrbNtpcExamFullTest1MockTestPage /> },
 
-      { path: "rrb-ntpc-exam-full-test-5-new-pattern", element: <Suspense fallback={<RouteLoader />}><RrbNtpcExamFullTest1MockTestPageNewPattern /></Suspense> },
+      // { path: "rrb-ntpc-exam-full-test-5-new-pattern", element: <Suspense fallback={<RouteLoader />}><RrbNtpcExamFullTest1MockTestPageNewPattern /></Suspense> },
 
       { path: "rrb-ntpc-exam-full-test-2", element: <RrbNtpcExamFullTest2MockTestPage /> },
 
@@ -542,7 +542,7 @@ const router = createBrowserRouter([
     path: "/free-mock-test",
     element: <TestLayout />,
     children: [
-      { path: "sectional-demo", element: <Suspense fallback={<RouteLoader />}><SectionalDemoPage /></Suspense> },
+      // { path: "sectional-demo", element: <Suspense fallback={<RouteLoader />}><SectionalDemoPage /></Suspense> },
       { path: "current-affairs-pyq-2026-test-1", element: <Suspense fallback={<RouteLoader />}><CurrentAffairsPyqTest1MockTestPage /></Suspense> },
       { path: "units-motion-energy-power-test-1", element: <UnitsMotionEnergyPowerTest1MockTestPage /> },
       { path: "heat-and-light-test-1", element: <Suspense fallback={<RouteLoader />}><HeatAndLightTest1MockTestPage /></Suspense> },
