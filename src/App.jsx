@@ -38,6 +38,7 @@ import RrbNtpcExamFullTest1MockTestPage from "./pages/RrbNtpcExamFullTest1MockTe
 import RrbNtpcExamFullTest2MockTestPage from "./pages/RrbNtpcExamFullTest2MockTestPage";
 import RrbNtpcExamFullTest3MockTestPage from "./pages/RrbNtpcExamFullTest3MockTestPage";
 import RrbNtpcExamFullTest4MockTestPage from "./pages/RrbNtpcExamFullTest4MockTestPage";
+import RrbNtpcExamFullTest1MockTestPageNewPattern from "./pages/RrbNtpcExamFullTest1MockTestPageNewPattern";
 
 // Lazy-loaded pages and secondary routes to dramatically decrease initial bundle size & JavaScript execution time
 const QuizPage = lazy(() => import("./pages/QuizPage"));
@@ -59,6 +60,7 @@ const VideoPlayerPage = lazy(() => import("./pages/VideoPlayerPage"));
 const TargetSeriesPage = lazy(() => import("./pages/mentorship/Mentorship"));
 const FreeTestsPage = lazy(() => import("./pages/FreeTestsPage"));
 const TestSeriesDemoPage = lazy(() => import("./pages/TestSeriesDemoPage"));
+const SectionalDemoPage = lazy(() => import("./pages/SectionalDemoPage"));
 
 // Lazy-loaded mock test pages
 const SangamMockTestPage = lazy(() => import("./pages/SangamMockTestPage"));
@@ -527,6 +529,8 @@ const router = createBrowserRouter([
 
       { path: "rrb-ntpc-exam-full-test-1", element: <RrbNtpcExamFullTest1MockTestPage /> },
 
+      { path: "rrb-ntpc-exam-full-test-5-new-pattern", element: <Suspense fallback={<RouteLoader />}><RrbNtpcExamFullTest1MockTestPageNewPattern /></Suspense> },
+
       { path: "rrb-ntpc-exam-full-test-2", element: <RrbNtpcExamFullTest2MockTestPage /> },
 
       { path: "rrb-ntpc-exam-full-test-3", element: <RrbNtpcExamFullTest3MockTestPage /> },
@@ -538,6 +542,7 @@ const router = createBrowserRouter([
     path: "/free-mock-test",
     element: <TestLayout />,
     children: [
+      { path: "sectional-demo", element: <Suspense fallback={<RouteLoader />}><SectionalDemoPage /></Suspense> },
       { path: "current-affairs-pyq-2026-test-1", element: <Suspense fallback={<RouteLoader />}><CurrentAffairsPyqTest1MockTestPage /></Suspense> },
       { path: "units-motion-energy-power-test-1", element: <UnitsMotionEnergyPowerTest1MockTestPage /> },
       { path: "heat-and-light-test-1", element: <Suspense fallback={<RouteLoader />}><HeatAndLightTest1MockTestPage /></Suspense> },
