@@ -1841,7 +1841,7 @@ export const mockData = {
                   languages: ["English", "Hindi"],
                   questions: "100",
                   marks: "100",
-                  duration: "85",
+                  duration: "80",
                   isSpecialMock: true,
                   route: "/mock-test/rrb-ntpc-exam-full-test-5",
                 }
