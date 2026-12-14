@@ -1,5 +1,5 @@
 export const rrbNtpcExamFullTest5MockData = {
-  "paperName": "Full Test 1",
+  "paperName": "Full Test 5",
   "title": "EXAM ROJGAAR MOCKS",
   "subtitle": "कर्मण्येवाधिकारस्ते मा फलेषु कदाचन। / You have a right to perform your prescribed duties, but you are not entitled to the fruits of your actions.",
   "subject": "RRB NTPC FULL TEST 5",
