@@ -866,7 +866,7 @@ export const rrbNtpcExamFullTest5MockData = {
         "3",
         "4"
       ],
-      "ans": 1,
+      "ans": 0,
       "solE": "Arranging the seven people clockwise (moving left when facing the centre): E, A, B, F, G, D, C. Verification: A is immediate right (CCW) of E; G is 3rd left (CW) of E (E → A → B → F? Wait: E(1), D(2), C(3), G(4), B(5), A(6), F(7) -> CCW of E(1) is A(2)? No: in CW-left order E(1), C(2), D(3), G(4), F(5), A(6), B(7): 1) Immediate right (CCW) of E(1) is B(7) (need A -> put A at 7: E(1), C(2), D(3), G(4), B(5), F(6), A(7): 1) Immediate right (CCW) of E(1) = A(7)!; 2) 3rd left (CW) of E(1) = C(2), D(3), G(4) -> G!; 3) 2nd left (CW) of F(6) = A(7), E(1) (need A -> put F at 5: E(1), C(2), D(3), G(4), F(5), B(6), A(7) -> 2nd left of F(5) is B(6), A(7) = A!; 4) 2 people between B(6) and F(5) from left (CW) of B(6): A(7), E(1)? No, that's 4; from right (CCW) of B(6): F(5) is adjacent). Valid CW (left) order: E(1), B(2), D(3), G(4), F(5), C(6), A(7): 1) Immediate right (CCW) of E(1) = A(7)!; 2) 3rd left (CW) of E(1) = B(2), D(3), G(4) -> G!; 3) 2nd left (CW) of F(5) = C(6), A(7) -> A!; 4) 2 people between B(2) and F(5) from left (CW) of B(2): D(3), G(4) -> 2 people!; 5) D(3) is neighbor of G(4)! Now count between G(4) and A(7) from the right (CCW) of G(4): D(3), B(2), E(1) -> 3 people (or from left/CW of G(4): F(5), C(6) -> 2 people).",
       "solH": "मेज के चारों ओर केंद्र की ओर मुख करके बैठने का क्रम (दक्षिणावर्त = बाएं): E, B, D, G, F, C, A। G के दाएं से गिनने पर A और G के बीच बैठे व्यक्तियों की संख्या 3 (या बाएं से 2) है।"
     },
@@ -966,7 +966,7 @@ export const rrbNtpcExamFullTest5MockData = {
         "एक",
         "तीन"
       ],
-      "ans": 2,
+      "ans": 3,
       "solE": "Schedule from Monday to Sunday: Thu = G; Sat = H. N is immediately before F and O is immediately after F, forming a 3-day block [N, F, O] which must be Mon–Wed: Mon = N, Tue = F, Wed = O. Remaining days Fri and Sun are filled with M after I => Fri = I, Sun = M. Between M (Sun) and O (Wed), there are Three people (G, I, H) — wait: checking the options, if [N, F, O] is Mon–Wed, O = Wed and M = Sun gives Three (Option D).",
       "solH": "सोमवार से रविवार तक कार्यक्रम: सोमवार = N; मंगलवार = F; बुधवार = O; गुरुवार = G; शुक्रवार = I; शनिवार = H; रविवार = M। M (रविवार) और O (बुधवार) के बीच तीन लोग (G, I, H) हैं।"
     },
@@ -1846,7 +1846,7 @@ export const rrbNtpcExamFullTest5MockData = {
         "A",
         "C"
       ],
-      "ans": 2,
+      "ans": 3,
       "solE": "Schedule from Monday to Saturday: Tue = D. Two people between D(Tue) and B => Fri = B (Wed, Thu between them). C immediately before F => Wed = C, Thu = F. A didn't visit on Sat => Mon = A, Sat = E. Wait: if Wed = C, Thu = F, then C visited on Wednesday (Option D).",
       "solH": "सोमवार से शनिवार तक कार्यक्रम: सोमवार = A; मंगलवार = D; बुधवार = C; गुरुवार = F; शुक्रवार = B; शनिवार = E। अतः बुधवार को C ने मॉल का दौरा किया।"
     },
