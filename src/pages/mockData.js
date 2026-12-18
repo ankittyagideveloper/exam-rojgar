@@ -1848,9 +1848,9 @@ export const mockData = {
                 {
                   id: "rrb-ntpc-exam-full-test-6-mock-test",
                   image: "/rrb-ntpc.webp",
-                  alt: "Rrb Ntpc Exam Full Test 6",
-                  title: "Rrb Ntpc Exam Full Test 6",
-                  name: "Rrb Ntpc Exam Full Test 6",
+                  alt: "RRB NTPC  Exam Full Test 6",
+                  title: "RRB NTPC Exam Full Test 6",
+                  name: "RRB NTPC Exam Full Test 6",
                   difficulty: "Hard",
                   languages: ["English", "Hindi"],
                   questions: "100",
