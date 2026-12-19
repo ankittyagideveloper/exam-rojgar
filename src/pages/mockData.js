@@ -1859,6 +1859,21 @@ export const mockData = {
                   isSpecialMock: true,
                   route: "/mock-test/rrb-ntpc-exam-full-test-6",
                 },
+
+                {
+                  id: "rrb-ntpc-exam-full-test-7-mock-test",
+                  image: "/rrb-ntpc.webp",
+                  alt: "RRB NTPC Exam Full Test 7",
+                  title: "RRB NTPC Exam Full Test 7",
+                  name: "RRB NTPC Exam Full Test 7",
+                  difficulty: "Hard",
+                  languages: ["English", "Hindi"],
+                  questions: "100",
+                  marks: "100",
+                  duration: "90",
+                  isSpecialMock: true,
+                  route: "/mock-test/rrb-ntpc-exam-full-test-7",
+                },
               ],
             },
             "revision-test": {

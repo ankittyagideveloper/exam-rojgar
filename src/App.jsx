@@ -41,6 +41,7 @@ import RrbNtpcExamFullTest4MockTestPage from "./pages/RrbNtpcExamFullTest4MockTe
 import RrbNtpcExamFullTest1MockTestPageNewPattern from "./pages/RrbNtpcExamFullTest1MockTestPageNewPattern";
 import RrbNtpcExamFullTest5MockTestPage from "./pages/RrbNtpcExamFullTest5MockTestPage";
 import RrbNtpcExamFullTest6MockTestPage from "./pages/RrbNtpcExamFullTest6MockTestPage";
+import RrbNtpcExamFullTest7MockTestPage from "./pages/RrbNtpcExamFullTest7MockTestPage";
 
 // Lazy-loaded pages and secondary routes to dramatically decrease initial bundle size & JavaScript execution time
 const QuizPage = lazy(() => import("./pages/QuizPage"));
@@ -542,6 +543,8 @@ const router = createBrowserRouter([
       { path: "rrb-ntpc-exam-full-test-5", element: <RrbNtpcExamFullTest5MockTestPage /> },
     
       { path: "rrb-ntpc-exam-full-test-6", element: <RrbNtpcExamFullTest6MockTestPage /> },
+    
+      { path: "rrb-ntpc-exam-full-test-7", element: <RrbNtpcExamFullTest7MockTestPage /> },
     ],
   },
   {

@@ -1,0 +1,3569 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>EXAM ROJGAAR DPP - GS MOCK IN ENGLISH and HINDI</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        head: ['Poppins', 'sans-serif'],
+                    },
+                    colors: {
+                        brand: {
+                            dark: '#0f172a',
+                            light: '#1e293b',
+                            accent: '#3b82f6',
+                            gold: '#fbbf24',
+                            red: '#ef4444',
+                            green: '#10b981'
+                        },
+                        edu: {
+                            answered: '#22c55e',
+                            notAnswered: '#ef4444',
+                            notVisited: '#e5e7eb',
+                            marked: '#8b5cf6',
+                            answeredMarked: '#8b5cf6',
+                            active: '#3b82f6'
+                        }
+                    },
+                    animation: {
+                        'glow': 'glow 2s ease-in-out infinite alternate',
+                        'flicker': 'flicker 0.15s ease-in-out 20',
+                        'slide-up': 'slideUp 0.3s ease-out forwards',
+                    },
+                    keyframes: {
+                        glow: {
+                            '0%': { boxShadow: '0 0 10px #3b82f6' },
+                            '100%': { boxShadow: '0 0 20px #3b82f6, 0 0 30px #3b82f6' }
+                        },
+                        flicker: {
+                            '0%, 100%': { backgroundColor: 'transparent' },
+                            '50%': { backgroundColor: 'rgba(239, 68, 68, 0.2)' }
+                        },
+                        slideUp: {
+                            '0%': { transform: 'translateY(100%)' },
+                            '100%': { transform: 'translateY(0)' }
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    <style>
+        body {
+            overscroll-behavior-y: none;
+            background-color: #f8fafc;
+        }
+        .cinematic-bg {
+            background: linear-gradient(135deg, #020617 0%, #0f172a 50%, #1e1b4b 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        .cinematic-bg::before {
+            content: '';
+            position: absolute;
+            top: -50%; left: -50%; width: 200%; height: 200%;
+            background: radial-gradient(circle, rgba(59,130,246,0.1) 0%, transparent 60%);
+            animation: rotate 20s linear infinite;
+        }
+        @keyframes rotate { 100% { transform: rotate(360deg); } }
+        
+        .glass-card {
+            background: rgba(255, 255, 255, 0.03);
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.05);
+        }
+
+        .palette-btn {
+            width: 40px; height: 40px;
+            display: flex; align-items: center; justify-content: center;
+            font-weight: 600; font-size: 14px; cursor: pointer;
+            border-radius: 4px; transition: all 0.2s;
+            position: relative;
+        }
+        .pal-not-visited { background: #e5e7eb; color: #374151; border: 1px solid #d1d5db; }
+        .pal-not-answered { background: #ef4444; color: white; border-bottom-right-radius: 15px; }
+        .pal-answered { background: #22c55e; color: white; border-top-left-radius: 15px; }
+        .pal-marked { background: #8b5cf6; color: white; border-radius: 50%; }
+        .pal-ans-marked { background: #8b5cf6; color: white; border-radius: 50%; }
+        .pal-ans-marked::after {
+            content: ''; position: absolute; bottom: 2px; right: 2px;
+            width: 8px; height: 8px; background: #22c55e; border-radius: 50%; border: 1px solid white;
+        }
+        .pal-active { border: 2px solid #2563eb; transform: scale(1.1); box-shadow: 0 0 10px rgba(59,130,246,0.5); }
+
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f1f1; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 3px; }
+        /* Hide elements utility */
+        .hidden { display: none !important; }
+
+        /* Option selection styling */
+        .option-row { cursor: pointer; transition: background 0.2s; border: 1px solid #e5e7eb; }
+        .option-row:hover { background: #f8fafc; }
+        .option-row.selected { background: #eff6ff; border-color: #3b82f6; }
+
+        #danger-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(239, 68, 68, 0.3); pointer-events: none; z-index: 9999;
+            display: none;
+        }
+
+        /* Previous Attempts modal styling from Source.html */
+        .diamond-border {
+            border: 1px solid rgba(255, 243, 199, 0.3);
+            box-shadow: inset 0 0 20px rgba(255, 255, 255, 0.05), 0 10px 40px rgba(0,0,0,0.6);
+            backdrop-filter: blur(12px);
+        }
+        .fade-in { animation: fadeInHistory 0.4s ease-in-out; }
+        @keyframes fadeInHistory { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+    
+        /* Compact real-test viewport: slightly smaller framed exam area on desktop */
+        @media (min-width: 768px) {
+            #mock-screen {
+                width: 96vw !important;
+                height: 88vh !important;
+                margin: auto !important;
+                border: 1px solid #b8c2cc;
+                box-shadow: 0 2px 12px rgba(0,0,0,0.12);
+                border-radius: 2px;
+            }
+            #mock-screen > div:first-child {
+                padding-top: 6px !important;
+                padding-bottom: 6px !important;
+            }
+            #mock-screen .flex-1.overflow-y-auto {
+                padding-top: 14px !important;
+                padding-bottom: 14px !important;
+            }
+        }
+        /* Keep the question viewport compact so long questions/options scroll inside the pane */
+        @media (min-width: 768px) {
+            #mock-screen .flex-1.overflow-y-auto {
+                min-height: 0 !important;
+                overflow-y: auto !important;
+            }
+            #mock-screen .flex-1.overflow-y-auto::-webkit-scrollbar {
+                width: 8px;
+            }
+        }
+
+        @media (max-width: 767px) {
+            #mock-screen {
+                width: 100% !important;
+                height: 100% !important;
+                margin: 0 !important;
+                border-radius: 0;
+            }
+        }
+    </style>
+</head>
+<body class="text-slate-800 antialiased h-[100dvh] overflow-hidden flex flex-col">
+
+    <div id="danger-overlay"></div>
+
+    <!-- ==================== HOME SCREEN ==================== -->
+    <div id="home-screen" class="min-h-screen bg-[#e4e9f0] flex flex-col font-sans text-[13px]">
+        <!-- Topmost Banner JAY SHREE RAM -->
+        <div class="bg-black text-center py-1 border-b border-gray-700 shadow-sm">
+            <span class="text-transparent bg-clip-text bg-gradient-to-r from-[#e6c27a] via-[#ffeba8] to-[#c5a030] font-bold text-[16px] drop-shadow-md tracking-widest">
+                ðŸš© à¤•à¤°à¥à¤®à¤£à¥à¤¯à¥‡à¤µà¤¾à¤§à¤¿à¤•à¤¾à¤°à¤¸à¥à¤¤à¥‡ à¤®à¤¾ à¤«à¤²à¥‡à¤·à¥ à¤•à¤¦à¤¾à¤šà¤¨à¥¤ ðŸš©
+            </span>
+        </div>
+ 
+        <!-- Railway Header -->
+        <div class="bg-[#1e5086] text-white flex justify-between items-center p-2 md:px-6 shadow-md border-b-[5px] border-[#3a78c4]">
+            <div class="flex items-center gap-3">
+                <div class="w-28 h-28 bg-white rounded-md flex items-center justify-center font-bold text-[#1e5086] border-2 border-[#e6c27a] shadow-inner text-xs text-center leading-tight">
+                    ExamRojgaar<br>Mocks
+                </div>
+                <div class="text-lg md:text-2xl font-bold tracking-wide uppercase">Exam Rojgaar Railway LATEST PATTERN SECTIONAL TIMING MOCKS</div>
+            </div>
+            <div class="hidden md:flex gap-4 items-center">
+                <div class="text-right">
+                    <div class="text-[11px] text-gray-300">System Name:</div>
+                    <div class="font-bold text-sm">C001</div>
+                </div>
+            </div>
+        </div>
+ 
+        <div class="flex-1 flex flex-col md:flex-row overflow-hidden p-2 gap-2">
+            <!-- Left Instructions Panel -->
+            <div class="flex-[3] bg-white border border-gray-400 shadow-sm flex flex-col overflow-hidden">
+                <div class="bg-[#3a78c4] text-white py-2 px-4 font-bold text-sm border-b border-gray-400">
+                    Instructions
+                </div>
+                <div class="p-5 overflow-y-auto text-[#333] leading-relaxed text-[13px] custom-scrollbar">
+                    <h4 class="text-center font-bold text-[15px] mb-4">Please read the instructions carefully</h4>
+                    
+                    <p class="font-bold mb-2"><u>General Instructions:</u></p>
+                    <ol class="list-decimal pl-5 space-y-3 mb-6">
+                        <li>Total duration of the examination is <b>90 minutes</b>.</li>
+                        <li>The clock will be set at the server. The countdown timer in the top right corner of screen will display the remaining time available for you to complete the examination. When the timer reaches zero, the examination will end by itself. You will not be required to end or submit your examination.</li>
+                        <li>The Question Palette displayed on the right side of screen will show the status of each question using one of the following symbols:
+                            <ul class="list-none pl-2 mt-3 space-y-3 font-medium">
+                                <li class="flex items-center gap-3"><div class="w-8 h-7 bg-[#f1f5f9] border border-[#cbd5e1] rounded flex items-center justify-center font-bold shadow-sm text-gray-600">1</div> You have not visited the question yet.</li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-7 bg-[#ef4444] text-white rounded flex items-center justify-center font-bold shadow-sm" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%, 0 85%);">3</div> You have not answered the question.</li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-7 bg-[#22c55e] text-white rounded flex items-center justify-center font-bold shadow-sm" style="clip-path: polygon(0 0, 100% 0, 100% 100%, 15% 100%, 0 85%);">5</div> You have answered the question.</li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-7 bg-[#8b5cf6] text-white rounded-full flex items-center justify-center font-bold shadow-sm">7</div> You have NOT answered the question, but have marked the question for review.</li>
+                                <li class="flex items-center gap-3"><div class="w-8 h-7 bg-[#8b5cf6] text-white rounded-full flex items-center justify-center font-bold shadow-sm relative">9<div class="absolute bottom-0 right-0 w-2.5 h-2.5 bg-[#22c55e] rounded-full border border-white"></div></div> The question(s) "Answered and Marked for Review" will be considered for evaluation.</li>
+                            </ul>
+                        </li>
+                        <li>You can click on the ">" arrow which appears to the left of question palette to collapse the question palette thereby maximizing the question window.</li>
+                    </ol>
+ 
+                    <p class="font-bold mb-2"><u>Navigating to a Question:</u></p>
+                    <ol class="list-decimal pl-5 space-y-2 mb-6" start="5">
+                        <li>To answer a question, do the following:
+                            <ul class="list-[lower-alpha] pl-5 mt-1 space-y-1">
+                                <li>Click on the question number in the Question Palette at the right of your screen to go to that numbered question directly. Note that using this option does NOT save your answer to the current question.</li>
+                                <li>Click on <b>Save & Next</b> to save your answer for the current question and then go to the next question.</li>
+                                <li>Click on <b>Mark for Review & Next</b> to save your answer for the current question, mark it for review, and then go to the next question.</li>
+                            </ul>
+                        </li>
+                    </ol>
+                </div>
+            </div>
+ 
+            <!-- Right Profile & Custom Options Panel -->
+            <div class="flex-[1.2] flex flex-col gap-2 min-w-[280px] overflow-auto">
+                <div class="bg-[#f5f7f8] border border-gray-400 shadow-sm p-4 flex flex-col items-center">
+                    <div class="w-24 h-28 border-2 border-gray-400 bg-white flex items-center justify-center mb-4 shadow-inner overflow-hidden">
+                        <i class="fas fa-user text-5xl text-gray-300"></i>
+                    </div>
+                    <div class="w-full text-[13px] space-y-2">
+                        <div class="flex items-center justify-between border-b border-gray-300 pb-1">
+                            <span class="font-bold text-gray-700">Paper Name:</span>
+                            <span class="text-right text-[#1e5086] font-bold truncate ml-2" id="paper-name-display">Full Test 1</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-gray-300 pb-1">
+                            <span class="font-bold text-gray-700">Subject:</span>
+                            <span class="text-right text-gray-800 font-bold truncate ml-2" id="subject-display">RRB NTPC FULL TEST 1</span>
+                        </div>
+                        <div class="flex items-center justify-between border-b border-gray-300 pb-1">
+                            <span class="font-bold text-gray-700">Duration:</span>
+                            <span class="text-right text-[#1e5086] font-bold">20 Mins</span>  <!-- Mins -->
+                        </div>
+                        <div class="flex items-center justify-between border-b border-gray-300 pb-1">
+                            <span class="font-bold text-gray-700">Date:</span>
+                            <span class="text-right text-gray-800 font-bold" id="current-date-display"></span>
+                        </div>
+                    </div>
+                </div>
+ 
+                <div class="bg-[#f5f7f8] border border-gray-400 shadow-sm p-4 flex-1 flex flex-col">
+                    <div class="font-bold text-[#1e5086] border-b border-gray-400 pb-2 mb-4">Candidate Details</div>
+                    
+                    <div class="space-y-4 flex-1">
+                        <div>
+                            <label class="text-[13px] font-bold text-gray-800 block mb-1">Enter Your Name <span class="text-red-500">*</span></label>
+                            <input type="text" id="candidate-name" class="w-full border border-gray-400 bg-white p-1.5 text-[13px] focus:outline-none focus:border-[#3a78c4] focus:ring-1 focus:ring-[#3a78c4]" placeholder="e.g. Ankit Tyagi">
+                        </div>
+                        
+                        <div>
+                            <label class="text-[13px] font-bold text-gray-800 block mb-1">Are you a ExamRojgaar mock group member?</label>
+                            <div class="flex gap-6 text-[13px] mt-1 bg-white p-2 border border-gray-300">
+                                <label class="flex items-center gap-1.5 cursor-pointer font-medium"><input type="radio" name="is_member" value="Yes" class="accent-[#1e5086] w-3.5 h-3.5"> Yes</label>
+                                <label class="flex items-center gap-1.5 cursor-pointer font-medium"><input type="radio" name="is_member" value="No" checked class="accent-[#1e5086] w-3.5 h-3.5"> No</label>
+                            </div>
+                        </div>
+                    </div>
+ 
+                    <div class="mt-4 space-y-2 border-t border-gray-400 pt-4">
+                        <button onclick="openHistoryDashboard()" class="w-full bg-[#e0e0e0] hover:bg-[#d4d4d4] border border-gray-400 py-1.5 px-3 text-[13px] text-gray-800 font-bold shadow-sm transition-colors text-left flex justify-between items-center">
+                            View Previous Attempts <i class="fas fa-history text-[#1e5086]"></i>
+                        </button>
+                        <button onclick="openSavedQuestionsModal()" class="w-full bg-[#e0e0e0] hover:bg-[#d4d4d4] border border-gray-400 py-1.5 px-3 text-[13px] text-gray-800 font-bold shadow-sm transition-colors text-left flex justify-between items-center">
+                            Saved Questions Section <i class="fas fa-bookmark text-[#1e5086]"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+ 
+        <!-- Bottom Action Bar -->
+        <div class="bg-[#f8f9fa] border-t border-gray-400 shadow-[0_-2px_10px_rgba(0,0,0,0.1)] p-3 md:px-6 flex flex-col md:flex-row justify-between items-center gap-4 z-10">
+            <div class="flex-1 w-full text-[13px]">
+                <div class="mb-2 flex items-center gap-2 bg-white inline-block p-1.5 border border-gray-300 shadow-sm rounded-sm">
+                    <span class="text-red-600 font-bold">Choose your default language:</span>
+                    <select id="default-lang-select" class="ml-2 border border-gray-400 bg-white p-0.5 text-sm focus:outline-none text-gray-800 font-bold" onchange="setGlobalLanguage(this.value)">
+                        <option value="en">English</option>
+                        <option value="hi">Hindi</option>
+                    </select>
+                </div>
+                <div class="flex items-start gap-2 mt-1">
+                    <input type="checkbox" id="declaration-check" class="mt-1 w-4 h-4 cursor-pointer">
+                    <label for="declaration-check" class="text-gray-800 cursor-pointer font-medium leading-snug">
+                        I have read and understood the instructions. All computer hardware allotted to me are in proper working condition. I agree that in case of not adhering to the instructions, I will be disqualified.
+                    </label>
+                </div>
+            </div>
+            <div class="w-full md:w-auto text-center">
+                <button onclick="validateAndStart()" class="bg-[#5cb85c] hover:bg-[#449d44] border border-[#4cae4c] text-white font-bold py-2 px-8 rounded-[2px] text-[15px] shadow-sm whitespace-nowrap transition-colors w-full md:w-auto uppercase tracking-wide">
+                    I am ready to begin
+                </button>
+            </div>
+        </div>
+    </div>
+ 
+    <!-- SAVED QUESTIONS MODAL -->
+    <div id="saved-questions-modal" class="hidden fixed inset-0 z-[10006] bg-slate-900/95 backdrop-blur-md overflow-y-auto p-4 md:p-8 fade-in">
+        <div class="max-w-5xl mx-auto bg-slate-800 rounded-2xl diamond-border p-6 md:p-10 shadow-2xl mt-4 relative">
+            <div class="flex justify-between items-center mb-6 border-b border-slate-700 pb-4">
+                <h2 class="text-2xl font-bold text-amber-300"><i class="fas fa-bookmark mr-2 text-amber-400"></i> Saved Questions Repository</h2>
+                <div class="flex gap-4">
+                    <button onclick="clearAllSavedQuestions()" class="text-sm px-4 py-2 bg-rose-600 hover:bg-rose-700 text-white rounded-lg font-bold transition shadow-md"><i class="fas fa-trash-alt mr-1"></i> Clear All</button>
+                    <button onclick="closeSavedQuestionsModal()" class="text-slate-400 hover:text-white text-3xl"><i class="fas fa-times"></i></button>
+                </div>
+            </div>
+            <div id="saved-questions-list" class="space-y-6">
+                <!-- Content injected here -->
+            </div>
+        </div>
+    </div>
+ 
+    <!-- HISTORY DASHBOARD MODAL -->
+    <div id="history-modal" class="hidden fixed inset-0 z-[10005] bg-slate-900/95 backdrop-blur-md overflow-y-auto p-4 md:p-8 fade-in">
+        <div class="max-w-4xl mx-auto bg-slate-800 rounded-2xl diamond-border p-6 md:p-10 shadow-2xl mt-10">
+            <div class="flex justify-between items-center mb-8 border-b border-slate-700 pb-4">
+                <h2 class="text-2xl font-bold text-amber-300"><i class="fas fa-history mr-2"></i> Previous Attempts</h2>
+                <button onclick="closeHistoryDashboard()" class="text-slate-400 hover:text-white text-3xl"><i class="fas fa-times"></i></button>
+            </div>
+            <div id="history-list" class="space-y-4"></div>
+        </div>
+    </div>
+ 
+
+    <!-- ==================== COUNTDOWN SCREEN ==================== -->
+    <div id="countdown-screen" class="hidden cinematic-bg w-full h-full flex flex-col items-center justify-center text-white relative z-50">
+        <h2 class="text-3xl font-head mb-8">Your Mock Begins In...</h2>
+        <div id="countdown-number" class="text-9xl font-bold text-brand-gold drop-shadow-[0_0_20px_rgba(251,191,36,0.8)]">5</div>
+    </div>
+
+    <!-- ==================== MOCK EXAM SCREEN (EDUQUITY STYLE) ==================== -->
+    <div id="mock-screen" class="hidden w-full h-full bg-white flex flex-col text-sm overflow-hidden">
+        
+        <!-- Top Bar (Unified & Responsive for both Mobile and Desktop) -->
+        <div class="bg-white border-b border-gray-300 shadow-sm shrink-0 flex flex-col md:flex-row justify-between items-center px-3 md:px-4 py-2 gap-2 md:gap-0 z-10">
+            <div class="w-full md:w-auto font-bold text-base md:text-lg text-slate-800 font-head text-center md:text-left tracking-wide">
+                <span class="hidden sm:inline">Latest Pattern </span>Railway Sectional Mock
+            </div>
+            <div class="w-full md:w-auto flex items-center justify-between md:justify-end gap-2 md:gap-4">
+                <!-- Lang Toggle -->
+                <div class="flex items-center gap-1 md:gap-2">
+                    <span class="text-xs text-gray-500 font-medium">View In:</span>
+                    <select id="lang-toggle-uni" onchange="toggleLanguage()" class="border border-gray-300 rounded px-1 py-1 text-xs md:text-sm bg-gray-50 outline-none focus:border-blue-500 cursor-pointer">
+                        <option value="eng">English</option>
+                        <option value="hin">Hindi</option>
+                    </select>
+                </div>
+                <!-- Timer -->
+                <div class="bg-gray-100 border border-gray-300 px-2 md:px-4 py-1 md:py-1.5 rounded flex items-center gap-1 md:gap-2 font-mono text-sm md:text-lg font-bold text-slate-700 justify-center min-w-[80px] md:min-w-[120px]">
+                    <i class="fas fa-clock text-blue-500"></i>
+                    <span class="timer-display">90:00</span>
+                </div>
+                <!-- Submit Btn -->
+                <button onclick="requestSubmit()" class="bg-green-600 hover:bg-green-700 text-white font-bold py-1 md:py-1.5 px-3 md:px-6 rounded shadow transition-colors border border-green-800 text-xs md:text-base shrink-0">
+                    SUBMIT
+                </button>
+            </div>
+        </div>
+
+        <div class="flex flex-1 overflow-hidden relative w-full">
+            <!-- Left Area: Question Panel -->
+            <div class="flex-1 flex flex-col h-full bg-white relative overflow-hidden">
+                
+                <!-- Question Header with Palette Toggle for Mobile -->
+                <div class="border-b border-gray-200 p-2 md:p-3 bg-gray-50 flex justify-between items-center shrink-0 shadow-sm z-10">
+                    <div class="font-bold text-blue-800 text-sm md:text-lg flex items-center gap-1 md:gap-2">
+                        <span>Q.</span>
+                        <span id="q-no-display" class="bg-blue-100 px-2 py-0.5 rounded text-blue-900 border border-blue-200">1</span>
+                    </div>
+                    <div class="flex items-center gap-2 md:gap-4">
+                        <button id="save-question-btn" onclick="toggleSaveQuestion()" class="px-2.5 py-1.5 text-xs md:text-sm rounded border shadow-sm flex items-center gap-1.5 font-semibold transition bg-white border-gray-300 text-gray-600 hover:bg-amber-50 hover:border-amber-300">
+                            <i id="save-question-icon" class="far fa-star text-gray-400"></i> <span id="save-question-label">Save Question</span>
+                        </button>
+                        <span class="text-xs font-semibold text-gray-600 hidden sm:inline">Marks: +1.0, -0.33</span>
+                        <!-- Mobile Palette Button integrated smoothly -->
+                        <button onclick="toggleMobilePalette()" class="md:hidden text-blue-600 font-bold flex items-center gap-1 border border-blue-600 px-3 py-1 rounded bg-blue-50 text-xs shadow-sm">
+                            <i class="fas fa-th"></i> Palette
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Question Content (Scrollable) -->
+                <!-- Strictly flex-1 to auto fill remaining space, NO overlapping fixed padding hacks needed -->
+                <div class="flex-1 overflow-y-auto p-4 md:p-6 text-base md:text-lg relative w-full">
+                    <div id="question-text" class="mb-6 font-medium text-slate-800 leading-relaxed whitespace-pre-wrap"></div>
+                    <div id="options-container" class="space-y-3 max-w-3xl">
+                        <!-- Options generated via JS -->
+                    </div>
+                </div>
+
+                <!-- Action Buttons Bottom Bar -->
+                <!-- Normal static flow component, naturally stays at bottom, NO fixed positioning needed -->
+                <div class="w-full bg-white border-t border-gray-300 md:bg-gray-50 p-2 md:p-4 flex flex-col sm:flex-row gap-2 justify-between items-center shrink-0 z-20 shadow-[0_-4px_10px_rgba(0,0,0,0.05)]">
+                    <div class="flex gap-2 w-full sm:w-auto">
+                        <button onclick="markForReview()" class="flex-1 sm:flex-none bg-blue-500 hover:bg-blue-600 text-white font-semibold py-2.5 md:py-2 px-2 md:px-6 rounded text-xs md:text-sm transition-colors border border-blue-700 truncate">
+                            Mark Review
+                        </button>
+                        <button onclick="clearResponse()" class="flex-1 sm:flex-none bg-white hover:bg-gray-100 text-gray-700 border border-gray-400 font-semibold py-2.5 md:py-2 px-2 md:px-6 rounded text-xs md:text-sm transition-colors">
+                            Clear
+                        </button>
+                    </div>
+                    
+                    <button onclick="saveAndNext()" class="w-full sm:w-auto bg-blue-600 hover:bg-blue-700 text-white font-bold py-3 md:py-2 px-8 rounded text-sm md:text-base shadow-md transition-colors border border-blue-800 uppercase tracking-wider">
+                        Save & Next
+                    </button>
+                </div>
+            </div>
+
+            <!-- Right Area: Palette Panel (Fixed overlay on Mobile, Sidebar on Desktop) -->
+            <div id="palette-panel" class="fixed inset-y-0 right-0 transform translate-x-full transition-transform duration-300 md:relative md:translate-x-0 w-[85%] md:w-80 bg-white shadow-[-5px_0_15px_rgba(0,0,0,0.1)] md:shadow-none md:border-l md:border-gray-300 z-[60] md:z-auto flex flex-col shrink-0">
+                <div class="p-3 bg-blue-600 text-white font-bold flex justify-between items-center shrink-0">
+                    <div class="flex items-center gap-2">
+                        <img src="https://ui-avatars.com/api/?name=Aspirant&background=fff&color=2563eb" class="w-8 h-8 rounded-full border border-white" alt="User">
+                        <span>Aspirant</span>
+                    </div>
+                    <button class="md:hidden text-white" onclick="toggleMobilePalette()"><i class="fas fa-times text-2xl px-2"></i></button>
+                </div>
+                
+                <div class="p-4 grid grid-cols-2 gap-2 text-xs border-b border-gray-200 shrink-0 bg-gray-50">
+                    <div class="flex items-center gap-2"><div class="palette-btn pal-answered w-6 h-6 text-[10px]" id="cnt-ans">0</div> Answered</div>
+                    <div class="flex items-center gap-2"><div class="palette-btn pal-not-answered w-6 h-6 text-[10px]" id="cnt-notans">0</div> Not Answered</div>
+                    <div class="flex items-center gap-2"><div class="palette-btn pal-not-visited w-6 h-6 text-[10px]" id="cnt-notvis">25</div> Not Visited</div>
+                    <div class="flex items-center gap-2"><div class="palette-btn pal-marked w-6 h-6 text-[10px]" id="cnt-mark">0</div> Marked for Review</div>
+                    <div class="flex items-center gap-2 col-span-2 mt-1"><div class="palette-btn pal-ans-marked w-6 h-6 text-[10px]" id="cnt-ansmark">0</div> Answered & Marked</div>
+                </div>
+
+                <div class="p-4 flex-1 overflow-y-auto bg-blue-50/30">
+                    <div class="font-bold text-gray-700 mb-3 border-b pb-1">Quantitative Aptitude</div>
+                    <div id="question-grid" class="grid grid-cols-5 gap-3">
+                        <!-- Grid buttons generated by JS -->
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== SUBMISSION CONFIRMATION POPUP ==================== -->
+    <div id="submit-popup" class="hidden fixed inset-0 bg-black/60 backdrop-blur-sm z-[100] flex items-center justify-center p-4">
+        <div class="bg-white rounded-xl shadow-2xl w-full max-w-md overflow-hidden animate-slide-up">
+            <div class="bg-brand-dark p-4 text-white flex items-center gap-3">
+                <i class="fas fa-exclamation-triangle text-brand-gold text-2xl"></i>
+                <h3 class="text-xl font-bold font-head">Confirm Submission</h3>
+            </div>
+            <div class="p-6">
+                <p class="text-slate-700 text-lg mb-2">Are you sure you want to submit the test?</p>
+                <p class="text-sm text-brand-red font-semibold mb-6"><i class="fas fa-info-circle"></i> Once submitted, you cannot change your answers.</p>
+                
+                <div class="grid grid-cols-2 gap-4 text-center text-sm mb-6 bg-slate-50 p-4 rounded-lg border border-slate-200">
+                    <div><span class="block font-bold text-xl text-green-600" id="pop-ans">0</span>Answered</div>
+                    <div><span class="block font-bold text-xl text-slate-500" id="pop-not">25</span>Unanswered</div>
+                </div>
+
+                <div class="flex justify-end gap-3">
+                    <button onclick="closeSubmitPopup()" class="px-5 py-2 border border-gray-300 rounded font-semibold text-gray-700 hover:bg-gray-50 transition-colors">Cancel</button>
+                    <button onclick="executeSubmit()" id="final-submit-btn" class="px-5 py-2 bg-green-600 hover:bg-green-700 text-white rounded font-bold shadow transition-colors flex items-center gap-2">
+                        Yes, Submit
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- ==================== TELEGRAM GATE (MANDATORY) ==================== -->
+    <div id="telegram-gate" class="hidden fixed inset-0 bg-brand-dark z-[110] flex items-center justify-center p-4">
+        <div class="glass-card max-w-lg w-full rounded-2xl p-8 text-center shadow-[0_0_40px_rgba(59,130,246,0.3)] animate-slide-up">
+            <div class="w-20 h-20 bg-blue-500 rounded-full flex items-center justify-center mx-auto mb-6 text-white text-4xl shadow-lg shadow-blue-500/50">
+                <i class="fab fa-telegram-plane"></i>
+            </div>
+          <h2 class="text-3xl font-bold font-head text-white mb-2">Final Step to Result</h2>
+            <p class="text-slate-300 mb-8 text-lg">Join our official channel for detailed doubts solving, strategies, and exact exam-level content.</p>
+            
+            <a href="https://t.me/ExamRojgaar" target="_blank" onclick="unlockResult()" class="block w-full bg-[#0088cc] hover:bg-[#0077b5] text-white font-bold py-4 rounded-xl text-xl transition-transform transform hover:scale-105 shadow-xl mb-4">
+                Join ER-UPDATES Telegram
+            </a>
+            
+            <p class="text-xs text-slate-400 mt-4">* Clicking the button above is mandatory to generate your deep analysis report.</p>
+        </div>
+    </div>
+
+    <!-- ==================== RESULT & ANALYSIS DASHBOARD ==================== -->
+    <div id="result-screen" class="hidden w-full h-full bg-slate-50 overflow-y-auto">
+        
+        <!-- Header -->
+        <div class="bg-brand-dark text-white p-6 shadow-md shrink-0 relative overflow-hidden">
+            <div class="absolute inset-0 bg-[url('data:image/svg+xml;base64,PHN2ZyB3aWR0aD0iMjAiIGhlaWdodD0iMjAiIHhtbG5zPSJodHRwOi8vd3d3LnczLm9yZy8yMDAwL3N2ZyI+PGNpcmNsZSBjeD0iMiIgY3k9IjIiIHI9IjIiIGZpbGw9IiNmZmZmZmYiIGZpbGwtb3BhY2l0eT0iMC4wNSIvPjwvc3ZnPg==')]"></div>
+            <div class="max-w-7xl mx-auto flex flex-col md:flex-row justify-between items-center relative z-10 gap-4">
+                <div>
+                    <h1 class="text-2xl font-bold font-head tracking-wide">Performance Dashboard</h1>
+                    <p class="text-brand-accent font-medium mt-1">EXAM ROJGAAR MOCKS</p>
+                </div>
+                <div class="flex items-center gap-3">
+                    <button id="history-result-back" onclick="returnFromHistory()" class="hidden px-4 py-2 bg-slate-700 hover:bg-slate-600 border border-slate-500 rounded-lg text-sm font-semibold transition-colors">
+                        <i class="fas fa-arrow-left mr-1"></i> Back to Home
+                    </button>
+                    <div class="flex items-center gap-3 bg-slate-800/80 border border-slate-600 px-4 py-2 rounded-lg">
+                        <i class="fab fa-telegram text-[#0088cc] text-xl"></i>
+                        <a href="https://t.me/ExamRojgaar" target="_blank" class="text-sm font-semibold hover:text-white transition-colors">Join ER-UPDATES</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="max-w-7xl mx-auto p-4 md:p-6 space-y-6 pb-20">
+            
+            <!-- Psychological Feedback & Main Stats -->
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+                <!-- Feedback Card -->
+                <div class="lg:col-span-2 bg-white rounded-xl shadow-sm border border-slate-200 p-6 flex flex-col justify-center relative overflow-hidden">
+                    <div id="res-feedback-bg" class="absolute top-0 right-0 w-32 h-32 opacity-10 rounded-bl-full transform translate-x-10 -translate-y-10"></div>
+                    <!-- Test Details: displayed above Mentor Review -->
+                <div id="result-attempt-details" class="bg-white rounded-xl shadow-sm border border-slate-200 p-4 md:p-5 mb-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                        <div class="border-l-4 border-blue-500 pl-3">
+                            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Paper Name</div>
+                            <div id="res-paper-name" class="text-sm md:text-base font-bold text-slate-800 mt-1">--</div>
+                        </div>
+                        <div class="border-l-4 border-indigo-500 pl-3">
+                            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Subject</div>
+                            <div id="res-subject" class="text-sm md:text-base font-bold text-slate-800 mt-1">--</div>
+                        </div>
+                        <div class="border-l-4 border-emerald-500 pl-3">
+                            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Candidate Name</div>
+                            <div id="res-candidate-name" class="text-sm md:text-base font-bold text-slate-800 mt-1">--</div>
+                        </div>
+                        <div class="border-l-4 border-amber-500 pl-3">
+                            <div class="text-xs font-bold text-slate-500 uppercase tracking-wide">Date</div>
+                            <div id="res-date" class="text-sm md:text-base font-bold text-slate-800 mt-1">--</div>
+                        </div>
+                    </div>
+                </div>
+
+                <h2 class="text-lg font-bold text-slate-500 uppercase tracking-wider mb-2">Mentor Review</h2>
+                    <div id="res-feedback-msg" class="text-2xl md:text-3xl font-head font-bold text-slate-800 leading-tight mb-4">
+                        <!-- Filled by JS -->
+                    </div>
+                    <p id="res-feedback-sub" class="text-slate-600 font-medium"></p>
+                </div>
+
+                <!-- Rank Card -->
+                <div class="bg-gradient-to-br from-blue-600 to-indigo-800 rounded-xl shadow-lg p-6 text-white relative overflow-hidden flex flex-col justify-center items-center text-center">
+                    <i class="fas fa-trophy absolute top-[-20px] left-[-20px] text-8xl text-white opacity-10 transform -rotate-12"></i>
+                    <div class="text-sm font-semibold text-blue-200 uppercase tracking-widest mb-1">Student Rank</div>
+                    <div class="text-5xl font-black mb-2 drop-shadow-md" id="res-rank">--</div>
+                    <div class="text-blue-100 font-medium">Rank among <span id="res-participant-count">--</span> students</div>
+                    <div class="text-[11px] text-blue-200/80 mt-1">Based on best recorded score per student on this device</div>
+                    <div class="mt-4 pt-4 border-t border-blue-500/50 w-full flex justify-between items-center">
+                        <span class="text-sm font-semibold">Percentile:</span>
+                        <span class="text-xl font-bold text-brand-gold" id="res-percentile">--%</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Detailed Stats Grid -->
+            <div class="grid grid-cols-2 md:grid-cols-4 gap-4">
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <div class="text-slate-500 text-sm font-semibold mb-1">Final Score</div>
+                    <div class="text-3xl font-bold text-slate-800" id="res-score">--/50</div>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <div class="text-slate-500 text-sm font-semibold mb-1">Attempted</div>
+                    <div class="text-3xl font-bold text-blue-600">  <span id="res-attempted">--</span>/<span id="res-total">--</span></div>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <div class="text-slate-500 text-sm font-semibold mb-1">Correct / Wrong</div>
+                    <div class="text-2xl font-bold">
+                        <span class="text-green-500" id="res-correct">--</span> <span class="text-slate-300">/</span> <span class="text-red-500" id="res-wrong">--</span>
+                    </div>
+                </div>
+                <div class="bg-white p-5 rounded-xl shadow-sm border border-slate-200 text-center">
+                    <div class="text-slate-500 text-sm font-semibold mb-1">Accuracy</div>
+                    <div class="text-3xl font-bold text-brand-gold" id="res-accuracy">--%</div>
+                </div>
+            </div>
+
+            <!-- Smart Insights -->
+            <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                <div class="bg-slate-50 border-b border-slate-200 p-4">
+                    <h3 class="text-lg font-bold text-slate-800 flex items-center gap-2"><i class="fas fa-brain text-purple-600"></i> Smart AI Insights</h3>
+                </div>
+                <div class="p-6 grid grid-cols-1 md:grid-cols-2 gap-6" id="res-insights">
+                    <!-- Filled by JS -->
+                </div>
+            </div>
+
+            <!-- Telegram Promo Box -->
+            <div class="bg-gradient-to-r from-slate-800 to-brand-dark rounded-xl shadow-md p-6 text-center text-white border border-slate-700">
+                <h3 class="text-xl font-bold mb-2">Want to master these questions?</h3>
+                <p class="text-slate-300 mb-4 max-w-2xl mx-auto">Join our discussion group to connect with mentors, admins, and top doubt solvers who will help you with the best possible approaches and solutions.</p>
+                <a href="https://t.me/ExamRojgaar" target="_blank" class="inline-block bg-[#0088cc] hover:bg-[#0077b5] text-white font-bold py-2 px-8 rounded-lg shadow transition-colors">
+                    <i class="fab fa-telegram mr-2"></i> Join ER-UPDATES Group
+                </a>
+            </div>
+
+            <!-- Detailed Question Analysis (CRITICAL FORMAT REQUIRED) -->
+            <div>
+                <div class="flex justify-between items-center mb-4 mt-8">
+                    <h3 class="text-2xl font-bold text-slate-800 font-head">Detailed Question Analysis</h3>
+                    <div class="flex gap-2">
+                        <button onclick="filterAnalysis('all')" class="an-filter active px-3 py-1 rounded bg-blue-600 text-white text-sm font-semibold">All</button>
+                        <button onclick="filterAnalysis('correct')" class="an-filter px-3 py-1 rounded bg-white border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">Correct</button>
+                        <button onclick="filterAnalysis('wrong')" class="an-filter px-3 py-1 rounded bg-white border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">Wrong</button>
+                        <button onclick="filterAnalysis('skipped')" class="an-filter px-3 py-1 rounded bg-white border border-slate-300 text-slate-600 text-sm font-semibold hover:bg-slate-50">Skipped</button>
+                    </div>
+                </div>
+
+                <div id="analysis-container" class="space-y-6">
+                    <!-- Populated by JS -->
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <!-- ==================== SCRIPT ==================== -->
+    <script>
+        // --- DATA PREPARATION (MATHEMATICALLY CORRECTED) ---
+       const totalTime = 90 * 60; // 10 minutes in seconds // mins
+
+const rawData = 
+[{
+    "id": 1,
+    "eng": "From the top of a 75-meter-high lighthouse, the angles of depression of two ships are 30° and 45°. If the two ships are on the same side of the lighthouse and in a straight line with its base, find the distance between the two ships. (Use √3 = 1.732)",
+    "hin": "75 मीटर ऊँचे एक प्रकाशस्तंभ के शीर्ष से दो जहाजों के अवनमन कोण 30° और 45° हैं। यदि दोनों जहाज प्रकाशस्तंभ के एक ही ओर और उसके आधार के साथ एक सीधी रेखा में हैं, तो दोनों जहाजों के बीच की दूरी ज्ञात कीजिए। (√3 = 1.732 का प्रयोग करें)",
+    "optE": [
+      "54.9 meters",
+      "52.5 meters",
+      "58.4 meters",
+      "61.2 meters"
+    ],
+    "optH": [
+      "54.9 मीटर",
+      "52.5 मीटर",
+      "58.4 मीटर",
+      "61.2 मीटर"
+    ],
+    "ans": 0,
+    "solE": "Distance of the nearer ship = 75 / tan 45° = 75 m. Distance of the farther ship = 75 / tan 30° = 75√3 m. Distance between the ships = 75(√3 - 1) = 75 × (1.732 - 1) = 75 × 0.732 = 54.9 meters.",
+    "solH": "निकट वाले जहाज की दूरी = 75 / tan 45° = 75 मीटर। दूर वाले जहाज की दूरी = 75 / tan 30° = 75√3 मीटर। दोनों जहाजों के बीच की दूरी = 75(√3 - 1) = 75 × 0.732 = 54.9 मीटर।"
+  },
+  {
+    "id": 2,
+    "eng": "A pentagon is divided into three triangles by drawing diagonals from one of its vertices. The areas of two of these triangles are 24 cm² and 30 cm². The third triangle has a base of 12 cm and a height of 38 cm. What is the area (in cm²) of the pentagon?",
+    "hin": "एक पंचभुज के एक शीर्ष से विकर्ण खींचकर उसे तीन त्रिभुजों में विभाजित किया जाता है। इनमें से दो त्रिभुजों के क्षेत्रफल 24 सेमी² और 30 सेमी² हैं। तीसरे त्रिभुज का आधार 12 सेमी और ऊँचाई 38 सेमी है। पंचभुज का क्षेत्रफल (सेमी² में) कितना है?",
+    "optE": [
+      "282",
+      "242",
+      "275",
+      "228"
+    ],
+    "optH": [
+      "282",
+      "242",
+      "275",
+      "228"
+    ],
+    "ans": 0,
+    "solE": "Area of the third triangle = (1/2) × 12 × 38 = 228 cm². Total area of the pentagon = 24 + 30 + 228 = 282 cm².",
+    "solH": "तीसरे त्रिभुज का क्षेत्रफल = (1/2) × 12 × 38 = 228 सेमी²। पंचभुज का कुल क्षेत्रफल = 24 + 30 + 228 = 282 सेमी²।"
+  },
+  {
+    "id": 3,
+    "eng": "The price of an article is successively increased by 9% and 13%. Find the percentage increase in the price of the article.",
+    "hin": "एक वस्तु के मूल्य में क्रमशः 9% और 13% की क्रमिक वृद्धि की जाती है। वस्तु के मूल्य में कुल प्रतिशत वृद्धि ज्ञात कीजिए।",
+    "optE": [
+      "23.17%",
+      "22.57%",
+      "20.68%",
+      "24.69%"
+    ],
+    "optH": [
+      "23.17%",
+      "22.57%",
+      "20.68%",
+      "24.69%"
+    ],
+    "ans": 0,
+    "solE": "Net percentage increase = a + b + (a × b)/100 = 9 + 13 + (9 × 13)/100 = 22 + 1.17 = 23.17%.",
+    "solH": "कुल प्रतिशत वृद्धि = a + b + (a × b)/100 = 9 + 13 + (9 × 13)/100 = 22 + 1.17 = 23.17%।"
+  },
+  {
+    "id": 4,
+    "eng": "The present age of a father is equal to sum of ages of his son and daughter. Ten years ago from now, the age of the father was double the age of the son and four times the age of the daughter. The total present age of the father, daughter and son is ____ years.",
+    "hin": "एक पिता की वर्तमान आयु उसके पुत्र और पुत्री की आयु के योग के बराबर है। अब से दस वर्ष पहले, पिता की आयु पुत्र की आयु की दोगुनी और पुत्री की आयु की चार गुनी थी। पिता, पुत्री और पुत्र की कुल वर्तमान आयु ____ वर्ष है।",
+    "optE": [
+      "100",
+      "120",
+      "80",
+      "60"
+    ],
+    "optH": [
+      "100",
+      "120",
+      "80",
+      "60"
+    ],
+    "ans": 0,
+    "solE": "Ten years ago, let the father's age be 4k, so son = 2k and daughter = k. Today: father = 4k + 10, son = 2k + 10, daughter = k + 10. Given 4k + 10 = (2k + 10) + (k + 10) => 4k + 10 = 3k + 20 => k = 10. Present ages: father = 50, son = 30, daughter = 20. Total = 50 + 30 + 20 = 100 years.",
+    "solH": "दस वर्ष पहले माना पिता की आयु 4k थी, तो पुत्र = 2k और पुत्री = k। वर्तमान में: 4k + 10 = (2k + 10) + (k + 10) => k = 10। वर्तमान आयु: पिता = 50, पुत्र = 30, पुत्री = 20। कुल आयु = 50 + 30 + 20 = 100 वर्ष।"
+  },
+  {
+    "id": 5,
+    "eng": "A positive integer N divides 228, leaving a remainder of 18. What is the greatest two-digit value of N?",
+    "hin": "एक धनात्मक पूर्णांक N, 228 को विभाजित करने पर शेषफल 18 छोड़ता है। N का सबसे बड़ा दो-अंकीय मान क्या है?",
+    "optE": [
+      "60",
+      "70",
+      "42",
+      "84"
+    ],
+    "optH": [
+      "60",
+      "70",
+      "42",
+      "84"
+    ],
+    "ans": 1,
+    "solE": "N must divide 228 - 18 = 210 and satisfy N > 18. The two-digit divisors of 210 are 21, 30, 35, 42, and 70. The greatest two-digit value of N is 70.",
+    "solH": "N को 228 - 18 = 210 को विभाजित करना चाहिए और N > 18 होना चाहिए। 210 के दो-अंकीय भाजक 21, 30, 35, 42 और 70 हैं। अतः N का सबसे बड़ा दो-अंकीय मान 70 है।"
+  },
+  {
+    "id": 6,
+    "eng": "Pipes, A and B, can fill a tank in 10 hours. Pipes, B and C, can fill the same tank in 20 hours. If pipe B alone can fill the same tank in 30 hours, how much time will the pipes A and C take together to fill the same tank?",
+    "hin": "पाइप A और B एक टंकी को 10 घंटे में भर सकते हैं। पाइप B और C उसी टंकी को 20 घंटे में भर सकते हैं। यदि पाइप B अकेले उसी टंकी को 30 घंटे में भर सकता है, तो पाइप A और C मिलकर उसी टंकी को भरने में कितना समय लेंगे?",
+    "optE": [
+      "13 hours",
+      "14 hours",
+      "12 hours",
+      "16 hours"
+    ],
+    "optH": [
+      "13 घंटे",
+      "14 घंटे",
+      "12 घंटे",
+      "16 घंटे"
+    ],
+    "ans": 2,
+    "solE": "Rate(A) = 1/10 - 1/30 = 2/30 = 1/15 tank/hr. Rate(C) = 1/20 - 1/30 = 1/60 tank/hr. Combined rate(A + C) = 1/15 + 1/60 = 5/60 = 1/12 tank/hr. Time taken = 12 hours.",
+    "solH": "A की दर = 1/10 - 1/30 = 1/15 भाग/घंटा। C की दर = 1/20 - 1/30 = 1/60 भाग/घंटा। A और C की संयुक्त दर = 1/15 + 1/60 = 5/60 = 1/12 भाग/घंटा। अतः लगा समय = 12 घंटे।"
+  },
+  {
+    "id": 7,
+    "eng": "Chetan’s salary is ₹16,000 per month. He spends ₹6,000 on house rent, ₹1,500 on bills and the rest of the amount is his monthly savings. Find his savings (in ₹) in a year, if in the month of his birthday he spent his complete monthly saving for birthday celebration.",
+    "hin": "चेतन का मासिक वेतन ₹16,000 है। वह ₹6,000 मकान के किराए पर, ₹1,500 बिलों पर खर्च करता है और शेष राशि उसकी मासिक बचत है। एक वर्ष में उसकी कुल बचत (₹ में) ज्ञात कीजिए, यदि अपने जन्मदिन के महीने में उसने अपनी पूरी मासिक बचत जन्मदिन मनाने पर खर्च कर दी।",
+    "optE": [
+      "85000",
+      "76500",
+      "102000",
+      "93500"
+    ],
+    "optH": [
+      "85000",
+      "76500",
+      "102000",
+      "93500"
+    ],
+    "ans": 3,
+    "solE": "Monthly saving = 16,000 - (6,000 + 1,500) = ₹8,500. Since he saves in 11 months of the year, total annual saving = 11 × 8,500 = ₹93,500.",
+    "solH": "मासिक बचत = 16,000 - (6,000 + 1,500) = ₹8,500। चूँकि वह वर्ष के 11 महीनों में बचत करता है, इसलिए वार्षिक बचत = 11 × 8,500 = ₹93,500।"
+  },
+  {
+    "id": 8,
+    "eng": "Simplify: [(13/21) / (13/10)] ÷ (5/9 × 18/15 + 5/7) + 10/6 ÷ 29/15 of 15/6",
+    "hin": "सरल कीजिए: [(13/21) / (13/10)] ÷ (5/9 × 18/15 + 5/7) + 10/6 ÷ (15/6 का 29/15)",
+    "optE": [
+      "13/36",
+      "10/27",
+      "20/29",
+      "26/37"
+    ],
+    "optH": [
+      "13/36",
+      "10/27",
+      "20/29",
+      "26/37"
+    ],
+    "ans": 2,
+    "solE": "First part: (13/21) / (13/10) = 10/21. Inside bracket: (5/9 × 18/15) + 5/7 = 2/3 + 5/7 = 29/21. Dividing gives (10/21) ÷ (29/21) = 10/29. Second part: 29/15 of 15/6 = 29/6, and (10/6) ÷ (29/6) = 10/29. Adding both parts: 10/29 + 10/29 = 20/29.",
+    "solH": "पहला भाग: (13/21) / (13/10) = 10/21। कोष्ठक: (5/9 × 18/15) + 5/7 = 2/3 + 5/7 = 29/21। भाग देने पर: (10/21) ÷ (29/21) = 10/29। दूसरा भाग: (29/15 × 15/6) = 29/6, तथा (10/6) ÷ (29/6) = 10/29। जोड़ने पर: 10/29 + 10/29 = 20/29।"
+  },
+  {
+    "id": 9,
+    "eng": "A faster train overtakes a slower train, both moving in the same direction. The faster train takes 36 seconds to completely pass the slower train. A passenger sitting in the faster train observes that he passes the slower train in 12 seconds. Find the ratio of the length of the faster train to the length of the slower train.",
+    "hin": "एक तेज रेलगाड़ी समान दिशा में चल रही एक धीमी रेलगाड़ी को ओवरटेक करती है। तेज रेलगाड़ी धीमी रेलगाड़ी को पूरी तरह पार करने में 36 सेकंड लेती है। तेज रेलगाड़ी में बैठा एक यात्री देखता है कि वह धीमी रेलगाड़ी को 12 सेकंड में पार करता है। तेज रेलगाड़ी की लंबाई और धीमी रेलगाड़ी की लंबाई का अनुपात ज्ञात कीजिए।",
+    "optE": [
+      "3 : 2",
+      "3 : 1",
+      "1 : 1",
+      "2 : 1"
+    ],
+    "optH": [
+      "3 : 2",
+      "3 : 1",
+      "1 : 1",
+      "2 : 1"
+    ],
+    "ans": 3,
+    "solE": "Let relative speed be v. Passing the slower train takes 12 s, so L_slow = 12v. Passing both lengths takes 36 s, so L_fast + L_slow = 36v => L_fast = 24v. Ratio L_fast : L_slow = 24v : 12v = 2 : 1.",
+    "solH": "माना सापेक्ष चाल v है। धीमी रेलगाड़ी की लंबाई = 12v। दोनों रेलगाड़ियों की कुल लंबाई = 36v => तेज रेलगाड़ी की लंबाई = 24v। अनुपात = 24v : 12v = 2 : 1।"
+  },
+  {
+    "id": 10,
+    "eng": "Two trains, 130 meters and 120 meters long, are running on parallel tracks in the same direction at speeds of 62 km/hr and 44 km/hr, respectively. How much time will the faster train take to completely cross the slower one?",
+    "hin": "130 मीटर और 120 मीटर लंबी दो रेलगाड़ियाँ समानांतर पटरियों पर एक ही दिशा में क्रमशः 62 किमी/घंटा और 44 किमी/घंटा की चाल से चल रही हैं। तेज रेलगाड़ी धीमी रेलगाड़ी को पूरी तरह पार करने में कितना समय लेगी?",
+    "optE": [
+      "45 seconds",
+      "50 seconds",
+      "60 seconds",
+      "55 seconds"
+    ],
+    "optH": [
+      "45 सेकंड",
+      "50 सेकंड",
+      "60 सेकंड",
+      "55 सेकंड"
+    ],
+    "ans": 1,
+    "solE": "Total distance = 130 + 120 = 250 m. Relative speed = 62 - 44 = 18 km/hr = 18 × (5/18) = 5 m/s. Time taken = 250 / 5 = 50 seconds.",
+    "solH": "कुल दूरी = 130 + 120 = 250 मीटर। सापेक्ष चाल = 62 - 44 = 18 किमी/घंटा = 5 मी/से। समय = 250 / 5 = 50 सेकंड।"
+  },
+  {
+    "id": 11,
+    "eng": "If the average of four numbers is 15, and three of the numbers are 10, 20, and 25, what is the fourth number?",
+	"hin": "यदि चार संख्याओं का औसत 15 है, और उनमें से तीन संख्याएँ 10, 20 और 25 हैं, तो चौथी संख्या क्या है?",
+"optE": [
+"5",
+"10",
+"15",
+"20"
+],
+"optH": [
+"5",
+"10",
+"15",
+"20"
+],
+"ans": 0,
+"solE": "Sum of the four numbers = 15 × 4 = 60. Fourth number = 60 - (10 + 20 + 25) = 60 - 55 = 5.",
+"solH": "चारों संख्याओं का योग = 15 × 4 = 60। चौथी संख्या = 60 - (10 + 20 + 25) = 5।"
+},
+{
+"id": 12,
+"eng": "In △ABC, ∠A = (3x − 7)°, ∠B = 2∠A and ∠C = (4x + 6)°. Find the value of ∠A + ∠C.",
+"hin": "△ABC में, ∠A = (3x − 7)°, ∠B = 2∠A और ∠C = (4x + 6)° है। ∠A + ∠C का मान ज्ञात कीजिए।",
+"optE": [
+"115°",
+"148°",
+"135°",
+"104°"
+],
+"optH": [
+"115°",
+"148°",
+"135°",
+"104°"
+],
+"ans": 3,
+"solE": "Angle sum of △ABC: ∠A + 2∠A + ∠C = 180° => 3(3x - 7) + (4x + 6) = 180 => 13x - 15 = 180 => 13x = 195 => x = 15. Thus ∠A = 3(15) - 7 = 38° and ∠C = 4(15) + 6 = 66°, so ∠A + ∠C = 38° + 66° = 104°.",
+"solH": "△ABC के कोणों का योग: ∠A + 2∠A + ∠C = 180° => 3(3x - 7) + (4x + 6) = 180 => 13x = 195 => x = 15। अतः ∠A = 38° और ∠C = 66°, इसलिए ∠A + ∠C = 38° + 66° = 104°।"
+},
+{
+"id": 13,
+"eng": "The simple interest on a certain sum for 4 years at 10% interest per annum is ₹3,200. What will be the amount payable after 6 years at the same rate?",
+"hin": "एक निश्चित धनराशि पर 10% वार्षिक ब्याज दर से 4 वर्षों का साधारण ब्याज ₹3,200 है। समान दर पर 6 वर्षों के बाद देय मिश्रधन कितना होगा?",
+"optE": [
+"₹12,800",
+"₹12,400",
+"₹11,800",
+"₹11,400"
+],
+"optH": [
+"₹12,800",
+"₹12,400",
+"₹11,800",
+"₹11,400"
+],
+"ans": 0,
+"solE": "Principal P = (3,200 × 100) / (4 × 10) = ₹8,000. Simple interest for 6 years = (8,000 × 6 × 10) / 100 = ₹4,800. Total amount payable = 8,000 + 4,800 = ₹12,800.",
+"solH": "मूलधन P = (3,200 × 100) / (4 × 10) = ₹8,000। 6 वर्षों का साधारण ब्याज = (8,000 × 6 × 10) / 100 = ₹4,800। कुल देय मिश्रधन = 8,000 + 4,800 = ₹12,800।"
+},
+{
+"id": 14,
+"eng": "A and B can complete a piece of work in 12 days and 6 days, respectively. Both work together for 2 days and then A leaves. B completes the remaining work alone. In how many days is the whole work completed?",
+"hin": "A और B एक कार्य को क्रमशः 12 दिन और 6 दिन में पूरा कर सकते हैं। दोनों 2 दिन तक एक साथ कार्य करते हैं और फिर A चला जाता है। शेष कार्य B अकेले पूरा करता है। पूरा कार्य कितने दिनों में समाप्त होता है?",
+"optE": [
+"6",
+"4",
+"5",
+"3"
+],
+"optH": [
+"6",
+"4",
+"5",
+"3"
+],
+"ans": 2,
+"solE": "Combined rate = 1/12 + 1/6 = 1/4 per day. Work done in 2 days = 2 × (1/4) = 1/2. Remaining work = 1/2, which B completes at 1/6 per day in (1/2) ÷ (1/6) = 3 days. Total days = 2 + 3 = 5 days.",
+"solH": "संयुक्त दर = 1/12 + 1/6 = 1/4 प्रतिदिन। 2 दिनों का कार्य = 1/2। शेष 1/2 कार्य को B (1/6 प्रतिदिन की दर से) 3 दिनों में पूरा करेगा। कुल समय = 2 + 3 = 5 दिन।"
+},
+{
+"id": 15,
+"eng": "₹5,278 is divided among X, Y, and Z in such a way that if ₹67, ₹61, and ₹68 are deducted from their respective shares, they have money in the ratio 8 : 20 : 5. Find X’s share after deduction.",
+"hin": "₹5,278 को X, Y और Z के बीच इस प्रकार बाँटा जाता है कि यदि उनके संबंधित हिस्सों में से ₹67, ₹61 और ₹68 घटा दिए जाएँ, तो उनके पास शेष राशि का अनुपात 8 : 20 : 5 हो जाता है। कटौती के बाद X का हिस्सा ज्ञात कीजिए।",
+"optE": [
+"₹1,132",
+"₹1,082",
+"₹1,232",
+"₹1,332"
+],
+"optH": [
+"₹1,132",
+"₹1,082",
+"₹1,232",
+"₹1,332"
+],
+"ans": 2,
+"solE": "Total deduction = 67 + 61 + 68 = ₹196. Remaining amount = 5,278 - 196 = ₹5,082. Total ratio parts = 8 + 20 + 5 = 33. X's share after deduction = (8 / 33) × 5,082 = 8 × 154 = ₹1,232.",
+"solH": "कुल कटौती = 67 + 61 + 68 = ₹196। शेष राशि = 5,278 - 196 = ₹5,082। अनुपात का योग = 8 + 20 + 5 = 33। कटौती के बाद X का हिस्सा = (8 / 33) × 5,082 = 8 × 154 = ₹1,232।"
+},
+{
+"id": 16,
+"eng": "Surjeet buys 20 kg of sugar for ₹900. He sells 18 kg of sugar for ₹918. What is the percentage profit made by Surjeet?",
+"hin": "सुरजीत 20 किग्रा चीनी ₹900 में खरीदता है। वह 18 किग्रा चीनी ₹918 में बेचता है। सुरजीत द्वारा अर्जित लाभ प्रतिशत क्या है?",
+"optE": [
+"13 1/9%",
+"11 1/9%",
+"13 1/3%",
+"11 1/3%"
+],
+"optH": [
+"13 1/9%",
+"11 1/9%",
+"13 1/3%",
+"11 1/3%"
+],
+"ans": 2,
+"solE": "Cost price per kg = 900 / 20 = ₹45. Selling price per kg = 918 / 18 = ₹51. Profit per kg = ₹6, so profit percentage = (6 / 45) × 100 = 40/3% = 13 1/3%.",
+"solH": "प्रति किग्रा क्रय मूल्य = 900 / 20 = ₹45। प्रति किग्रा विक्रय मूल्य = 918 / 18 = ₹51। लाभ प्रतिशत = (6 / 45) × 100 = 40/3% = 13 1/3%।"
+},
+{
+"id": 17,
+"eng": "A trader buys a mobile phone for ₹8,000, spends ₹500 on repairs, and sells it at a profit of 20% on the total cost. Later, the buyer resells it at a loss of 25%. What price does the final buyer pay for the mobile phone?",
+"hin": "एक व्यापारी ₹8,000 में एक मोबाइल फोन खरीदता है, ₹500 उसकी मरम्मत पर खर्च करता है, और कुल लागत पर 20% लाभ पर उसे बेच देता है। बाद में खरीदार उसे 25% की हानि पर पुनः बेच देता है। अंतिम खरीदार मोबाइल फोन के लिए कितना मूल्य चुकाता है?",
+"optE": [
+"₹7000",
+"₹7650",
+"₹10500",
+"₹960"
+],
+"optH": [
+"₹7000",
+"₹7650",
+"₹10500",
+"₹960"
+],
+"ans": 1,
+"solE": "Total cost = 8,000 + 500 = ₹8,500. First selling price = 8,500 × 1.20 = ₹10,200. Final selling price after 25% loss = 10,200 × 0.75 = ₹7,650.",
+"solH": "कुल लागत = 8,000 + 500 = ₹8,500। पहला विक्रय मूल्य = 8,500 × 1.20 = ₹10,200। 25% हानि के बाद अंतिम विक्रय मूल्य = 10,200 × 0.75 = ₹7,650।"
+},
+{
+"id": 18,
+"eng": "Simplify: 8² + √(8²) − √49 − 6",
+"hin": "सरल कीजिए: 8² + √(8²) − √49 − 6",
+"optE": [
+"53",
+"59",
+"50",
+"66"
+],
+"optH": [
+"53",
+"59",
+"50",
+"66"
+],
+"ans": 1,
+"solE": "8² = 64, √(8²) = 8, and √49 = 7. Evaluating gives 64 + 8 - 7 - 6 = 59.",
+"solH": "8² = 64, √(8²) = 8 और √49 = 7। हल करने पर: 64 + 8 - 7 - 6 = 59।"
+},
+{
+"id": 19,
+"eng": "Ravi buys an article with a discount of 25% on its marked price. He makes a profit of 10% by selling it at ₹1,320. The marked price of the article was:",
+"hin": "रवि एक वस्तु उसके अंकित मूल्य पर 25% की छूट के साथ खरीदता है। वह इसे ₹1,320 में बेचकर 10% का लाभ कमाता है। वस्तु का अंकित मूल्य क्या था?",
+"optE": [
+"₹1,400",
+"₹1,650",
+"₹1,600",
+"₹1,550"
+],
+"optH": [
+"₹1,400",
+"₹1,650",
+"₹1,600",
+"₹1,550"
+],
+"ans": 2,
+"solE": "Ravi's cost price = 1,320 / 1.10 = ₹1,200. Since ₹1,200 is 75% of the marked price (after 25% discount), marked price = 1,200 / 0.75 = ₹1,600.",
+"solH": "रवि का क्रय मूल्य = 1,320 / 1.10 = ₹1,200। चूँकि ₹1,200 अंकित मूल्य का 75% है, इसलिए अंकित मूल्य = 1,200 / 0.75 = ₹1,600।"
+},
+{
+"id": 20,
+"eng": "Three numbers are in the ratio 3 : 7 : 2, and their LCM is 5376. Their HCF is:",
+"hin": "तीन संख्याएँ 3 : 7 : 2 के अनुपात में हैं और उनका ल.स.प. (LCM) 5376 है। उनका म.स.प. (HCF) क्या है?",
+"optE": [
+"128",
+"161",
+"140",
+"162"
+],
+"optH": [
+"128",
+"161",
+"140",
+"162"
+],
+"ans": 0,
+"solE": "Let the numbers be 3h, 7h, and 2h where h is the HCF. Since 3, 7, and 2 are pairwise coprime, LCM = 3 × 7 × 2 × h = 42h. Thus 42h = 5376 => h = 5376 / 42 = 128.",
+"solH": "माना संख्याएँ 3h, 7h और 2h हैं जहाँ h म.स.प. है। LCM = 3 × 7 × 2 × h = 42h = 5376 => h = 5376 / 42 = 128।"
+},
+{
+"id": 21,
+"eng": "What sum (in ₹) will earn a simple interest of ₹1,320 in 4 years at 8% per year rate of interest?",
+"hin": "कौन सी धनराशि (₹ में) 8% वार्षिक ब्याज दर से 4 वर्षों में ₹1,320 का साधारण ब्याज अर्जित करेगी?",
+"optE": [
+"4,125",
+"8,250",
+"422.4",
+"2,062.5"
+],
+"optH": [
+"4,125",
+"8,250",
+"422.4",
+"2,062.5"
+],
+"ans": 0,
+"solE": "Principal P = (SI × 100) / (R × T) = (1,320 × 100) / (8 × 4) = 132,000 / 32 = ₹4,125.",
+"solH": "मूलधन P = (SI × 100) / (R × T) = (1,320 × 100) / (8 × 4) = 132,000 / 32 = ₹4,125।"
+},
+{
+"id": 22,
+"eng": "A store offers a 10% festival discount on the marked price of ₹900. Later, to clear the stock, it offers an additional 5% off on the already discounted price. What is the total amount paid by the customer?",
+"hin": "एक स्टोर ₹900 के अंकित मूल्य पर 10% त्योहारी छूट देता है। बाद में स्टॉक खाली करने के लिए वह पहले से छूट वाले मूल्य पर अतिरिक्त 5% की छूट देता है। ग्राहक द्वारा भुगतान की गई कुल राशि कितनी है?",
+"optE": [
+"₹785.50",
+"₹790",
+"₹769.50",
+"₹775"
+],
+"optH": [
+"₹785.50",
+"₹790",
+"₹769.50",
+"₹775"
+],
+"ans": 2,
+"solE": "Price after 10% discount = 900 × 0.90 = ₹810. Final price after additional 5% discount = 810 × 0.95 = ₹769.50.",
+"solH": "10% छूट के बाद मूल्य = 900 × 0.90 = ₹810। अतिरिक्त 5% छूट के बाद अंतिम मूल्य = 810 × 0.95 = ₹769.50।"
+},
+{
+"id": 23,
+"eng": "The ratio of the radii of two spheres is 2 : 3. If the radius of the first sphere is increased by 50% and the radius of the second sphere is increased by 20%, find the ratio of their new volumes.",
+"hin": "दो गोलों की त्रिज्याओं का अनुपात 2 : 3 है। यदि पहले गोले की त्रिज्या में 50% की वृद्धि और दूसरे गोले की त्रिज्या में 20% की वृद्धि की जाती है, तो उनके नए आयतनों का अनुपात ज्ञात कीजिए।",
+"optE": [
+"216 : 343",
+"144 : 125",
+"125 : 169",
+"125 : 216"
+],
+"optH": [
+"216 : 343",
+"144 : 125",
+"125 : 169",
+"125 : 216"
+],
+"ans": 3,
+"solE": "New radii are 2 × 1.5 = 3 and 3 × 1.2 = 3.6, whose ratio is 3 : 3.6 = 5 : 6. Since sphere volume is proportional to r³, the ratio of new volumes is 5³ : 6³ = 125 : 216.",
+"solH": "नई त्रिज्याएँ 2 × 1.5 = 3 और 3 × 1.2 = 3.6 हैं, जिनका अनुपात 5 : 6 है। चूँकि गोले का आयतन r³ के समानुपाती होता है, इसलिए नए आयतनों का अनुपात = 5³ : 6³ = 125 : 216।"
+},
+{
+"id": 24,
+"eng": "Evaluate 25³ + (−7)³ + (−18)³",
+"hin": "25³ + (−7)³ + (−18)³ का मान ज्ञात कीजिए।",
+"optE": [
+"9450",
+"9490",
+"9173",
+"9350"
+],
+"optH": [
+"9450",
+"9490",
+"9173",
+"9350"
+],
+"ans": 0,
+"solE": "Since 25 + (-7) + (-18) = 0, use the identity a³ + b³ + c³ = 3abc. Thus 3 × 25 × (-7) × (-18) = 75 × 126 = 9,450.",
+"solH": "चूँकि 25 + (-7) + (-18) = 0 है, इसलिए सर्वसमिका a³ + b³ + c³ = 3abc का उपयोग करें। अतः 3 × 25 × (-7) × (-18) = 75 × 126 = 9,450।"
+},
+{
+    "id": 25,
+    "eng": "The numerator of a fraction is 8 less than the denominator. If the denominator is increased by 5 and the numerator is increased by 3, we get the fraction 3/4. Find the original fraction.",
+    "hin": "एक भिन्न का अंश हर से 8 कम है। यदि हर में 5 की वृद्धि और अंश में 3 की वृद्धि की जाए, तो हमें भिन्न 3/4 प्राप्त होती है। मूल भिन्न ज्ञात कीजिए।",
+    "optE": [
+      "3/5",
+      "19/23",
+      "27/35",
+      "11/14"
+    ],
+    "optH": [
+      "3/5",
+      "19/23",
+      "27/35",
+      "11/14"
+    ],
+    "ans": 2,
+    "solE": "Let the denominator be x, so the numerator is x - 8. Given (x - 8 + 3) / (x + 5) = 3/4 => (x - 5) / (x + 5) = 3/4. Cross-multiplying: 4x - 20 = 3x + 15 => x = 35. Thus, the original fraction is (35 - 8) / 35 = 27/35.",
+    "solH": "माना हर x है, तो अंश x - 8 होगा। प्रश्नानुसार (x - 8 + 3) / (x + 5) = 3/4 => (x - 5) / (x + 5) = 3/4। वज्र-गुणन करने पर 4x - 20 = 3x + 15 => x = 35। अतः मूल भिन्न = (35 - 8) / 35 = 27/35।"
+  },
+  {
+    "id": 26,
+    "eng": "In a class, the average weight of the boys is 65 kg and the average weight of the girls is 45 kg. The average weight of the whole class is 57 kg. What is the ratio of the number of girls to the number of boys in the class?",
+    "hin": "एक कक्षा में लड़कों का औसत वजन 65 किग्रा और लड़कियों का औसत वजन 45 किग्रा है। पूरी कक्षा का औसत वजन 57 किग्रा है। कक्षा में लड़कियों की संख्या और लड़कों की संख्या का अनुपात क्या है?",
+    "optE": [
+      "4:3",
+      "3:2",
+      "2:3",
+      "3:4"
+    ],
+    "optH": [
+      "4:3",
+      "3:2",
+      "2:3",
+      "3:4"
+    ],
+    "ans": 2,
+    "solE": "By alligation, Girls : Boys = (65 - 57) : (57 - 45) = 8 : 12 = 2 : 3.",
+    "solH": "मिश्रण नियम (Alligation) से, लड़कियाँ : लड़के = (65 - 57) : (57 - 45) = 8 : 12 = 2 : 3।"
+  },
+  {
+    "id": 27,
+    "eng": "Find the third proportional to 8 and 48.2.",
+    "hin": "8 और 48.2 का तृतीयानुपाती ज्ञात कीजिए।",
+    "optE": [
+      "290.405",
+      "292.805",
+      "296.605",
+      "294.205"
+    ],
+    "optH": [
+      "290.405",
+      "292.805",
+      "296.605",
+      "294.205"
+    ],
+    "ans": 0,
+    "solE": "Third proportional to a and b is b² / a = (48.2 × 48.2) / 8 = 2323.24 / 8 = 290.405.",
+    "solH": "a और b का तृतीयानुपाती = b² / a = (48.2 × 48.2) / 8 = 2323.24 / 8 = 290.405।"
+  },
+  {
+    "id": 28,
+    "eng": "Two friends, P and Q, started a business by investing ₹3,000 and ₹600, respectively. At the end of one year, the business earned a total profit of ₹54,846. What is the share (in ₹) of P in the profit?",
+    "hin": "दो मित्रों P और Q ने क्रमशः ₹3,000 और ₹600 का निवेश करके एक व्यवसाय शुरू किया। एक वर्ष के अंत में व्यवसाय में कुल ₹54,846 का लाभ हुआ। लाभ में P का हिस्सा (₹ में) कितना है?",
+    "optE": [
+      "45,705",
+      "45,555",
+      "45,855",
+      "45,605"
+    ],
+    "optH": [
+      "45,705",
+      "45,555",
+      "45,855",
+      "45,605"
+    ],
+    "ans": 0,
+    "solE": "Investment ratio P : Q = 3,000 : 600 = 5 : 1 (total 6 parts). P's share = (5 / 6) × 54,846 = 5 × 9,141 = ₹45,705.",
+    "solH": "निवेश का अनुपात P : Q = 3,000 : 600 = 5 : 1 (कुल 6 भाग)। P का हिस्सा = (5 / 6) × 54,846 = 5 × 9,141 = ₹45,705।"
+  },
+  {
+    "id": 29,
+    "eng": "Two positive numbers are in the ratio 2:3. If the product of their LCM and HCF is 294, then find the sum of the two numbers.",
+    "hin": "दो धनात्मक संख्याएँ 2:3 के अनुपात में हैं। यदि उनके ल.स.प. (LCM) और म.स.प. (HCF) का गुणनफल 294 है, तो दोनों संख्याओं का योग ज्ञात कीजिए।",
+    "optE": [
+      "20",
+      "35",
+      "15",
+      "30"
+    ],
+    "optH": [
+      "20",
+      "35",
+      "15",
+      "30"
+    ],
+    "ans": 1,
+    "solE": "Let the numbers be 2x and 3x. Since LCM × HCF = product of the two numbers, 2x × 3x = 294 => 6x² = 294 => x² = 49 => x = 7. Their sum = 2x + 3x = 5x = 5 × 7 = 35.",
+    "solH": "माना संख्याएँ 2x और 3x हैं। चूँकि LCM × HCF = दोनों संख्याओं का गुणनफल, इसलिए 6x² = 294 => x² = 49 => x = 7। दोनों संख्याओं का योग = 5x = 5 × 7 = 35।"
+  },
+  {
+    "id": 30,
+    "eng": "324 × 24 = 7776. What will 7.776 ÷ 2.4 be equal to?",
+    "hin": "324 × 24 = 7776 है। 7.776 ÷ 2.4 का मान किसके बराबर होगा?",
+    "optE": [
+      "0.0324",
+      "32.4",
+      "3.24",
+      "0.324"
+    ],
+    "optH": [
+      "0.0324",
+      "32.4",
+      "3.24",
+      "0.324"
+    ],
+    "ans": 2,
+    "solE": "7.776 ÷ 2.4 = (7776 × 10⁻³) ÷ (24 × 10⁻¹) = (7776 ÷ 24) × 10⁻² = 324 × 0.01 = 3.24.",
+    "solH": "7.776 ÷ 2.4 = (7776 × 10⁻³) ÷ (24 × 10⁻¹) = 324 × 10⁻² = 3.24।"
+  },
+  {
+    "id": 31,
+    "eng": "In the production of crystal sugar from sugarcane juice, the sugar is separated from the liquid through the growth of solid particles (sugar crystals) from a concentrated solution (syrup). This separation technique is called _____.",
+    "hin": "गन्ने के रस से क्रिस्टल चीनी के उत्पादन में, सांद्र विलयन (चाशनी) से ठोस कणों (चीनी के क्रिस्टल) के निर्माण द्वारा चीनी को द्रव से अलग किया जाता है। इस पृथक्करण तकनीक को _____ कहा जाता है।",
+    "optE": [
+      "Crystallization",
+      "Filtration",
+      "Distillation",
+      "Chromatography"
+    ],
+    "optH": [
+      "क्रिस्टलीकरण",
+      "निस्यंदन (फिल्ट्रेशन)",
+      "आसवन",
+      "क्रोमैटोग्राफी"
+    ],
+    "ans": 0,
+    "solE": "Crystallization separates a pure dissolved solid from a supersaturated/concentrated solution as solid crystals.",
+    "solH": "क्रिस्टलीकरण सांद्र या अतिसंतृप्त विलयन से शुद्ध ठोस पदार्थ को क्रिस्टल के रूप में अलग करने की विधि है।"
+  },
+  {
+    "id": 32,
+    "eng": "What is the primary function of the Sahitya Akademi?",
+    "hin": "साहित्य अकादमी का प्राथमिक कार्य क्या है?",
+    "optE": [
+      "To provide translation services",
+      "To promote literature in Indian languages",
+      "To conduct language proficiency tests",
+      "To promote classical languages"
+    ],
+    "optH": [
+      "अनुवाद सेवाएँ प्रदान करना",
+      "भारतीय भाषाओं में साहित्य को बढ़ावा देना",
+      "भाषा दक्षता परीक्षाएँ आयोजित करना",
+      "शास्त्रीय भाषाओं को बढ़ावा देना"
+    ],
+    "ans": 1,
+    "solE": "Established in 1954 as India's National Academy of Letters, the Sahitya Akademi promotes literature across 24 recognized Indian languages (the 22 Eighth Schedule languages plus English and Rajasthani).",
+    "solH": "1954 में स्थापित भारत की राष्ट्रीय साहित्य अकादमी 24 मान्यता प्राप्त भारतीय भाषाओं में साहित्य को बढ़ावा देती है।"
+  },
+  {
+    "id": 33,
+    "eng": "Which aspect most clearly contrasts user interaction with system software versus application software?",
+    "hin": "सिस्टम सॉफ्टवेयर और एप्लिकेशन सॉफ्टवेयर के साथ उपयोगकर्ता की अंतःक्रिया में सबसे स्पष्ट अंतर कौन सा पहलू दर्शाता है?",
+    "optE": [
+      "Application software never has a graphical interface.",
+      "System software typically has minimal direct interaction; applications are highly interactive.",
+      "Users always configure system software for every action.",
+      "Both have identical interaction patterns."
+    ],
+    "optH": [
+      "एप्लिकेशन सॉफ्टवेयर में कभी भी ग्राफिकल इंटरफ़ेस नहीं होता है।",
+      "सिस्टम सॉफ्टवेयर में आमतौर पर न्यूनतम प्रत्यक्ष अंतःक्रिया होती है; एप्लिकेशन अत्यधिक इंटरैक्टिव होते हैं।",
+      "उपयोगकर्ता प्रत्येक कार्य के लिए हमेशा सिस्टम सॉफ्टवेयर को कॉन्फ़िगर करते हैं।",
+      "दोनों के अंतःक्रिया पैटर्न समान होते हैं।"
+    ],
+    "ans": 1,
+    "solE": "System software manages hardware and background resources with minimal direct user input, whereas application software is built for direct, interactive end-user tasks.",
+    "solH": "सिस्टम सॉफ्टवेयर न्यूनतम प्रत्यक्ष उपयोगकर्ता हस्तक्षेप के साथ हार्डवेयर और पृष्ठभूमि संसाधनों का प्रबंधन करता है, जबकि एप्लिकेशन सॉफ्टवेयर प्रत्यक्ष उपयोगकर्ता कार्यों के लिए इंटरैक्टिव होते हैं।"
+  },
+  {
+    "id": 34,
+    "eng": "Which among the following states had the largest population of children (0–6 years) as per the Census 2011 provisional figures?",
+    "hin": "जनगणना 2011 के अनंतिम आँकड़ों के अनुसार निम्नलिखित में से किस राज्य में बच्चों (0–6 वर्ष) की जनसंख्या सबसे अधिक थी?",
+    "optE": [
+      "Bihar",
+      "Uttar Pradesh",
+      "Maharashtra",
+      "Rajasthan"
+    ],
+    "optH": [
+      "बिहार",
+      "उत्तर प्रदेश",
+      "महाराष्ट्र",
+      "राजस्थान"
+    ],
+    "ans": 1,
+    "solE": "Uttar Pradesh recorded the largest child population (0–6 years) in India in Census 2011, followed by Bihar and Maharashtra.",
+    "solH": "जनगणना 2011 में भारत में 0–6 वर्ष आयु वर्ग के बच्चों की सबसे बड़ी जनसंख्या उत्तर प्रदेश में दर्ज की गई, जिसके बाद बिहार और महाराष्ट्र थे।"
+  },
+  {
+    "id": 35,
+    "eng": "The General Agreement on Tariffs and Trade (GATT) was signed in which of the following years?",
+    "hin": "प्रशुल्क और व्यापार पर सामान्य समझौता (GATT) निम्नलिखित में से किस वर्ष हस्ताक्षरित किया गया था?",
+    "optE": [
+      "1995",
+      "1944",
+      "1946",
+      "1947"
+    ],
+    "optH": [
+      "1995",
+      "1944",
+      "1946",
+      "1947"
+    ],
+    "ans": 3,
+    "solE": "GATT was signed in Geneva on 30 October 1947 by 23 countries and entered into force on 1 January 1948 (later succeeded by the WTO in 1995).",
+    "solH": "GATT पर 30 अक्टूबर 1947 को जिनेवा में 23 देशों द्वारा हस्ताक्षर किए गए थे और यह 1 जनवरी 1948 से लागू हुआ (बाद में 1995 में WTO ने इसका स्थान लिया)।"
+  },
+  {
+    "id": 36,
+    "eng": "After proclamation, Financial Emergency must be approved within how many months by Parliament?",
+    "hin": "उद्घोषणा के बाद वित्तीय आपातकाल को संसद द्वारा कितने महीनों के भीतर अनुमोदित किया जाना आवश्यक है?",
+    "optE": [
+      "Approved by both Houses of Parliament within One month",
+      "Approved by both Houses of Parliament within Two months",
+      "Approved by both Houses of Parliament within Three months",
+      "Approved by both Houses of Parliament within Six months"
+    ],
+    "optH": [
+      "एक महीने के भीतर संसद के दोनों सदनों द्वारा अनुमोदित",
+      "दो महीने के भीतर संसद के दोनों सदनों द्वारा अनुमोदित",
+      "तीन महीने के भीतर संसद के दोनों सदनों द्वारा अनुमोदित",
+      "छह महीने के भीतर संसद के दोनों सदनों द्वारा अनुमोदित"
+    ],
+    "ans": 1,
+	"solE": "Under Article 360(2), a proclamation of Financial Emergency must be approved by resolutions of both Houses of Parliament within two months from the date of its issue.",
+"solH": "अनुच्छेद 360(2) के तहत वित्तीय आपातकाल की उद्घोषणा को जारी होने की तिथि से दो महीने के भीतर संसद के दोनों सदनों द्वारा अनुमोदित किया जाना अनिवार्य है।"
+},
+{
+"id": 37,
+"eng": "Which physical process creates the seasonal pressure difference between the Indian subcontinent and surrounding oceans that initiates the summer monsoon winds?",
+"hin": "कौन सी भौतिक प्रक्रिया भारतीय उपमहाद्वीप और आसपास के महासागरों के बीच मौसमी दाब अंतर उत्पन्न करती है, जिससे ग्रीष्मकालीन मानसून पवनें प्रारंभ होती हैं?",
+"optE": [
+"Presence of the Himalayas",
+"Differential heating of land and sea",
+"Variation in rainfall pattern",
+"Weak coriolis force"
+],
+"optH": [
+"हिमालय की उपस्थिति",
+"स्थल और समुद्र का असमान तापन",
+"वर्षा पैटर्न में भिन्नता",
+"कमजोर कोरियोलिस बल"
+],
+"ans": 1,
+"solE": "Land heats up faster than surrounding ocean water in summer, forming an intense low-pressure zone over northern India that draws in moisture-laden southwest monsoon winds.",
+"solH": "गर्मियों में स्थल भाग आसपास के समुद्री जल की तुलना में अधिक तेजी से गर्म होता है, जिससे उत्तर भारत में निम्न दाब क्षेत्र बनता है और नमीयुक्त मानसून पवनें समुद्र से स्थल की ओर चलती हैं।"
+},
+{
+"id": 38,
+"eng": "The Pitti Island in Lakshadweep is notable for which feature?",
+"hin": "लक्षद्वीप का पिट्टी द्वीप किस विशेषता के लिए उल्लेखनीय है?",
+"optE": [
+"It hosts India’s largest military base",
+"It is the gateway to the Andaman Sea",
+"It contains active volcanoes",
+"It is uninhabited and has a bird sanctuary"
+],
+"optH": [
+"यहाँ भारत का सबसे बड़ा सैन्य अड्डा है",
+"यह अंडमान सागर का प्रवेश द्वार है",
+"यहाँ सक्रिय ज्वालामुखी हैं",
+"यह निर्जन है और यहाँ एक पक्षी अभयारण्य है"
+],
+"ans": 3,
+"solE": "Pitti Island in Lakshadweep is an uninhabited coral islet designated as a bird sanctuary.",
+"solH": "लक्षद्वीप में स्थित पिट्टी द्वीप एक निर्जन प्रवाल द्वीप है, जहाँ एक प्रसिद्ध पक्षी अभयारण्य स्थित है।"
+},
+{
+"id": 39,
+"eng": "What was one main demand of the Muslim League that was accepted by the British government in 1909?",
+"hin": "मुस्लिम लीग की कौन सी मुख्य मांग 1909 में ब्रिटिश सरकार द्वारा स्वीकार की गई थी?",
+"optE": [
+"Complete independence",
+"Partition of India",
+"Universal adult franchise",
+"Separate electorates for Muslims"
+],
+"optH": [
+"पूर्ण स्वतंत्रता",
+"भारत का विभाजन",
+"सार्वभौमिक वयस्क मताधिकार",
+"मुसलमानों के लिए पृथक निर्वाचक मंडल"
+],
+"ans": 3,
+"solE": "The Indian Councils Act of 1909 (Morley-Minto Reforms) introduced separate electorates for Muslims.",
+"solH": "भारतीय परिषद अधिनियम, 1909 (मॉर्ले-मिंटो सुधार) द्वारा मुसलमानों के लिए पृथक निर्वाचक मंडल की व्यवस्था लागू की गई।"
+},
+{
+  "id": 40,
+  "eng": "Padma Vibhushan Asha Bhosle is associated with which field?",
+  "hin": "पद्म विभूषण आशा भोसले किस क्षेत्र से संबंधित हैं?",
+  "optE": ["Music", "Dance", "Literature", "Sports"],
+  "optH": ["संगीत", "नृत्य", "साहित्य", "खेल"],
+  "ans": 0,
+  "solE": "Asha Bhosle is a legendary Indian playback singer renowned for her versatile contributions to Indian music.",
+  "solH": "आशा भोसले एक प्रसिद्ध भारतीय पार्श्व गायिका हैं जिन्हें भारतीय संगीत में उनके बहुमुखी योगदान के लिए जाना जाता है।"
+},
+{
+    "id": 41,
+    "eng": "Consider the following government schemes:\n1. Pradhan Mantri MUDRA Yojana (PMMY)\n2. Stand-Up India Scheme\n3. Prime Minister's Employment Generation Programme (PMEGP)\n\nWhich of the above schemes are implemented under the Ministry of Finance?",
+    "hin": "निम्नलिखित सरकारी योजनाओं पर विचार करें:\n1. प्रधानमंत्री मुद्रा योजना (PMMY)\n2. स्टैंड-अप इंडिया योजना\n3. प्रधानमंत्री रोजगार सृजन कार्यक्रम (PMEGP)\n\nउपर्युक्त में से कौन-सी योजनाएं वित्त मंत्रालय के अंतर्गत कार्यान्वित की जाती हैं?",
+    "optE": [
+      "1 and 2 only",
+      "2 and 3 only",
+      "1 and 3 only",
+      "1, 2 and 3"
+    ],
+    "optH": [
+      "केवल 1 और 2",
+      "केवल 2 और 3",
+      "केवल 1 और 3",
+      "1, 2 और 3"
+    ],
+    "ans": 0,
+    "solE": "Both Pradhan Mantri MUDRA Yojana (PMMY) and Stand-Up India operate under the Department of Financial Services, Ministry of Finance (not the Ministry of MSME). PMEGP is administered by the Ministry of MSME through KVIC.",
+    "solH": "प्रधानमंत्री मुद्रा योजना (PMMY) और स्टैंड-अप इंडिया दोनों वित्त मंत्रालय के वित्तीय सेवा विभाग के अंतर्गत संचालित होती हैं (सूक्ष्म, लघु और मध्यम उद्यम मंत्रालय के अंतर्गत नहीं)। PMEGP का प्रशासन KVIC के माध्यम से MSME मंत्रालय द्वारा किया जाता है।"
+  },
+{
+    "id": 42,
+    "eng": "During his Independence Day address on August 15, 2026, PM Narendra Modi announced a target to achieve how much nuclear power capacity by the year 2047?",
+    "hin": "15 अगस्त 2026 को अपने स्वतंत्रता दिवस संबोधन के दौरान, प्रधानमंत्री नरेंद्र मोदी ने वर्ष 2047 तक कितनी परमाणु ऊर्जा क्षमता हासिल करने का लक्ष्य घोषित किया?",
+    "optE": [
+      "50 GW",
+      "75 GW",
+      "100 GW",
+      "150 GW"
+    ],
+    "optH": [
+      "50 गीगावाट (GW)",
+      "75 गीगावाट (GW)",
+      "100 गीगावाट (GW)",
+      "150 गीगावाट (GW)"
+    ],
+    "ans": 2,
+    "solE": "On August 15, 2026, PM Narendra Modi outlined India's nuclear energy roadmap under the SHANTI Act framework, setting a goal of 100 GW nuclear power capacity by 2047 along with starting five new reactors in the current decade.",
+    "solH": "15 अगस्त 2026 को प्रधानमंत्री नरेंद्र मोदी ने शांति अधिनियम (SHANTI Act) के ढांचे के तहत भारत के परमाणु ऊर्जा रोडमैप को रेखांकित करते हुए 2047 तक 100 गीगावाट परमाणु ऊर्जा क्षमता हासिल करने और इस दशक में पांच नए रिएक्टर शुरू करने का लक्ष्य रखा।"
+  },
+{
+"id": 43,
+"eng": "Which four objectives of the Constitution are explicitly mentioned in the Preamble of India?",
+"hin": "भारत की प्रस्तावना में संविधान के कौन से चार उद्देश्य स्पष्ट रूप से उल्लिखित हैं?",
+"optE": [
+"Parliament, President, Judiciary, Election",
+"Rights, Duties, Laws, Governance",
+"Justice, Liberty, Equality, Fraternity",
+"Sovereign, Republic, Secular, Monarchy"
+],
+"optH": [
+"संसद, राष्ट्रपति, न्यायपालिका, निर्वाचन",
+"अधिकार, कर्तव्य, कानून, शासन",
+"न्याय, स्वतंत्रता, समानता, बंधुता",
+"संप्रभु, गणराज्य, धर्मनिरपेक्ष, राजतंत्र"
+],
+"ans": 2,
+"solE": "The Preamble specifies four core objectives: Justice, Liberty, Equality, and Fraternity.",
+"solH": "भारतीय संविधान की प्रस्तावना में चार प्रमुख उद्देश्य उल्लिखित हैं: न्याय, स्वतंत्रता, समानता और बंधुता।"
+},
+{
+"id": 44,
+"eng": "The split between Moderates and Extremists in the Indian National Congress took place at the 1907 session held at:",
+"hin": "भारतीय राष्ट्रीय कांग्रेस में नरमपंथियों और गरमपंथियों के बीच विभाजन 1907 के किस अधिवेशन में हुआ था?",
+"optE": [
+"Lahore",
+"Surat",
+"Calcutta",
+"Bombay"
+],
+"optH": [
+"लाहौर",
+"सूरत",
+"कलकत्ता",
+"बंबई"
+],
+"ans": 1,
+"solE": "The Surat Split occurred during the 1907 Congress session presided over by Rash Behari Ghosh.",
+"solH": "1907 में रास बिहारी घोष की अध्यक्षता में हुए सूरत अधिवेशन में कांग्रेस का विभाजन हुआ था।"
+},
+{
+"id": 45,
+"eng": "A plateau that is surrounded by mountains on all sides is generally referred to as a:",
+"hin": "चारों ओर से पर्वतों से घिरे पठार को सामान्यतः क्या कहा जाता है?",
+"optE": [
+"Lava plateau",
+"Intermontane plateau",
+"Dissected plateau",
+"Piedmont plateau"
+],
+"optH": [
+"लावा पठार",
+"अंतरापर्वतीय पठार",
+"विच्छेदित पठार",
+"गिरिपद पठार"
+],
+"optH": [
+"लावा पठार",
+"अंतरापर्वतीय पठार",
+"विच्छेदित पठार",
+"गिरिपद पठार"
+],
+"ans": 1,
+"solE": "An intermontane plateau (such as the Tibetan Plateau) is enclosed on all sides by mountain ranges.",
+"solH": "चारों ओर पर्वत श्रृंखलाओं से घिरे पठार (जैसे तिब्बत का पठार) को अंतरापर्वतीय पठार कहते हैं।"
+},
+{
+"id": 46,
+"eng": "According to the Census of India 2011, what was the sex ratio (number of females per 1,000 males) among the Scheduled Tribe (ST) population in India?",
+"hin": "भारत की जनगणना 2011 के अनुसार, भारत में अनुसूचित जनजाति (ST) जनसंख्या का लिंगानुपात (प्रति 1,000 पुरुषों पर महिलाओं की संख्या) कितना था?",
+"optE": [
+"990",
+"970",
+"950",
+"1,010"
+],
+"optH": [
+"990",
+"970",
+"950",
+"1,010"
+],
+"ans": 0,
+"solE": "In Census 2011, the sex ratio among the Scheduled Tribe population stood at 990 females per 1,000 males.",
+"solH": "जनगणना 2011 के अनुसार भारत में अनुसूचित जनजाति (ST) जनसंख्या का लिंगानुपात 990 था।"
+},
+{
+"id": 47,
+"eng": "The work ‘Panchasiddhantika’, which deals with astronomy, was written in the sixth century by:",
+"hin": "खगोल विज्ञान से संबंधित ग्रंथ ‘पंचसिद्धांतिका’ की रचना छठी शताब्दी में किसके द्वारा की गई थी?",
+"optE": [
+"Brahmagupta",
+"Varahamihira",
+"Aryabhata",
+"Kalidasa"
+],
+"optH": [
+"ब्रह्मगुप्त",
+"वराहमिहिर",
+"आर्यभट्ट",
+"कालिदास"
+],
+"ans": 1,
+"solE": "Varahamihira authored the sixth-century astronomical treatise Panchasiddhantika summarizing five earlier astronomical schools.",
+"solH": "छठी शताब्दी के प्रसिद्ध खगोलशास्त्री वराहमिहिर ने ‘पंचसिद्धांतिका’ की रचना की थी।"
+},
+{
+"id": 48,
+"eng": "The Gateway of India was built to commemorate the visit of:",
+"hin": "गेटवे ऑफ इंडिया किसकी भारत यात्रा के उपलक्ष्य में बनाया गया था?",
+"optE": [
+"George V and Queen Mary",
+"Queen Victoria",
+"Queen Elizabeth II",
+"Prince Charles"
+],
+"optH": [
+"जॉर्ज पंचम और महारानी मैरी",
+"महारानी विक्टोरिया",
+"महारानी एलिजाबेथ द्वितीय",
+"प्रिंस चार्ल्स"
+],
+"ans": 0,
+"solE": "The Gateway of India in Mumbai commemorates the December 1911 landing of King-Emperor George V and Queen Mary at Apollo Bunder.",
+"solH": "मुंबई स्थित गेटवे ऑफ इंडिया दिसंबर 1911 में सम्राट जॉर्ज पंचम और महारानी मैरी के अपोलो बंदर आगमन की स्मृति में बनाया गया था।"
+},
+{
+    "id": 49,
+    "eng": "In June 2026, the Government of Uttar Pradesh partnered with UNICEF to launch the sixth phase of which flagship maternal and child nutrition campaign across all 75 districts?",
+    "hin": "जून 2026 में, उत्तर प्रदेश सरकार ने सभी 75 जिलों में किस प्रमुख मातृ एवं शिशु पोषण अभियान के छठे चरण को शुरू करने के लिए UNICEF के साथ साझेदारी की?",
+    "optE": [
+      "SAMbhav 6.0",
+      "Poshan Vatika 6.0",
+      "Matritva Suraksha 6.0",
+      "Suposhit UP 6.0"
+    ],
+    "optH": [
+      "संभव 6.0 (SAMbhav 6.0)",
+      "पोषण वाटिका 6.0",
+      "मातृत्व सुरक्षा 6.0",
+      "सुपोषित यूपी 6.0"
+    ],
+    "ans": 0,
+    "solE": "In June 2026, the Uttar Pradesh Department of Women and Child Development, with technical support from UNICEF India, launched SAMbhav 6.0 to combat severe acute malnutrition across all 75 districts.",
+    "solH": "जून 2026 में, उत्तर प्रदेश के महिला एवं बाल विकास विभाग ने UNICEF इंडिया के तकनीकी सहयोग से सभी 75 जिलों में गंभीर तीव्र कुपोषण से निपटने के लिए 'संभव 6.0' (SAMbhav 6.0) अभियान शुरू किया।"
+  },
+{
+"id": 50,
+"eng": "Which of the following is NOT a directive mentioned in Article 39 of the Indian Constitution?",
+"hin": "निम्नलिखित में से कौन सा निर्देश भारतीय संविधान के अनुच्छेद 39 में उल्लिखित नहीं है?",
+"optE": [
+"Equal pay for equal work for both men and women",
+"Promotion of international trade relations",
+"Prevention of exploitation of childhood and youth",
+"Protection of the strength and health of workers"
+],
+"optH": [
+"पुरुषों और महिलाओं दोनों के लिए समान कार्य के लिए समान वेतन",
+"अंतर्राष्ट्रीय व्यापार संबंधों को बढ़ावा देना",
+"बचपन और युवाओं के शोषण की रोकथाम",
+"श्रमिकों के स्वास्थ्य और शक्ति की रक्षा"
+],
+"ans": 1,
+"solE": "Article 39 covers social and economic welfare directives including equal pay (39(d)), workers' health (39(e)), and protection of childhood and youth (39(f)), not international trade relations.",
+"solH": "अनुच्छेद 39 में समान कार्य के लिए समान वेतन, श्रमिकों के स्वास्थ्य की रक्षा और बचपन एवं युवाओं के शोषण से सुरक्षा शामिल है, अंतर्राष्ट्रीय व्यापार संबंध नहीं।"
+},
+{
+"id": 51,
+"eng": "When electricity is passed through an aqueous solution of sodium chloride (called brine), it decomposes to form sodium hydroxide. This process is called:",
+"hin": "जब सोडियम क्लोराइड के जलीय विलयन (ब्राइन) से विद्युत धारा प्रवाहित की जाती है, तो यह विघटित होकर सोडियम हाइड्रॉक्साइड बनाता है। इस प्रक्रिया को क्या कहते हैं?",
+"optE": [
+"Filtration process",
+"Chlor-alkali process",
+"Polymerisation process",
+"Sublimation process"
+],
+"optH": [
+"निस्यंदन प्रक्रिया",
+"क्लोर-क्षार (Chlor-alkali) प्रक्रिया",
+"बहुलकीकरण प्रक्रिया",
+"ऊर्ध्वपातन प्रक्रिया"
+],
+"ans": 1,
+"solE": "Electrolysis of brine yields chlorine gas and alkali (sodium hydroxide) along with hydrogen, so it is called the chlor-alkali process.",
+"solH": "ब्राइन के विद्युत अपघटन से क्लोरीन और क्षार (सोडियम हाइड्रॉक्साइड) बनते हैं, इसलिए इसे क्लोर-क्षार प्रक्रिया कहा जाता है।"
+},
+{
+"id": 52,
+"eng": "Which Part and Schedule of the Constitution of India deals with Municipalities?",
+"hin": "भारतीय संविधान का कौन सा भाग और अनुसूची नगरपालिकाओं से संबंधित है?",
+"optE": [
+"Part IX and 12th Schedule",
+"Part IX and 11th Schedule",
+"Part IXA and 11th Schedule",
+"Part IXA and 12th Schedule"
+],
+"optH": [
+"भाग IX और 12वीं अनुसूची",
+"भाग IX और 11वीं अनुसूची",
+"भाग IXA और 11वीं अनुसूची",
+"भाग IXA और 12वीं अनुसूची"
+],
+"ans": 3,
+"solE": "Added by the 74th Constitutional Amendment Act, 1992, Part IXA and the 12th Schedule govern Municipalities.",
+"solH": "74वें संविधान संशोधन अधिनियम, 1992 द्वारा जोड़े गए भाग IXA और 12वीं अनुसूची नगरपालिकाओं से संबंधित हैं।"
+},
+{
+"id": 53,
+"eng": "The Atal Pension Yojana, introduced as a social security measure in the post-1991 reform period, is available for individuals in which age group?",
+"hin": "अटल पेंशन योजना किस आयु वर्ग के व्यक्तियों के लिए उपलब्ध है?",
+"optE": [
+"18-40 years",
+"21-50 years",
+"21-60 years",
+"18-60 years"
+],
+"optH": [
+"18-40 वर्ष",
+"21-50 वर्ष",
+"21-60 वर्ष",
+"18-60 वर्ष"
+],
+"ans": 0,
+"solE": "Subscribers aged 18 to 40 years can enroll in Atal Pension Yojana to receive guaranteed monthly pension starting at age 60.",
+"solH": "18 से 40 वर्ष की आयु के नागरिक अटल पेंशन योजना में नामांकन कर सकते हैं।"
+},
+{
+    "id": 54,
+    "eng": "A country with a high birth rate and a high death rate typically reflects:",
+    "hin": "उच्च जन्म दर और उच्च मृत्यु दर वाला देश आमतौर पर क्या दर्शाता है?",
+    "optE": [
+      "Post-industrial society",
+      "Early stage of demographic transition",
+      "Low dependency ratio",
+      "Advanced economy"
+    ],
+    "optH": [
+      "उत्तर-औद्योगिक समाज",
+      "जनसांख्यिकीय संक्रमण का प्रारंभिक चरण",
+      "निम्न आश्रितता अनुपात",
+      "उन्नत अर्थव्यवस्था"
+    ],
+    "ans": 1,
+    "solE": "Stage 1 (the early stage) of the Demographic Transition Model is characterized by both high birth rates and high death rates, resulting in slow or stationary population growth typical of pre-industrial agrarian societies.",
+    "solH": "जनसांख्यिकीय संक्रमण मॉडल का पहला चरण (प्रारंभिक चरण) उच्च जन्म दर और उच्च मृत्यु दर दोनों की विशेषता रखता है, जिसके परिणामस्वरूप पूर्व-औद्योगिक कृषि समाजों में धीमी या स्थिर जनसंख्या वृद्धि होती है।"
+  },
+  {
+    "id": 55,
+    "eng": "A certain software component is critical for memory management and process scheduling, allowing multiple programs to run concurrently, and it is the first program loaded by the boot process. It generally operates in a privileged mode (kernel mode). Based on this description, which category of software does this component belong to?",
+    "hin": "एक विशिष्ट सॉफ्टवेयर घटक मेमोरी प्रबंधन और प्रोसेस शेड्यूलिंग के लिए महत्वपूर्ण है, जो कई प्रोग्रामों को एक साथ चलाने की अनुमति देता है, और यह बूट प्रक्रिया द्वारा लोड किया जाने वाला पहला प्रोग्राम है। यह सामान्यतः प्रिविलेज्ड मोड (कर्नेल मोड) में कार्य करता है। इस विवरण के आधार पर, यह घटक किस श्रेणी के सॉफ्टवेयर से संबंधित है?",
+    "optE": [
+      "Utility Software",
+      "System Software",
+      "Driver Software",
+      "Application Software"
+    ],
+    "optH": [
+      "यूटिलिटी सॉफ्टवेयर",
+      "सिस्टम सॉफ्टवेयर",
+      "ड्राइवर सॉफ्टवेयर",
+      "एप्लीकेशन सॉफ्टवेयर"
+    ],
+    "ans": 1,
+    "solE": "The described component is an Operating System (specifically its kernel), which manages hardware resources, memory, and process scheduling in kernel mode, and falls under the broad category of System Software.",
+    "solH": "वर्णित घटक एक ऑपरेटिंग सिस्टम (विशेष रूप से इसका कर्नेल) है, जो कर्नेल मोड में हार्डवेयर संसाधनों, मेमोरी और प्रोसेस शेड्यूलिंग का प्रबंधन करता है, और यह सिस्टम सॉफ्टवेयर की व्यापक श्रेणी में आता है।"
+  },
+  {
+    "id": 56,
+    "eng": "Which country topped the Henley Passport Index 2025?",
+    "hin": "हेनले पासपोर्ट इंडेक्स 2025 में किस देश ने शीर्ष स्थान प्राप्त किया?",
+    "optE": [
+      "Japan",
+      "China",
+      "Singapore",
+      "Germany"
+    ],
+    "optH": [
+      "जापान",
+      "चीन",
+      "सिंगापुर",
+      "जर्मनी"
+    ],
+    "ans": 2,
+    "solE": "Singapore topped the Henley Passport Index 2025, granting its citizens visa-free or visa-on-arrival access to 195 destinations worldwide, followed by Japan in second place.",
+    "solH": "सिंगापुर ने हेनले पासपोर्ट इंडेक्स 2025 में शीर्ष स्थान प्राप्त किया, जिससे इसके नागरिकों को दुनिया भर के 195 गंतव्यों तक वीज़ा-मुक्त या वीज़ा-ऑन-अराइवल पहुंच प्राप्त हुई, जबकि जापान दूसरे स्थान पर रहा।"
+  },
+  {
+    "id": 57,
+    "eng": "Which Amendment limited the Council of Ministers size to fifteen percent of total Lok Sabha strength?",
+    "hin": "किस संशोधन ने मंत्रिपरिषद के आकार को लोकसभा की कुल सदस्य संख्या के पंद्रह प्रतिशत तक सीमित कर दिया?",
+    "optE": [
+      "99th Amendment",
+      "86th Amendment",
+      "91st Amendment",
+      "42nd Amendment"
+    ],
+    "optH": [
+      "99वां संशोधन",
+      "86वां संशोधन",
+      "91वां संशोधन",
+      "42वां संशोधन"
+    ],
+    "ans": 2,
+    "solE": "The 91st Constitutional Amendment Act, 2003 inserted Article 75(1A) and Article 164(1A), limiting the total number of ministers (including the Prime Minister/Chief Minister) to 15% of the total strength of the Lok Sabha or State Legislative Assembly.",
+    "solH": "91वें संविधान संशोधन अधिनियम, 2003 द्वारा अनुच्छेद 75(1A) और अनुच्छेद 164(1A) जोड़े गए, जिससे मंत्रियों की कुल संख्या (प्रधानमंत्री/मुख्यमंत्री सहित) लोकसभा या राज्य विधानसभा की कुल सदस्य संख्या के 15% तक सीमित हो गई।"
+  },
+  {
+    "id": 58,
+    "eng": "According to the Union Budget 2025-26, how many districts will be initially covered under the 'Prime Minister Dhan-Dhaanya Krishi Yojana-Developing Agri Districts Programme'?",
+    "hin": "केंद्रीय बजट 2025-26 के अनुसार, 'प्रधानमंत्री धन-धान्य कृषि योजना - विकासशील कृषि जिला कार्यक्रम' के तहत प्रारंभ में कितने जिलों को शामिल किया जाएगा?",
+    "optE": [
+      "75",
+      "111",
+      "51",
+      "100"
+    ],
+    "optH": [
+      "75",
+      "111",
+      "51",
+      "100"
+    ],
+    "ans": 3,
+    "solE": "Announced in the Union Budget 2025-26, the Prime Minister Dhan-Dhaanya Krishi Yojana aims to cover 100 low-productivity agricultural districts in partnership with states, benefiting around 1.7 crore farmers.",
+    "solH": "केंद्रीय बजट 2025-26 में घोषित प्रधानमंत्री धन-धान्य कृषि योजना का उद्देश्य राज्यों के साथ साझेदारी में कम उत्पादकता वाले 100 कृषि जिलों को कवर करना है, जिससे लगभग 1.7 करोड़ किसानों को लाभ होगा।"
+  },
+  {
+    "id": 59,
+    "eng": "Government of India created the Rural Infrastructure Development Fund (RIDF) in NABARD in 1995-96, with an initial corpus of:",
+    "hin": "भारत सरकार ने 1995-96 में नाबार्ड (NABARD) में ग्रामीण अवसंरचना विकास निधि (RIDF) की स्थापना कितने प्रारंभिक कोष के साथ की थी?",
+    "optE": [
+      "₹2,000 crore",
+      "₹5,000 crore",
+      "₹3,000 crore",
+      "₹4,500 crore"
+    ],
+    "optH": [
+      "₹2,000 करोड़",
+      "₹5,000 करोड़",
+      "₹3,000 करोड़",
+      "₹4,500 करोड़"
+    ],
+    "ans": 0,
+    "solE": "The Government of India established the Rural Infrastructure Development Fund (RIDF) in NABARD in 1995-96 with an initial corpus of ₹2,000 crore to finance ongoing rural infrastructure projects using shortfalls in priority sector lending by commercial banks.",
+    "solH": "भारत सरकार ने वाणिज्यिक बैंकों द्वारा प्राथमिकता क्षेत्र ऋण की कमी का उपयोग करते हुए चल रही ग्रामीण अवसंरचना परियोजनाओं को वित्तपोषित करने के लिए 1995-96 में नाबार्ड में ₹2,000 करोड़ के प्रारंभिक कोष के साथ ग्रामीण अवसंरचना विकास निधि (RIDF) की स्थापना की थी।"
+  },
+  {
+    "id": 60,
+    "eng": "The term ROM is an abbreviation for:",
+    "hin": "ROM शब्द किसका संक्षिप्त रूप है?",
+    "optE": [
+      "Random Output Module",
+      "Rapid Optical Media",
+      "Reusable Operating Machine",
+      "Read Only Memory"
+    ],
+    "optH": [
+      "रैंडम आउटपुट मॉड्यूल",
+      "रैपिड ऑप्टिकल मीडिया",
+      "रियूजेबल ऑपरेटिंग मशीन",
+      "रीड ओनली मेमोरी"
+    ],
+    "ans": 3,
+    "solE": "ROM stands for Read Only Memory, which is a type of non-volatile computer memory that retains stored firmware and boot instructions even when power is turned off.",
+    "solH": "ROM का पूर्ण रूप रीड ओनली मेमोरी (Read Only Memory) है, जो एक प्रकार की नॉन-वोलेटाइल कंप्यूटर मेमोरी है जो बिजली बंद होने पर भी संग्रहीत फर्मवेयर और बूट निर्देशों को सुरक्षित रखती है।"
+  },
+{
+"id": 61,
+"eng": "Who among the following worked for widow remarriage in India?",
+"hin": "निम्नलिखित में से किसने भारत में विधवा पुनर्विवाह के लिए कार्य किया?",
+"optE": [
+"Ishwar Chandra Vidyasagar",
+"Jyotiba Phule",
+"Bal Gangadhar Tilak",
+"Swami Vivekananda"
+],
+"optH": [
+"ईश्वर चंद्र विद्यासागर",
+"ज्योतिबा फुले",
+"बाल गंगाधर तिलक",
+"स्वामी विवेकानंद"
+],
+"ans": 0,
+"solE": "Ishwar Chandra Vidyasagar's campaign led directly to the Hindu Widows' Remarriage Act of 1856.",
+"solH": "ईश्वर चंद्र विद्यासागर के प्रयासों से ही हिंदू विधवा पुनर्विवाह अधिनियम, 1856 पारित हुआ था।"
+},
+{
+"id": 62,
+"eng": "The transverse nature of light can be demonstrated using ______.",
+"hin": "प्रकाश की अनुप्रस्थ प्रकृति को ______ का उपयोग करके प्रदर्शित किया जा सकता है।",
+"optE": [
+"Lens",
+"Polaroid",
+"Prism",
+"Mirror"
+],
+"optH": [
+"लेंस",
+"पोलरॉइड",
+"प्रिज्म",
+"दर्पण"
+],
+"ans": 1,
+"solE": "Polarization through a Polaroid proves that light waves oscillate perpendicular to the direction of propagation (transverse waves).",
+"solH": "पोलरॉइड द्वारा ध्रुवण यह सिद्ध करता है कि प्रकाश तरंगें अनुप्रस्थ प्रकृति की होती हैं।"
+},
+{
+"id": 63,
+"eng": "Which among the following best represents the change in society from the Early to the Later Vedic period?",
+"hin": "निम्नलिखित में से कौन प्रारंभिक वैदिक काल से उत्तर वैदिक काल में समाज के परिवर्तन को सर्वोत्तम रूप से दर्शाता है?",
+"optE": [
+"Decline of agriculture and rise in hunting",
+"Emergence of a complex varna hierarchy",
+"End of religious practices and rituals",
+"Shift from settled villages to nomadic life"
+],
+"optH": [
+"कृषि का पतन और शिकार में वृद्धि",
+"एक जटिल वर्ण पदानुक्रम का उदय",
+"धार्मिक प्रथाओं और अनुष्ठानों का अंत",
+"स्थायी गाँवों से खानाबदोश जीवन की ओर बदलाव"
+],
+"ans": 1,
+"solE": "During the Later Vedic period, the four-fold varna system became rigid and hereditary alongside settled agriculture and elaborate sacrifices.",
+"solH": "उत्तर वैदिक काल में चार-स्तरीय वर्ण व्यवस्था अधिक कठोर और जन्म-आधारित हो गई।"
+},
+{
+"id": 64,
+"eng": "One of the winners of the Goldman Environmental Prize 2025, Semia Gharbi, belongs to which place?",
+"hin": "गोल्डमैन पर्यावरण पुरस्कार 2025 की विजेताओं में से एक सेमिया घरबी किस देश से संबंधित हैं?",
+"optE": [
+"Tunisia",
+"Albania",
+"Peru",
+"Mongolia"
+],
+"optH": [
+"ट्यूनीशिया",
+"अल्बानिया",
+"पेरू",
+"मंगोलिया"
+],
+"ans": 0,
+"solE": "Tunisian environmental activist Semia Gharbi won the 2025 Goldman Environmental Prize (Africa) for exposing illegal household waste exports from Italy to Tunisia.",
+"solH": "ट्यूनीशिया की पर्यावरण कार्यकर्ता सेमिया घरबी ने अवैध कचरा आयात के विरुद्ध अभियान के लिए 2025 का गोल्डमैन पर्यावरण पुरस्कार जीता।"
+},
+{
+  "id": 65,
+  "eng": "Who is the author of the 2026 non-fiction book 'The Curious and the Classified: Unearthing Military Myths and Mysteries'?",
+  "hin": "2026 की नॉन-फिक्शन पुस्तक 'द क्यूरियस एंड द क्लासिफाइड: अनअर्थिंग मिलिट्री मिथ्स एंड मिस्ट्रीज़' के लेखक कौन हैं?",
+  "optE": [
+    "Gen Bipin Rawat",
+    "Gen Manoj Mukund Naravane (Retd)",
+    "Gen Dalbir Singh Suhag (Retd)",
+    "Gen Upendra Dwivedi"
+  ],
+  "optH": [
+    "जनरल बिपिन रावत",
+    "जनरल मनोज मुकुंद नरवणे (सेवानिवृत्त)",
+    "जनरल दलबीर सिंह सुहाग (सेवानिवृत्त)",
+    "जनरल उपेंद्र द्विवेदी"
+  ],
+  "ans": 1,
+  "solE": "Former Chief of the Army Staff General Manoj Mukund Naravane (Retd) authored 'The Curious and the Classified: Unearthing Military Myths and Mysteries', published by Rupa Publications in April 2026, exploring lesser-known traditions, folklore, and legends of the Indian Armed Forces.",
+  "solH": "पूर्व थल सेनाध्यक्ष जनरल मनोज मुकुंद नरवणे (सेवानिवृत्त) ने अप्रैल 2026 में रूपा पब्लिकेशंस द्वारा प्रकाशित 'द क्यूरियस एंड द क्लासिफाइड: अनअर्थिंग मिलिट्री मिथ्स एंड मिस्ट्रीज़' लिखी है, जो भारतीय सशस्त्र बलों की कम ज्ञात परंपराओं, लोककथाओं और किंवदंतियों की पड़ताल करती है।"
+},
+{
+"id": 66,
+"eng": "Which combination of SI base units correctly represents the unit of density based on its dimensional formula?",
+"hin": "घनत्व के विमीय सूत्र के आधार पर SI मूल मात्रकों का कौन सा संयोजन घनत्व के मात्रक को सही ढंग से दर्शाता है?",
+"optE": [
+"Gram per litre",
+"Kilogram per metre cubed",
+"Kilogram per litre",
+"Milligram per cubic centimetre"
+],
+"optH": [
+"ग्राम प्रति लीटर",
+"किलोग्राम प्रति घन मीटर",
+"किलोग्राम प्रति लीटर",
+"मिलीग्राम प्रति घन सेंटीमीटर"
+],
+"ans": 1,
+"solE": "Density = Mass / Volume ([M L⁻³]), giving the SI derived unit kg/m³.",
+"solH": "घनत्व = द्रव्यमान / आयतन ([M L⁻³]), जिसका SI मात्रक किलोग्राम प्रति घन मीटर (kg/m³) है।"
+},
+{
+"id": 67,
+"eng": "Which of the following folk music styles belongs to Sikkim?",
+"hin": "निम्नलिखित में से कौन सी लोक संगीत शैली सिक्किम से संबंधित है?",
+"optE": [
+"Bihu songs",
+"Baul",
+"Lepcha",
+"Lavani"
+],
+"optH": [
+"बिहू गीत",
+"बाउल",
+"लेप्चा",
+"लावणी"
+],
+"ans": 2,
+"solE": "Lepcha folk songs belong to Sikkim (Bihu is from Assam, Baul from Bengal, and Lavani from Maharashtra).",
+"solH": "लेप्चा लोक संगीत सिक्किम से संबंधित है (बिहू असम से, बाउल बंगाल से और लावणी महाराष्ट्र से है)।"
+},
+{
+  "id": 68,
+  "eng": "Match List-I (2026 Grand Slam Event) with List-II (Singles Champion) and select the correct answer using the code given below:\n\nList-I (Event)\nA. Australian Open 2026 – Men's Singles\nB. Australian Open 2026 – Women's Singles\nC. French Open 2026 – Men's Singles\nD. French Open 2026 – Women's Singles\n\nList-II (Champion)\n1. Mirra Andreeva\n2. Carlos Alcaraz\n3. Elena Rybakina\n4. Alexander Zverev",
+  "hin": "सूची-I (2026 ग्रैंड स्लैम स्पर्धा) को सूची-II (एकल चैंपियन) से सुमेलित कीजिए और नीचे दिए गए कूट का प्रयोग कर सही उत्तर चुनिए:\n\nसूची-I (स्पर्धा)\nA. ऑस्ट्रेलियन ओपन 2026 – पुरुष एकल\nB. ऑस्ट्रेलियन ओपन 2026 – महिला एकल\nC. फ्रेंच ओपन 2026 – पुरुष एकल\nD. फ्रेंच ओपन 2026 – महिला एकल\n\nसूची-II (चैंपियन)\n1. मीर्रा एंड्रीवा\n2. कार्लोस अल्कराज\n3. एलेना रयबाकिना\n4. अलेक्जेंडर ज्वेरेव",
+  "optE": [
+    "A-2, B-3, C-4, D-1",
+    "A-4, B-1, C-2, D-3",
+    "A-2, B-1, C-4, D-3",
+    "A-3, B-2, C-1, D-4"
+  ],
+  "optH": [
+    "A-2, B-3, C-4, D-1",
+    "A-4, B-1, C-2, D-3",
+    "A-2, B-1, C-4, D-3",
+    "A-3, B-2, C-1, D-4"
+  ],
+  "ans": 0,
+  "solE": "The correct matching is A-2, B-3, C-4, D-1:\n• Australian Open 2026 Men's Singles: Carlos Alcaraz (defeated Novak Djokovic)\n• Australian Open 2026 Women's Singles: Elena Rybakina (defeated Aryna Sabalenka)\n• French Open 2026 Men's Singles: Alexander Zverev (defeated Flavio Cobolli)\n• French Open 2026 Women's Singles: Mirra Andreeva (defeated Maja Chwalińska)",
+  "solH": "सही सुमेलन A-2, B-3, C-4, D-1 है:\n• ऑस्ट्रेलियन ओपन 2026 पुरुष एकल: कार्लोस अल्कराज (नोवाक जोकोविच को हराया)\n• ऑस्ट्रेलियन ओपन 2026 महिला एकल: एलेना रयबाकिना (आर्यना सबालेंका को हराया)\n• फ्रेंच ओपन 2026 पुरुष एकल: अलेक्जेंडर ज्वेरेव (फ्लेवियो कोबोली को हराया)\n• फ्रेंच ओपन 2026 महिला एकल: मीर्रा एंड्रीवा (माजा च्वालिंस्का को हराया)"
+},
+ {
+    "id": 69,
+    "eng": "How many sportspersons were selected for the Major Dhyan Chand Khel Ratna Award in the National Sports Awards 2025 list announced by the Ministry of Youth Affairs & Sports in August 2026?",
+    "hin": "अगस्त 2026 में युवा कार्यक्रम एवं खेल मंत्रालय द्वारा घोषित राष्ट्रीय खेल पुरस्कार 2025 की सूची में मेजर ध्यानचंद खेल रत्न पुरस्कार के लिए कितने खिलाड़ियों का चयन किया गया?",
+    "optE": [
+      "Zero (None)",
+      "One",
+      "Two",
+      "Four"
+    ],
+    "optH": [
+      "शून्य (कोई नहीं)",
+      "एक",
+      "दो",
+      "चार"
+    ],
+    "ans": 0,
+    "solE": "In August 2026, the Ministry of Youth Affairs & Sports announced the National Sports Awards 2025 (conferred in November 2026), where zero sportspersons were selected for the Major Dhyan Chand Khel Ratna Award—the first time since 2014 that the honour was not conferred—while 17 athletes received the Arjuna Award.",
+    "solH": "अगस्त 2026 में युवा कार्यक्रम एवं खेल मंत्रालय द्वारा घोषित राष्ट्रीय खेल पुरस्कार 2025 (नवंबर 2026 में प्रदान किए गए) में मेजर ध्यानचंद खेल रत्न पुरस्कार के लिए किसी भी खिलाड़ी का चयन नहीं किया गया—2014 के बाद यह पहली बार था जब यह सम्मान नहीं दिया गया—जबकि 17 खिलाड़ियों को अर्जुन पुरस्कार मिला।"
+  },
+  {
+    "id": 70,
+    "eng": "With the designation of Sukhna Wetland (Chandigarh) and Sauj Jheel (Uttar Pradesh) in October 2026, what is the total number of Ramsar Sites in India?",
+    "hin": "अक्टूबर 2026 में सुखना वेटलैंड (चंडीगढ़) और सौज झील (उत्तर प्रदेश) को शामिल किए जाने के साथ ही भारत में रामसर स्थलों की कुल संख्या कितनी हो गई है?",
+    "optE": [
+      "96",
+      "100",
+      "103",
+      "105"
+    ],
+    "optH": [
+      "96",
+      "100",
+      "103",
+      "105"
+    ],
+    "ans": 2,
+    "solE": "On October 15, 2026, Sukhna Wetland in Chandigarh (102nd) and Sauj Jheel in Mainpuri, Uttar Pradesh (103rd) were added as Wetlands of International Importance, taking India's total Ramsar Sites to 103 (1st in Asia and 3rd globally).",
+    "solH": "15 अक्टूबर 2026 को चंडीगढ़ की सुखना वेटलैंड (102वें) और मैनपुरी, उत्तर प्रदेश की सौज झील (103वें) को अंतरराष्ट्रीय महत्व के आर्द्रभूमि स्थलों के रूप में जोड़ा गया, जिससे भारत में कुल रामसर स्थलों की संख्या 103 (एशिया में प्रथम और विश्व में तृतीय) हो गई है।"
+  },
+
+{
+"id": 71,
+"eng": "What should come in place of the question mark (?) in the given series based on the English alphabetical order?\nFIN  KNS  PSX  UXC  ?",
+"hin": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई श्रृंखला में प्रश्न चिह्न (?) के स्थान पर क्या आना चाहिए?\nFIN  KNS  PSX  UXC  ?",
+"optE": [
+"ZCH",
+"YSK",
+"JKP",
+"KLM"
+],
+"optH": [
+"ZCH",
+"YSK",
+"JKP",
+"KLM"
+],
+"ans": 0,
+"solE": "Each letter advances by +5 cyclically: U(21)+5 = Z(26), X(24)+5 = C(3), C(3)+5 = H(8), giving ZCH.",
+"solH": "प्रत्येक अक्षर चक्रीय रूप से +5 बढ़ता है: U+5 = Z, X+5 = C, C+5 = H, जिससे ZCH प्राप्त होता है।"
+},
+{
+"id": 72,
+"eng": "Seven people F, G, H, L, M, O and Q are sitting in a row facing north. Only five people sit between G and O. H sits to the immediate left of O. Only one person sits between H and F. Q sits immediately to the left of L. How many people sit between L and O?",
+"hin": "सात व्यक्ति F, G, H, L, M, O और Q उत्तर की ओर मुख करके एक पंक्ति में बैठे हैं। G और O के बीच केवल पाँच व्यक्ति बैठे हैं। H, O के ठीक बाएं बैठा है। H और F के बीच केवल एक व्यक्ति बैठा है। Q, L के ठीक बाएं बैठा है। L और O के बीच कितने व्यक्ति बैठे हैं?",
+"optE": [
+"Two",
+"Four",
+"One",
+"Three"
+],
+"optH": [
+"दो",
+"चार",
+"एक",
+"तीन"
+],
+"ans": 0,
+"solE": "Left to right order: G (1), Q (2), L (3), F (4), M (5), H (6), O (7). Between L (3) and O (7) sit 3 people (F, M, H).",
+"solH": "बाएं से दाएं क्रम: G (1), Q (2), L (3), F (4), M (5), H (6), O (7)। L (3) और O (7) के बीच 3 व्यक्ति (F, M, H) बैठे हैं।"
+},
+{
+"id": 73,
+"eng": "In a certain code language, ‘BIKE’ is coded as ‘4821’ and ‘KITE’ is coded as ‘2146’. What is the code for ‘B’ in the given code language?",
+"hin": "एक निश्चित कूट भाषा में ‘BIKE’ को ‘4821’ और ‘KITE’ को ‘2146’ लिखा जाता है। उसी कूट भाषा में ‘B’ का कूट क्या है?",
+"optE": [
+"8",
+"1",
+"2",
+"4"
+],
+"optH": [
+"8",
+"1",
+"2",
+"4"
+],
+"ans": 0,
+"solE": "Common letters I, K, E match common digits 4, 2, 1. The remaining letter 'B' in BIKE maps to the remaining digit '8'.",
+"solH": "उभयनिष्ठ अक्षर I, K, E के लिए उभयनिष्ठ अंक 4, 2, 1 हैं। BIKE में शेष अक्षर 'B' का कूट '8' है।"
+},
+{
+"id": 74,
+"eng": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does not belong to that group?",
+"hin": "अंग्रेजी वर्णमाला क्रम के आधार पर निम्नलिखित चार में से तीन समान हैं। वह कौन सा है जो इस समूह से संबंधित नहीं है?",
+"optE": [
+"TTV",
+"ZYB",
+"KJM",
+"FEH"
+],
+"optH": [
+"TTV",
+"ZYB",
+"KJM",
+"FEH"
+],
+"ans": 0,
+"solE": "ZYB, KJM, and FEH each follow (-1, +3) cyclically. TTV follows (0, +2).",
+"solH": "ZYB, KJM और FEH चक्रीय रूप से (-1, +3) का पालन करते हैं, जबकि TTV में (0, +2) है।"
+},
+{
+"id": 75,
+"eng": "Refer to the following letter series and answer the question. (Counting to be done from left to right only)\n(Left) R C X Z H M E D F T B S I K A Q Y O W G U (Right)\nHow many such consonants are there, each of which is immediately preceded by a consonant and also immediately followed by a consonant?",
+"hin": "नीचे दी गई अक्षर श्रृंखला में (बाएं से दाएं गिनते हुए) ऐसे कितने व्यंजन हैं जिनके ठीक पहले एक व्यंजन और ठीक बाद भी एक व्यंजन है?\n(Left) R C X Z H M E D F T B S I K A Q Y O W G U (Right)",
+"optE": [
+"9",
+"7",
+"8",
+"10"
+],
+"optH": [
+"9",
+"7",
+"8",
+"10"
+],
+"ans": 1,
+"solE": "Consonant runs: RCXZHΜ (4 middle consonants: C, X, Z, H) and DFTBS (3 middle consonants: F, T, B); QY has only 2 consonants and WG has only 2. Total = 4 + 3 = 7.",
+"solH": "लगातार व्यंजन समूह: RCXZHM (4 मध्य व्यंजन: C, X, Z, H) और DFTBS (3 मध्य व्यंजन: F, T, B)। कुल = 4 + 3 = 7।"
+},
+{
+"id": 76,
+"eng": "Statements:\nSome fishes are watches.\nNo watch is an octopus.\nConclusions:\n(I) Some fishes are octopus.\n(II) Some watches are fishes.",
+"hin": "कथन:\nकुछ मछलियाँ घड़ियाँ हैं।\nकोई भी घड़ी ऑक्टोपस नहीं है।\nनिष्कर्ष:\n(I) कुछ मछलियाँ ऑक्टोपस हैं।\n(II) कुछ घड़ियाँ मछलियाँ हैं।",
+"optE": [
+"Neither conclusion (I) nor (II) follows",
+"Only conclusion (II) follows",
+"Only conclusion (I) follows",
+"Both conclusions (I) and (II) follow"
+],
+"optH": [
+"न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है",
+"केवल निष्कर्ष (II) अनुसरण करता है",
+"केवल निष्कर्ष (I) अनुसरण करता है",
+"निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं"
+],
+"ans": 1,
+"solE": "Conversion of 'Some fishes are watches' directly gives 'Some watches are fishes' (Conclusion II follows). Overlap between fishes and octopus is not guaranteed (Conclusion I does not follow).",
+"solH": "'कुछ मछलियाँ घड़ियाँ हैं' से सीधे 'कुछ घड़ियाँ मछलियाँ हैं' प्राप्त होता है (निष्कर्ष II सही है)। निष्कर्ष I अनिवार्य नहीं है।"
+},
+{
+"id": 77,
+"eng": "All 145 people are standing in a row facing north. Ccd is 24th from the right end while Vks is 26th from the left end. How many people are there between Ccd and Vks?",
+"hin": "145 व्यक्ति उत्तर की ओर मुख करके एक पंक्ति में खड़े हैं। Ccd दाएं छोर से 24वें स्थान पर और Vks बाएं छोर से 26वें स्थान पर है। Ccd और Vks के बीच कितने व्यक्ति हैं?",
+"optE": [
+"92",
+"94",
+"95",
+"98"
+],
+"optH": [
+"92",
+"94",
+"95",
+"98"
+],
+"ans": 2,
+"solE": "Since 26 + 24 = 50 < 145, people between them = 145 - (26 + 24) = 95.",
+"solH": "चूँकि 26 + 24 = 50 < 145, बीच में व्यक्तियों की संख्या = 145 - 50 = 95।"
+},
+{
+"id": 78,
+"eng": "The position(s) of how many letters will remain unchanged if each letter in the word SERVANT is arranged in the alphabetical order?",
+"hin": "यदि शब्द SERVANT के प्रत्येक अक्षर को अंग्रेजी वर्णमाला क्रम में व्यवस्थित किया जाए, तो कितने अक्षरों का स्थान अपरिवर्तित रहेगा?",
+"optE": [
+"3",
+"2",
+"1",
+"0"
+],
+"optH": [
+"3",
+"2",
+"1",
+"0"
+],
+"ans": 1,
+"solE": "Original: S E R V A N T. Alphabetical: A E N R S T V. Only E (2nd position) remains unchanged (1 letter).",
+"solH": "मूल शब्द: S E R V A N T। वर्णमाला क्रम: A E N R S T V। केवल E (दूसरा स्थान) अपरिवर्तित रहता है (1 अक्षर)।"
+},
+{
+"id": 79,
+"eng": "Based on the English alphabetical order, three of the following four letter-cluster pairs are alike in a certain way and thus form a group. Which is the one that does not belong to that group?",
+"hin": "अंग्रेजी वर्णमाला क्रम के आधार पर निम्नलिखित चार अक्षर-समूह युग्मों में से तीन समान हैं। वह कौन सा है जो इस समूह से संबंधित नहीं है?",
+"optE": [
+"FJ-LP",
+"HL-NR",
+"DH-JN",
+"JO-QU"
+],
+"optH": [
+"FJ-LP",
+"HL-NR",
+"DH-JN",
+"JO-QU"
+],
+"ans": 3,
+"solE": "FJ-LP, HL-NR, and DH-JN each shift by (+6, +6). JO-QU shifts by (+7, +6).",
+"solH": "FJ-LP, HL-NR और DH-JN में अंतर (+6, +6) है, जबकि JO-QU में (+7, +6) है।"
+},
+{
+"id": 80,
+"eng": "What should come in place of '?' in the given series based on the English alphabetical order?\nCOV  ERX  GUZ  IXB  ?",
+"hin": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई श्रृंखला में '?' के स्थान पर क्या आना चाहिए?\nCOV  ERX  GUZ  IXB  ?",
+"optE": [
+"LBE",
+"KAD",
+"LAC",
+"MAD"
+],
+"optH": [
+"LBE",
+"KAD",
+"LAC",
+"MAD"
+],
+"ans": 1,
+"solE": "Shifts are (+2, +3, +2) cyclically: I(9)+2 = K(11), X(24)+3 = A(1), B(2)+2 = D(4), giving KAD.",
+"solH": "चक्रीय वृद्धि (+2, +3, +2) है: I+2 = K, X+3 = A, B+2 = D, जिससे KAD प्राप्त होता है।"
+},
+{
+"id": 81,
+"eng": "Select the triad that follows the same pattern as that followed by the two sets of triads given below. Both triads follow the same pattern.\nBATH – HBAT – THBA\nTOYS – STOY – YSTO",
+"hin": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है।\nBATH – HBAT – THBA\nTOYS – STOY – YSTO",
+"optE": [
+"TOMB - OMTB - MTOB",
+"CART - ACTR - CTAR",
+"ABLE - EABL - LEAB",
+"LOVE - OVEL - VELO"
+],
+"optH": [
+"TOMB - OMTB - MTOB",
+"CART - ACTR - CTAR",
+"ABLE - EABL - LEAB",
+"LOVE - OVEL - VELO"
+],
+"ans": 2,
+"solE": "Each step rotates the 4-letter word right by 1 character: ABLE → EABL → LEAB.",
+"solH": "प्रत्येक चरण में शब्द के अक्षर दाईं ओर 1 स्थान घूमते हैं: ABLE → EABL → LEAB।"
+},
+{
+"id": 82,
+"eng": "Select the triad which follows the same pattern as that followed by the two triads given below. Both triads follow the same pattern.\nDF – HJ – LN\nGI – KM – OQ",
+"hin": "उस त्रिक का चयन कीजिए जो नीचे दिए गए दो त्रिकों के समान पैटर्न का अनुसरण करता है।\nDF – HJ – LN\nGI – KM – OQ",
+"optE": [
+"AC – EG – IK",
+"EB – IG – NL",
+"ME – QK – XQ",
+"HI – MP – SU"
+],
+"optH": [
+"AC – EG – IK",
+"EB – IG – NL",
+"ME – QK – XQ",
+"HI – MP – SU"
+],
+"ans": 0,
+"solE": "Each pair has internal gap +2 and advances by (+4, +4) to the next pair: AC → EG → IK.",
+"solH": "प्रत्येक युग्म में आंतरिक अंतर +2 है और अगले युग्म तक (+4, +4) की वृद्धि होती है: AC → EG → IK।"
+},
+{
+"id": 83,
+"eng": "What will come in place of the question mark (?) in the following equation, if ‘+’ and ‘−’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n558 × 31 − 18 ÷ 17 + 321 = ?",
+"hin": "यदि ‘+’ और ‘−’ को तथा ‘×’ और ‘÷’ को आपस में बदल दिया जाए, तो प्रश्न चिह्न (?) के स्थान पर क्या आएगा?\n558 × 31 − 18 ÷ 17 + 321 = ?",
+"optE": [
+"3",
+"33",
+"24",
+"16"
+],
+"optH": [
+"3",
+"33",
+"24",
+"16"
+],
+"ans": 0,
+"solE": "After swapping symbols: 558 ÷ 31 + 18 × 17 - 321 = 18 + 306 - 321 = 3.",
+"solH": "चिह्न बदलने के बाद: 558 ÷ 31 + 18 × 17 - 321 = 18 + 306 - 321 = 3।"
+},
+{
+"id": 84,
+"eng": "Pqr ranked 71st from the bottom and 39th from the top in his class. How many students are there in his class?",
+"hin": "Pqr अपनी कक्षा में नीचे से 71वें और ऊपर से 39वें स्थान पर है। उसकी कक्षा में कुल कितने विद्यार्थी हैं?",
+"optE": [
+"109",
+"113",
+"107",
+"108"
+],
+"optH": [
+"109",
+"113",
+"107",
+"108"
+],
+"ans": 0,
+"solE": "Total students = 71 + 39 - 1 = 109.",
+"solH": "कुल विद्यार्थी = 71 + 39 - 1 = 109।"
+},
+{
+"id": 85,
+"eng": "Seven people H, I, J, K, W, Y and Z are sitting in a row facing north. No one sits to the left of H. Only four people sit between H and I. Only three people sit to the right of W. Z sits to the immediate left of J. Y is not an immediate neighbor of W. How many people sit between Y and W?",
+"hin": "सात व्यक्ति H, I, J, K, W, Y और Z उत्तर की ओर मुख करके एक पंक्ति में बैठे हैं। H के बाएं कोई नहीं बैठा है। H और I के बीच केवल चार व्यक्ति बैठे हैं। W के दाएं केवल तीन व्यक्ति बैठे हैं। Z, J के ठीक बाएं बैठा है। Y, W का निकटतम पड़ोसी नहीं है। Y और W के बीच कितने व्यक्ति बैठे हैं?",
+"optE": [
+"Three",
+"One",
+"Four",
+"Two"
+],
+"optH": [
+"तीन",
+"एक",
+"चार",
+"दो"
+],
+"ans": 3,
+"solE": "Left to right (1 to 7): H = 1, Z = 2, J = 3, W = 4 (three right of W), K = 5, I = 6 (four between H and I), Y = 7 (not adjacent to W). Between W (4) and Y (7) sit two people (K and I).",
+"solH": "बाएं से दाएं क्रम: H (1), Z (2), J (3), W (4), K (5), I (6), Y (7)। W (4) और Y (7) के बीच दो व्यक्ति (K और I) बैठे हैं।"
+},
+{
+"id": 86,
+"eng": "In a certain code language, ‘depth salad road’ is coded as ‘ok oh wc’ and ‘salad shirt rat’ is coded as ‘ut cu oh’. How is ‘salad’ coded in the given language?",
+"hin": "एक निश्चित कूट भाषा में ‘depth salad road’ को ‘ok oh wc’ और ‘salad shirt rat’ को ‘ut cu oh’ लिखा जाता है। इस भाषा में ‘salad’ का कूट क्या है?",
+"optE": [
+"ok",
+"oh",
+"wc",
+"ut"
+],
+"optH": [
+"ok",
+"oh",
+"wc",
+"ut"
+],
+"ans": 1,
+"solE": "The only common word is 'salad' and the only common code token is 'oh'.",
+"solH": "दोनों में एकमात्र उभयनिष्ठ शब्द 'salad' और उभयनिष्ठ कूट 'oh' है।"
+},
+{
+"id": 87,
+"eng": "Based on the alphabetical order, three of the following four are alike in a certain way and thus form a group. Which is the one that does not belong to that group?",
+"hin": "अंग्रेजी वर्णमाला क्रम के आधार पर निम्नलिखित चार में से तीन समान हैं। वह कौन सा है जो इस समूह से संबंधित नहीं है?",
+"optE": [
+"FCZ",
+"TQN",
+"EBY",
+"BZV"
+],
+"optH": [
+"FCZ",
+"TQN",
+"EBY",
+"BZV"
+],
+"ans": 3,
+"solE": "FCZ, TQN, and EBY step backward cyclically by (-3, -3). BZV steps backward by (-2, -4).",
+"solH": "FCZ, TQN और EBY चक्रीय रूप से (-3, -3) घटते हैं, जबकि BZV में (-2, -4) है।"
+},
+{
+"id": 88,
+"eng": "Statements: All ants are wings. No logs are wings.\nConclusion (I): No logs are ants.\nConclusion (II): Some wings are ants.",
+"hin": "कथन: सभी चींटियाँ पंख हैं। कोई भी लट्ठा पंख नहीं है।\nनिष्कर्ष (I): कोई भी लट्ठा चींटी नहीं है।\nनिष्कर्ष (II): कुछ पंख चींटियाँ हैं।",
+"optE": [
+"Both conclusions (I) and (II) follow",
+"Only conclusion (I) follows",
+"Only conclusion (II) follows",
+"Neither conclusion (I) nor (II) follows"
+],
+"optH": [
+"निष्कर्ष (I) और (II) दोनों अनुसरण करते हैं",
+"केवल निष्कर्ष (I) अनुसरण करता है",
+"केवल निष्कर्ष (II) अनुसरण करता है",
+"न तो निष्कर्ष (I) और न ही (II) अनुसरण करता है"
+],
+"ans": 0,
+"solE": "All ants lie inside wings and wings are completely disjoint from logs, so no logs are ants (I) and some wings are ants (II) both follow.",
+"solH": "सभी चींटियाँ पंखों के भीतर हैं और पंख लट्ठों से पूर्णतः अलग हैं, इसलिए दोनों निष्कर्ष अनुसरण करते हैं।"
+},
+{
+"id": 89,
+"eng": "In a certain code language,\nA ÷ B means ‘A is the son of B’,\nA # B means ‘A is the wife of B’,\nA + B means ‘A is the brother of B’ and\nA & B means ‘A is the father of B’.\nHow is S related to H if ‘S ÷ D # R & Y + H’?",
+"hin": "एक निश्चित कूट भाषा में,\nA ÷ B का अर्थ है ‘A, B का पुत्र है’,\nA # B का अर्थ है ‘A, B की पत्नी है’,\nA + B का अर्थ है ‘A, B का भाई है’ और\nA & B का अर्थ है ‘A, B का पिता है’।\nयदि ‘S ÷ D # R & Y + H’ है, तो S का H से क्या संबंध है?",
+"optE": [
+"Father",
+"Son",
+"Husband",
+"Brother"
+],
+"optH": [
+"पिता",
+"पुत्र",
+"पति",
+"भाई"
+],
+"ans": 3,
+"solE": "D is wife of R, and R is father of Y (brother of H), so D and R are parents of Y and H. Since S is the son of D, S is H's brother.",
+"solH": "D, R की पत्नी है और R, Y (H का भाई) का पिता है। S, D का पुत्र है, इसलिए S, H का भाई है।"
+},
+{
+"id": 90,
+"eng": "What will come in place of ‘?’ in the following equation, if ‘+’ and ‘−’ are interchanged and ‘×’ and ‘÷’ are interchanged?\n94 ÷ 5 + 262 − 24 × 6 = ?",
+"hin": "यदि ‘+’ और ‘−’ को तथा ‘×’ और ‘÷’ को आपस में बदल दिया जाए, तो प्रश्न चिह्न ‘?’ के स्थान पर क्या आएगा?\n94 ÷ 5 + 262 − 24 × 6 = ?",
+"optE": [
+"212",
+"209",
+"210",
+"211"
+],
+"optH": [
+"212",
+"209",
+"210",
+"211"
+],
+"ans": 0,
+"solE": "After swapping symbols: 94 × 5 - 262 + 24 ÷ 6 = 470 - 262 + 4 = 212.",
+"solH": "चिह्न बदलने पर: 94 × 5 - 262 + 24 ÷ 6 = 470 - 262 + 4 = 212।"
+},
+{
+"id": 91,
+"eng": "What should come in place of the ‘?’ in the given series?\n15  22 40  67  105  152  ?",
+"hin": "दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए?\n15  22  40  67  105  152  ?",
+"optE": [
+"210",
+"156",
+"165",
+"167"
+],
+"optH": [
+"210",
+"156",
+"165",
+"167"
+],
+"ans": 0,
+"solE": "First differences are +7, +18, +27, +38, +47 (second differences alternate +11 and +9). Adding +11 to 47 gives +58, so 152 + 58 = 210.",
+"solH": "अंतर क्रमशः +7, +18, +27, +38, +47 हैं (द्वितीय अंतर बारी-बारी से +11 और +9)। अगला अंतर 47 + 11 = +58 होगा, अतः 152 + 58 = 210।"
+},
+{
+"id": 92,
+"eng": "Select the set in which the numbers are related in the same way as are the numbers of the following sets.\n18, 200\n17, 189",
+"hin": "उस समुच्चय का चयन कीजिए जिसमें संख्याएँ नीचे दिए गए समुच्चयों के समान संबंधित हैं।\n18, 200\n17, 189",
+"optE": [
+"22, 246",
+"19, 211",
+"16, 176",
+"24, 264"
+],
+"optH": [
+"22, 246",
+"19, 211",
+"16, 176",
+"24, 264"
+],
+"ans": 1,
+"solE": "Pattern is 11n + 2: 18 × 11 + 2 = 200 and 17 × 11 + 2 = 189. For 19: 19 × 11 + 2 = 211.",
+"solH": "पैटर्न 11n + 2 है: 18 × 11 + 2 = 200 और 17 × 11 + 2 = 189। इसी प्रकार 19 × 11 + 2 = 211।"
+},
+{
+"id": 93,
+"eng": "Refer to the following number series and answer the question that follows. Counting to be done from left to right only.\n(Left) 6 4 2 9 3 2 6 8 4 2 8 8 1 6 7 6 5 8 7 5 4 3 4 (Right)\nHow many such odd digits are there, each of which is immediately preceded by an even digit and also immediately followed by an odd digit?",
+"hin": "नीचे दी गई संख्या श्रृंखला में (बाएं से दाएं गिनते हुए) ऐसे कितने विषम अंक हैं जिनके ठीक पहले एक सम अंक और ठीक बाद एक विषम अंक है?\n(Left) 6 4 2 9 3 2 6 8 4 2 8 8 1 6 7 6 5 8 7 5 4 3 4 (Right)",
+"optE": [
+"None",
+"Two",
+"One",
+"Three"
+],
+"optH": [
+"कोई नहीं",
+"दो",
+"एक",
+"तीन"
+],
+"ans": 1,
+"solE": "Look for Even–Odd–Odd triples: (2, 9, 3) and (8, 7, 5). There are two such odd digits (9 and 7).",
+"solH": "सम–विषम–विषम समूह खोजें: (2, 9, 3) और (8, 7, 5)। ऐसे दो विषम अंक (9 और 7) हैं।"
+},
+{
+"id": 94,
+"eng": "What should come in place of ? in the given series based on the English alphabetical order?\nLMO  STV  ZAC  GHJ  ?",
+"hin": "अंग्रेजी वर्णमाला क्रम के आधार पर दी गई श्रृंखला में ? के स्थान पर क्या आना चाहिए?\nLMO  STV  ZAC  GHJ  ?",
+"optE": [
+"NNP",
+"MPQ",
+"NPP",
+"NOQ"
+],
+"optH": [
+"NNP",
+"MPQ",
+"NPP",
+"NOQ"
+],
+"ans": 3,
+"solE": "Each letter advances by +7 cyclically: G(7)+7 = N(14), H(8)+7 = O(15), J(10)+7 = Q(17), giving NOQ.",
+"solH": "प्रत्येक अक्षर चक्रीय रूप से +7 बढ़ता है: G+7 = N, H+7 = O, J+7 = Q, जिससे NOQ प्राप्त होता है।"
+},
+{
+"id": 95,
+"eng": "Select the pair which follows the same pattern as that followed by the two pairs given below. Both pairs follow the same pattern.\nDGD−ADA\nILI−FIF",
+"hin": "उस युग्म का चयन कीजिए जो नीचे दिए गए दो युग्मों के समान पैटर्न का अनुसरण करता है।\nDGD−ADA\nILI−FIF",
+"optE": [
+"ACY−WZW",
+"ADA−WAW",
+"ACY−XAX",
+"ADA−XAX"
+],
+"optH": [
+"ACY−WZW",
+"ADA−WAW",
+"ACY−XAX",
+"ADA−XAX"
+],
+"ans": 3,
+"solE": "Each letter decreases by 3 cyclically: A(1)-3 = X(24), D(4)-3 = A(1), A(1)-3 = X(24), giving ADA−XAX.",
+"solH": "प्रत्येक अक्षर चक्रीय रूप से 3 घटता है: A-3 = X, D-3 = A, A-3 = X, जिससे ADA−XAX बनता है।"
+},
+{
+"id": 96,
+"eng": "X is the mother of F. F is the sister of T. U is the father of K. K is the son of T. How is X related to K?",
+"hin": "X, F की माता है। F, T की बहन है। U, K का पिता है। K, T का पुत्र है। X का K से क्या संबंध है?",
+"optE": [
+"Mother's mother",
+"Mother's sister",
+"Sister",
+"Mother"
+],
+"optH": [
+"नानी (माता की माता)",
+"मौसी",
+"बहन",
+"माता"
+],
+"ans": 0,
+"solE": "Since U is the father of K and K is the son of T, T is K's mother. X is the mother of F and T, so X is K's mother's mother.",
+"solH": "U, K का पिता है और K, T का पुत्र है, इसलिए T, K की माता है। X, T की माता है, अतः X, K की नानी (माता की माता) है।"
+},
+{
+"id": 97,
+"eng": "Mr. Vasu starts from Point A and drives 25 km towards the north. He then takes a left turn, drives 17 km, turns left and drives 9 km. He then takes a right turn, drives 5 km, turns left and drives 20 km. He then takes a left turn and drives 29 km. He takes a final left turn, drives 4 km and stops at Point P. How far (shortest distance) and towards which direction should he drive in order to reach Point A again?",
+"hin": "श्री वासु बिंदु A से चलना शुरू करते हैं और उत्तर की ओर 25 किमी जाते हैं। फिर बाएं मुड़कर 17 किमी, बाएं मुड़कर 9 किमी, दाएं मुड़कर 5 किमी, बाएं मुड़कर 20 किमी, फिर बाएं मुड़कर 29 किमी और अंत में बाएं मुड़कर 4 किमी चलकर बिंदु P पर रुकते हैं। बिंदु A पर वापस पहुँचने के लिए उन्हें कितनी दूरी और किस दिशा में चलना होगा?",
+"optE": [
+"8 km to the north",
+"9 km to the south",
+"10 km to the east",
+"7 km to the west"
+],
+"optH": [
+"8 किमी उत्तर की ओर",
+"9 किमी दक्षिण की ओर",
+"10 किमी पूर्व की ओर",
+"7 किमी पश्चिम की ओर"
+],
+"ans": 3,
+"solE": "From A(0, 0): North 25 → (0, 25); West 17 → (-17, 25); South 9 → (-17, 16); West 5 → (-22, 16); South 20 → (-22, -4); East 29 → (7, -4); North 4 → (7, 0). Point P is 7 km east of A, so drive 7 km west to reach A.",
+"solH": "A(0, 0) से अंतिम स्थिति P = (7, 0) है, अर्थात P बिंदु A से 7 किमी पूर्व में है। अतः वापस A पहुँचने के लिए 7 किमी पश्चिम की ओर चलना होगा।"
+},
+{
+"id": 98,
+"eng": "If 2 is added to each odd digit and 1 is subtracted from each even digit in the number 163742, how many digits will appear more than once in the new number thus formed?",
+"hin": "यदि संख्या 163742 के प्रत्येक विषम अंक में 2 जोड़ा जाए और प्रत्येक सम अंक में से 1 घटाया जाए, तो नई संख्या में कितने अंक एक से अधिक बार आएँगे?",
+"optE": [
+"None",
+"One",
+"Two",
+"Three"
+],
+"optH": [
+"कोई नहीं",
+"एक",
+"दो",
+"तीन"
+],
+"ans": 2,
+"solE": "Transforming 163742 gives 3 5 5 9 3 1. Two digits appear more than once: 3 and 5.",
+"solH": "163742 को बदलने पर नई संख्या 355931 बनती है। इसमें दो अंक (3 और 5) एक से अधिक बार आते हैं।"
+},
+{
+"id": 99,
+"eng": "What should come in place of ‘?’ in the given series?\n111  114  120  129  ?  156",
+"hin": "दी गई श्रृंखला में ‘?’ के स्थान पर क्या आना चाहिए?\n111  114  120  129  ?  156",
+"optE": [
+"151",
+"141",
+"144",
+"148"
+],
+"optH": [
+"151",
+"141",
+"144",
+"148"
+],
+"ans": 1,
+"solE": "Differences increase by 3 each step: +3, +6, +9, +12, +15. Thus 129 + 12 = 141 (and 141 + 15 = 156).",
+"solH": "अंतर प्रत्येक चरण में 3 बढ़ता है: +3, +6, +9, +12, +15। अतः 129 + 12 = 141।"
+},
+{
+"id": 100,
+"eng": "All 165 people are standing in a row facing north. Rt is 134th from the right end while Kl is 18th from the left end. How many people are there between Rt and Kl?",
+"hin": "165 व्यक्ति उत्तर की ओर मुख करके एक पंक्ति में खड़े हैं। Rt दाएं छोर से 134वें स्थान पर और Kl बाएं छोर से 18वें स्थान पर है। Rt और Kl के बीच कितने व्यक्ति हैं?",
+"optE": [
+"12",
+"13",
+"14",
+"16"
+],
+"optH": [
+"12",
+"13",
+"14",
+"16"
+],
+"ans": 1,
+"solE": "Since 18 + 134 = 152 < 165, people between them = 165 - 152 = 13.",
+"solH": "चूँकि 18 + 134 = 152 < 165, उनके बीच व्यक्तियों की संख्या = 165 - 152 = 13।"
+}
+];;
+
+        // --- STATE VARIABLES ---
+        let currentLang = 'eng';
+        let currentQIndex = 0;
+        let timeLeft = 90 * 60; // 20 mins
+        let timerInterval;
+        let mockStarted = false;
+        let mockSubmitted = false;
+
+        // Previous Attempts / History (same localStorage approach as Source.html)
+        let isHistoryMode = false;
+        let activeHistoryAttempt = null;
+        const HISTORY_STORAGE_KEY = 'ExamRojgaar_history';
+        const TEST_DURATION_SECONDS = 90 * 60; //mins
+        
+        // Status tracking: 0: Not Visited, 1: Not Answered, 2: Answered, 3: Marked, 4: Answered & Marked
+        const TOTAL_QUESTIONS = rawData.length;
+
+		let userState = Array(TOTAL_QUESTIONS).fill().map(() => ({
+			status: 0,
+			selectedOption: null,
+			timeSpent: 0
+		}));
+
+        let qStartTime = 0;
+
+        // --- UI NAVIGATION & PROTECTION ---
+        window.addEventListener('beforeunload', function (e) {
+            if (mockStarted && !mockSubmitted) {
+                e.preventDefault();
+                e.returnValue = 'Do you want to leave the test? Progress might be lost.';
+            }
+        });
+
+        function switchScreen(screenId) {
+            document.querySelectorAll('body > div[id$="-screen"], body > div[id$="-gate"]').forEach(el => el.classList.add('hidden'));
+            document.getElementById(screenId).classList.remove('hidden');
+        }
+
+        // Starting-page compatibility helpers (copied UI only; the existing mock engine remains unchanged).
+        function validateAndStart() {
+            const nameInput = document.getElementById('candidate-name');
+            const declaration = document.getElementById('declaration-check');
+            const name = nameInput ? nameInput.value.trim() : '';
+            if (nameInput && !name) {
+                alert('Please enter your Candidate Name to begin.');
+                nameInput.focus();
+                return;
+            }
+            if (declaration && !declaration.checked) {
+                alert('Please read and accept the declaration before beginning.');
+                return;
+            }
+            startCountdown();
+        }
+
+        // ==================== PREVIOUS ATTEMPTS ====================
+        function getHistory() {
+            try {
+                const data = localStorage.getItem(HISTORY_STORAGE_KEY);
+                if (!data || data === 'undefined' || data === 'null') return [];
+                const parsed = JSON.parse(data);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveAttemptToStorage() {
+            if (isHistoryMode) return;
+
+            let correct = 0;
+            let wrong = 0;
+            let attempted = 0;
+            userState.forEach((st, idx) => {
+                if (st.selectedOption !== null) {
+                    attempted++;
+                    if (st.selectedOption === rawData[idx].ans) correct++;
+                    else wrong++;
+                }
+            });
+
+            const marks = (correct * 1) - (wrong * 0.33);
+            const accuracy = attempted > 0 ? Number(((correct / attempted) * 100).toFixed(1)) : 0;
+            const nameEl = document.getElementById('candidate-name');
+
+            const attempt = {
+                id: Date.now(),
+                mockId: 'target-railway-sectional',
+                mockName: (document.getElementById('paper-name-display') || {}).textContent?.trim() || 'Full Test Challenge Series',
+                subject: (document.getElementById('subject-display') || {}).textContent?.trim() || 'Full test Mock',
+                candidateName: nameEl ? nameEl.value.trim() : '',
+                date: (document.getElementById('current-date-display') || {}).textContent?.trim() || new Date().toLocaleDateString('en-GB'),
+                marks: Number(marks.toFixed(2)),
+                accuracy: accuracy,
+                correct: correct,
+                wrong: wrong,
+                skipped: rawData.length - attempted,
+                timeTaken: Math.max(0, TEST_DURATION_SECONDS - timeLeft),
+                answers: JSON.parse(JSON.stringify(userState)),
+                questions: rawData
+            };
+
+            try {
+                const history = getHistory();
+                history.push(attempt);
+                localStorage.setItem(HISTORY_STORAGE_KEY, JSON.stringify(history));
+            } catch (e) {
+                // Keep the test working even if browser storage is unavailable/full.
+            }
+        }
+
+        function openHistoryDashboard() {
+            const history = getHistory();
+            const list = document.getElementById('history-list');
+            if (!list) return;
+
+            if (history.length === 0) {
+                list.innerHTML = `<div class="text-slate-400 text-center py-10 font-medium">No previous attempts found. Start a mock test!</div>`;
+            } else {
+                let html = '';
+                [...history].reverse().forEach((attempt, index) => {
+                    const maxMarks = rawData.length;
+                    const score = Number(attempt.marks || 0).toFixed(2);
+                    const accuracy = Number(attempt.accuracy || 0).toFixed(1);
+                    html += `
+                    <div class="bg-slate-700/50 border border-slate-600 rounded-xl p-5 flex flex-col md:flex-row justify-between items-center gap-4 hover:bg-slate-700 transition">
+                        <div class="text-center md:text-left">
+                            <div class="text-amber-300 font-bold text-lg mb-1">${escapeHistoryText(attempt.mockName || 'Round 1 Challenge Series')} <span class="text-sm font-normal text-amber-200/50">(Attempt #${history.length - index})</span></div>
+                            <div class="text-slate-300 text-sm"><i class="far fa-user"></i> ${escapeHistoryText(attempt.candidateName || 'Aspirant')} &nbsp; <i class="far fa-calendar-alt"></i> ${escapeHistoryText(attempt.date || '')}</div>
+                        </div>
+                        <div class="flex gap-6 text-center">
+                            <div><div class="text-xs text-slate-400 uppercase">Score</div><div class="text-xl font-bold text-sky-400">${score}/${maxMarks}</div></div>
+                            <div><div class="text-xs text-slate-400 uppercase">Accuracy</div><div class="text-xl font-bold text-emerald-400">${accuracy}%</div></div>
+                        </div>
+                        <button onclick="loadHistoryAttempt(${Number(attempt.id)})" class="px-5 py-2 bg-slate-800 border border-amber-500/50 text-amber-300 rounded-lg hover:bg-slate-900 transition">View Analysis</button>
+                    </div>`;
+                });
+                list.innerHTML = html;
+            }
+            document.getElementById('history-modal').classList.remove('hidden');
+        }
+
+        function escapeHistoryText(value) {
+            return String(value).replace(/[&<>"']/g, ch => ({'&':'&amp;','<':'&lt;','>':'&gt;','\"':'&quot;',"'":'&#39;'}[ch]));
+        }
+
+        function closeHistoryDashboard() {
+            document.getElementById('history-modal').classList.add('hidden');
+        }
+
+        function loadHistoryAttempt(id) {
+            const attempt = getHistory().find(a => Number(a.id) === Number(id));
+            if (!attempt) return;
+
+            activeHistoryAttempt = attempt;
+            isHistoryMode = true;
+            mockStarted = false;
+            mockSubmitted = true;
+            currentQIndex = 0;
+            timeLeft = Math.max(0, TEST_DURATION_SECONDS - Number(attempt.timeTaken || 0));
+
+            // Support both the current Target history format and the Source-style answer map.
+            if (Array.isArray(attempt.answers)) {
+                userState = attempt.answers.map(st => ({
+                    status: Number(st.status || 0),
+                    selectedOption: st.selectedOption === null || st.selectedOption === undefined ? null : Number(st.selectedOption),
+                    timeSpent: Number(st.timeSpent || 0)
+                }));
+            } else {
+                userState = Array(rawData.length).fill().map(() => ({ status: 0, selectedOption: null, timeSpent: 0 }));
+            }
+
+            while (userState.length < rawData.length) userState.push({ status: 0, selectedOption: null, timeSpent: 0 });
+            if (userState.length > rawData.length) userState = userState.slice(0, rawData.length);
+
+            closeHistoryDashboard();
+            switchScreen('result-screen');
+            generateResultDashboard();
+
+            const backBtn = document.getElementById('history-result-back');
+            if (backBtn) backBtn.classList.remove('hidden');
+        }
+
+        function returnFromHistory() {
+            isHistoryMode = false;
+            activeHistoryAttempt = null;
+            const backBtn = document.getElementById('history-result-back');
+            if (backBtn) backBtn.classList.add('hidden');
+            switchScreen('home-screen');
+        }
+
+        // ==================== SAVED QUESTIONS ====================
+        const SAVED_QUESTIONS_KEY = 'ExamRojgaar_saved_questions';
+
+        function getSavedQuestions() {
+            try {
+                const data = localStorage.getItem(SAVED_QUESTIONS_KEY);
+                if (!data || data === 'undefined' || data === 'null') return [];
+                const parsed = JSON.parse(data);
+                return Array.isArray(parsed) ? parsed : [];
+            } catch (e) {
+                return [];
+            }
+        }
+
+        function saveSavedQuestions(list) {
+            try {
+                localStorage.setItem(SAVED_QUESTIONS_KEY, JSON.stringify(list));
+            } catch (e) {
+                // Keep the mock usable if browser storage is unavailable/full.
+            }
+        }
+
+        function isQuestionSaved(question) {
+            if (!question) return false;
+            return getSavedQuestions().some(q => String(q.id) === String(question.id));
+        }
+
+        function toggleSaveQuestion() {
+            const currentQ = rawData[currentQIndex];
+            if (!currentQ) return;
+
+            const saved = getSavedQuestions();
+            const index = saved.findIndex(q => String(q.id) === String(currentQ.id));
+
+            if (index >= 0) {
+                saved.splice(index, 1);
+            } else {
+                // Store a copy so later test-state changes cannot corrupt saved questions.
+                saved.push(JSON.parse(JSON.stringify(currentQ)));
+            }
+
+            saveSavedQuestions(saved);
+            renderQuestion();
+        }
+
+        function openSavedQuestionsModal() {
+            renderSavedQuestionsList();
+            document.getElementById('saved-questions-modal').classList.remove('hidden');
+        }
+
+        function closeSavedQuestionsModal() {
+            document.getElementById('saved-questions-modal').classList.add('hidden');
+        }
+
+        function clearAllSavedQuestions() {
+            if (getSavedQuestions().length === 0) return;
+            if (confirm('Are you sure you want to clear all saved questions?')) {
+                try { localStorage.removeItem(SAVED_QUESTIONS_KEY); } catch (e) {}
+                renderSavedQuestionsList();
+                renderQuestion();
+            }
+        }
+
+        function removeSavedQuestion(index) {
+            const saved = getSavedQuestions();
+            if (index < 0 || index >= saved.length) return;
+            saved.splice(index, 1);
+            saveSavedQuestions(saved);
+            renderSavedQuestionsList();
+            renderQuestion();
+        }
+
+        function escapeSavedText(value) {
+            return String(value ?? '').replace(/[&<>\"']/g, ch => ({
+                '&':'&amp;', '<':'&lt;', '>':'&gt;', '\"':'&quot;', "'":'&#39;'
+            }[ch]));
+        }
+
+        function renderSavedQuestionsList() {
+            const container = document.getElementById('saved-questions-list');
+            if (!container) return;
+
+            const saved = getSavedQuestions();
+            if (saved.length === 0) {
+                container.innerHTML = `
+                    <div class="text-slate-400 text-center py-12 font-medium">
+                        <i class="far fa-star text-4xl mb-4 block text-slate-500"></i>
+                        No saved questions found.<br>
+                        <span class="text-sm">Click <b>Save Question</b> (â˜…) while attempting the mock to save questions here.</span>
+                    </div>`;
+                return;
+            }
+
+            let html = '';
+            saved.forEach((q, index) => {
+                const opts = Array.isArray(q.optE) ? q.optE : [];
+                const correct = Number(q.ans);
+                let optionsHtml = '';
+
+                opts.forEach((opt, i) => {
+                    const isCorrect = i === correct;
+                    optionsHtml += `
+                        <div class="p-3 mb-2 rounded border ${isCorrect ? 'bg-emerald-50 border-emerald-300 font-bold text-emerald-800' : 'bg-slate-50 border-slate-200 text-slate-700'} text-sm">
+                            ${String.fromCharCode(65 + i)}) ${escapeSavedText(opt)} ${isCorrect ? '<i class=\"fas fa-check ml-2\"></i>' : ''}
+                        </div>`;
+                });
+
+                const solution = escapeSavedText(q.solE || 'No solution provided.');
+                const hindiQuestion = q.hin ? escapeSavedText(q.hin) : '';
+
+                html += `
+                    <div class="bg-white rounded-xl p-5 shadow-sm border border-slate-200 relative mb-4">
+                        <button onclick="removeSavedQuestion(${index})" class="absolute top-4 right-4 text-slate-400 hover:text-rose-500 transition font-medium text-sm">
+                            <i class="fas fa-trash"></i> Remove
+                        </button>
+                        <div class="text-xs font-bold text-amber-600 mb-2 uppercase tracking-widest pr-20">Saved Question ${index + 1}</div>
+                        <div class="text-slate-800 font-semibold mb-4 text-[15px] whitespace-pre-wrap pr-8">${escapeSavedText(q.eng || '')}</div>
+                        ${hindiQuestion ? `<div class="text-slate-600 text-sm mb-4 whitespace-pre-wrap"><b>Hindi:</b> ${hindiQuestion}</div>` : ''}
+                        <div class="grid grid-cols-1 md:grid-cols-2 gap-x-4">${optionsHtml}</div>
+                        <div class="mt-4 border-t border-slate-100 pt-4">
+                            <div class="text-sm text-slate-600 font-medium bg-slate-50 p-3 rounded leading-relaxed whitespace-pre-line border border-slate-100">
+                                <i class="fas fa-lightbulb text-amber-500 mr-2"></i><b>Solution:</b><br>${solution}
+                            </div>
+                        </div>
+                    </div>`;
+            });
+
+            container.innerHTML = html;
+        }
+
+        function startCountdown() {
+            switchScreen('countdown-screen');
+            let count = 5;
+            const el = document.getElementById('countdown-number');
+            const intv = setInterval(() => {
+                count--;
+                if(count > 0) {
+                    el.innerText = count;
+                } else {
+                    clearInterval(intv);
+                    startMock();
+                }
+            }, 1000);
+        }
+
+        // --- MOCK LOGIC ---
+        function startMock() {
+			mockStarted = true;
+
+			const TOTAL = rawData.length;
+
+			userState = Array(TOTAL).fill().map(() => ({
+				status: 0,
+				selectedOption: null,
+				timeSpent: 0
+			}));
+
+			userState[0].status = 1;
+
+			switchScreen('mock-screen');
+			initPalette();
+			renderQuestion();
+			startTimer();
+			qStartTime = Date.now();
+		}
+
+        function toggleLanguage() {
+            currentLang = document.getElementById('lang-toggle-uni').value;
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = rawData[currentQIndex];
+            const state = userState[currentQIndex];
+            
+            document.getElementById('q-no-display').innerText = currentQIndex + 1;
+            
+            const qTextEl = document.getElementById('question-text');
+            qTextEl.innerText = currentLang === 'eng' ? q.eng : q.hin;
+
+            const opts = currentLang === 'eng' ? q.optE : q.optH;
+            let optionsHTML = '';
+            
+            opts.forEach((optText, i) => {
+                const isSelected = state.selectedOption === i;
+                optionsHTML += `
+                    <div onclick="selectOption(${i})" class="option-row p-3 rounded flex items-center gap-3 ${isSelected ? 'selected' : ''}">
+                        <div class="w-6 h-6 rounded-full border-2 flex items-center justify-center shrink-0 ${isSelected ? 'border-blue-600 bg-blue-600' : 'border-gray-400'}">
+                            ${isSelected ? '<div class="w-2.5 h-2.5 bg-white rounded-full"></div>' : ''}
+                        </div>
+                        <span class="font-medium ${isSelected ? 'text-blue-900' : 'text-slate-700'}">${String.fromCharCode(65 + i)}. ${optText}</span>
+                    </div>
+                `;
+            });
+            document.getElementById('options-container').innerHTML = optionsHTML;
+
+            // Update Save Question button from persistent browser storage.
+            const saveBtn = document.getElementById('save-question-btn');
+            const saveIcon = document.getElementById('save-question-icon');
+            const saveLabel = document.getElementById('save-question-label');
+            const saved = isQuestionSaved(q);
+            if (saveBtn && saveIcon && saveLabel) {
+                saveBtn.className = `px-2.5 py-1.5 text-xs md:text-sm rounded border shadow-sm flex items-center gap-1.5 font-semibold transition ${saved ? 'bg-amber-50 border-amber-300 text-amber-700' : 'bg-white border-gray-300 text-gray-600 hover:bg-amber-50 hover:border-amber-300'}`;
+                saveIcon.className = saved ? 'fas fa-star text-amber-500' : 'far fa-star text-gray-400';
+                saveLabel.innerText = saved ? 'Saved' : 'Save Question';
+            }
+            updatePaletteUI();
+        }
+
+        function selectOption(index) {
+            userState[currentQIndex].selectedOption = index;
+            renderQuestion();
+        }
+
+        function recordTime() {
+            const now = Date.now();
+            userState[currentQIndex].timeSpent += Math.floor((now - qStartTime) / 1000);
+            qStartTime = now;
+        }
+
+        // Action Buttons
+       function saveAndNext() {
+			recordTime();
+
+			const TOTAL = rawData.length;
+
+			if (userState[currentQIndex].selectedOption !== null) {
+				userState[currentQIndex].status = 2; // Answered
+			} else {
+				userState[currentQIndex].status = 1; // Not Answered
+			}
+
+			// If LAST QUESTION â†’ open submit popup
+			if (currentQIndex === TOTAL - 1) {
+				requestSubmit();
+				return;
+			}
+
+			// otherwise move next
+			currentQIndex++;
+			if (userState[currentQIndex].status === 0) {
+				userState[currentQIndex].status = 1;
+			}
+
+			renderQuestion();
+		}
+
+        function markForReview() {
+            recordTime();
+            if (userState[currentQIndex].selectedOption !== null) {
+                userState[currentQIndex].status = 4; // Ans & Marked
+            } else {
+                userState[currentQIndex].status = 3; // Marked
+            }
+            goToNext();
+        }
+
+        function clearResponse() {
+            userState[currentQIndex].selectedOption = null;
+            userState[currentQIndex].status = 1; // Visited but not answered
+            renderQuestion();
+        }
+
+        function goToNext() {
+		    const TOTAL_QUESTIONS = rawData.length;
+
+            if (currentQIndex < TOTAL_QUESTIONS - 1) {
+                currentQIndex++;
+                if (userState[currentQIndex].status === 0) userState[currentQIndex].status = 1;
+                renderQuestion();
+            } else {
+                updatePaletteUI(); // Just update UI if on last question
+            }
+        }
+
+        function jumpToQuestion(index) {
+            recordTime();
+            currentQIndex = index;
+            if (userState[currentQIndex].status === 0) userState[currentQIndex].status = 1;
+            renderQuestion();
+            if(window.innerWidth < 768) {
+                document.getElementById('palette-panel').classList.add('translate-x-full');
+            }
+        }
+
+        // --- PALETTE LOGIC ---
+        function initPalette() {
+            const grid = document.getElementById('question-grid');
+            grid.innerHTML = '';
+            for(let i=0; i< rawData.length; i++) {
+                grid.innerHTML += `<div id="pal-btn-${i}" onclick="jumpToQuestion(${i})" class="palette-btn pal-not-visited">${i+1}</div>`;
+            }
+        }
+
+        function updatePaletteUI() {
+            let counts = [0, 0, 0, 0, 0];
+            for(let i=0; i< rawData.length; i++) {
+                const status = userState[i].status;
+                counts[status]++;
+                const btn = document.getElementById(`pal-btn-${i}`);
+                btn.className = `palette-btn ${i === currentQIndex ? 'pal-active' : ''}`;
+                if(status === 0) btn.classList.add('pal-not-visited');
+                else if(status === 1) btn.classList.add('pal-not-answered');
+                else if(status === 2) btn.classList.add('pal-answered');
+                else if(status === 3) btn.classList.add('pal-marked');
+                else if(status === 4) btn.classList.add('pal-ans-marked');
+            }
+            
+            document.getElementById('cnt-notvis').innerText = counts[0];
+            document.getElementById('cnt-notans').innerText = counts[1];
+            document.getElementById('cnt-ans').innerText = counts[2];
+            document.getElementById('cnt-mark').innerText = counts[3];
+            document.getElementById('cnt-ansmark').innerText = counts[4];
+        }
+
+        function toggleMobilePalette() {
+            document.getElementById('palette-panel').classList.toggle('translate-x-full');
+        }
+
+        // --- TIMER & PSYCHOLOGY ---
+        function startTimer() {
+            const timerElements = document.querySelectorAll('.timer-display');
+            timerInterval = setInterval(() => {
+                timeLeft--;
+                
+                let min = Math.floor(timeLeft / 60);
+                let sec = timeLeft % 60;
+                let timeStr = `${min.toString().padStart(2, '0')}:${sec.toString().padStart(2, '0')}`;
+                
+                timerElements.forEach(el => el.innerText = timeStr);
+
+                // Psychology Feature: Last 3 minutes
+                if (timeLeft === 180) {
+                    playBeep();
+                    showDangerFlash();
+                    timerElements.forEach(el => {
+                        el.parentElement.classList.replace('bg-gray-100', 'bg-red-100');
+                        el.parentElement.classList.replace('border-gray-300', 'border-red-500');
+                        el.parentElement.classList.replace('text-slate-700', 'text-red-600');
+                        let icon = el.parentElement.querySelector('i');
+                        if(icon) icon.classList.replace('text-blue-500', 'text-red-600');
+                    });
+                }
+
+                if (timeLeft <= 0) {
+                    clearInterval(timerInterval);
+                    autoSubmit();
+                }
+            }, 1000);
+        }
+
+        function playBeep() {
+            try {
+                const ctx = new (window.AudioContext || window.webkitAudioContext)();
+                const osc = ctx.createOscillator();
+                const gain = ctx.createGain();
+                osc.connect(gain);
+                gain.connect(ctx.destination);
+                osc.type = 'sine';
+                osc.frequency.value = 800;
+                gain.gain.setValueAtTime(0.5, ctx.currentTime);
+                gain.gain.exponentialRampToValueAtTime(0.01, ctx.currentTime + 1);
+                osc.start();
+                osc.stop(ctx.currentTime + 1);
+            } catch(e) {}
+        }
+
+        function showDangerFlash() {
+            const overlay = document.getElementById('danger-overlay');
+            overlay.style.display = 'block';
+            overlay.style.animation = 'flicker 0.2s 10';
+            setTimeout(() => { overlay.style.display = 'none'; }, 2000);
+        }
+
+        // --- SUBMISSION FLOW ---
+        function requestSubmit() {
+            let answered = userState.filter(s => s.status === 2 || s.status === 4).length;
+            document.getElementById('pop-ans').innerText = answered;
+            document.getElementById('pop-not').innerText = rawData.length - answered;
+            document.getElementById('submit-popup').classList.remove('hidden');
+        }
+
+        function closeSubmitPopup() {
+            document.getElementById('submit-popup').classList.add('hidden');
+        }
+
+        function executeSubmit() {
+            closeSubmitPopup();
+            finalizeTest();
+        }
+
+        function autoSubmit() {
+            alert("Time is over. Your test has been automatically submitted.");
+            finalizeTest();
+        }
+
+        function finalizeTest() {
+					clearInterval(timerInterval);
+					recordTime();
+					mockSubmitted = true;
+
+                    // Store this completed attempt so it appears under "Previous Attempts".
+                    saveAttemptToStorage();
+
+					// Loading state
+					const btn = document.getElementById('final-submit-btn');
+
+					if (btn) {
+						btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Submitting...';
+						}
+
+					setTimeout(() => {
+
+						// Hide popup if open
+							document.getElementById('submit-popup').classList.add('hidden');
+
+							// Directly generate result dashboard
+							generateResultDashboard();
+
+						// Open result screen directly
+							switchScreen('result-screen');
+
+						// Optional end audio
+							playEndAudio();
+
+		}, 500);
+}
+
+        // Called from Telegram Gate
+        function unlockResult() {
+            setTimeout(() => {
+                document.getElementById('telegram-gate').classList.add('hidden');
+                generateResultDashboard();
+                switchScreen('result-screen');
+                playEndAudio();
+            }, 500); // Slight delay to let link open
+        }
+
+        function playEndAudio() {
+            try {
+                // Soft visual flash
+                showDangerFlash();
+                // Audio
+                const msg = new SpeechSynthesisUtterance("Time's up. Thank you for attempting this mock test.");
+                msg.pitch = 1.1;
+                msg.rate = 0.9;
+                window.speechSynthesis.speak(msg);
+            } catch(e) {}
+        }
+
+        // --- MATHEMATICAL RANK ENGINE & ANALYSIS ---
+        function generateResultDashboard() {
+            const historyBack = document.getElementById('history-result-back');
+            if (historyBack) historyBack.classList.toggle('hidden', !isHistoryMode);
+
+            // 1. Calculate Score
+            let correct = 0;
+            let wrong = 0;
+            let attempted = 0;
+			const TOTAL = rawData.length;
+			const MAX_SCORE = TOTAL * 1;
+            
+            userState.forEach((state, idx) => {
+                if (state.selectedOption !== null) {
+                    attempted++;
+                    if (state.selectedOption === rawData[idx].ans) {
+                        correct++;
+                    } else {
+                        wrong++;
+                    }
+                }
+            });
+
+            const score = (correct * 1) - (wrong * 0.33);
+            const accuracy = attempted > 0 ? ((correct / attempted) * 100).toFixed(1) : 0;
+
+            // 2. REAL LEADERBOARD RANK ENGINE
+            // Ranking is calculated from the attempts stored in this browser.
+            // For a true cross-device/all-student rank, replace getHistory() with a shared
+            // database/API (e.g. Supabase/Firebase). This engine deliberately does NOT use
+            // a fake fixed population such as 5,000 users.
+            const currentCandidateEl = document.getElementById('candidate-name');
+            const currentCandidate = (isHistoryMode && activeHistoryAttempt)
+                ? String(activeHistoryAttempt.candidateName || '').trim()
+                : (currentCandidateEl ? String(currentCandidateEl.value || '').trim() : '');
+
+            const currentAttempt = {
+                id: isHistoryMode && activeHistoryAttempt ? activeHistoryAttempt.id : Date.now(),
+                candidateName: currentCandidate || ('Student #' + (isHistoryMode && activeHistoryAttempt ? activeHistoryAttempt.id : Date.now())),
+                marks: Number(score.toFixed(2)),
+                accuracy: Number(accuracy),
+                correct: correct,
+                wrong: wrong,
+                timeTaken: Math.max(0, TEST_DURATION_SECONDS - timeLeft),
+                date: new Date().toISOString()
+            };
+
+            function getLeaderboardEntries() {
+                const history = getHistory();
+                const entries = history.map(a => ({
+                    id: a.id,
+                    candidateName: String(a.candidateName || '').trim(),
+                    marks: Number(a.marks || 0),
+                    accuracy: Number(a.accuracy || 0),
+                    correct: Number(a.correct || 0),
+                    wrong: Number(a.wrong || 0),
+                    timeTaken: Number(a.timeTaken || TEST_DURATION_SECONDS),
+                    date: a.date || ''
+                }));
+
+                // Ensure the attempt being displayed is present even if it has not been saved.
+                if (!entries.some(e => String(e.id) === String(currentAttempt.id))) entries.push(currentAttempt);
+
+                // One leaderboard position per student: if the same named student has multiple
+                // attempts, only their BEST attempt is counted. Blank names are treated as unique.
+                const bestByStudent = new Map();
+                entries.forEach((e, i) => {
+                    const key = e.candidateName
+                        ? 'name:' + e.candidateName.toLowerCase().replace(/\s+/g, ' ')
+                        : 'attempt:' + String(e.id || i);
+                    const old = bestByStudent.get(key);
+                    const better = !old ||
+                        e.marks > old.marks ||
+                        (e.marks === old.marks && e.accuracy > old.accuracy) ||
+                        (e.marks === old.marks && e.accuracy === old.accuracy && e.timeTaken < old.timeTaken);
+                    if (better) bestByStudent.set(key, e);
+                });
+
+                return Array.from(bestByStudent.values()).sort((a,b) => {
+                    if (b.marks !== a.marks) return b.marks - a.marks;
+                    if (b.correct !== a.correct) return b.correct - a.correct;
+                    if (b.accuracy !== a.accuracy) return b.accuracy - a.accuracy;
+                    if (a.timeTaken !== b.timeTaken) return a.timeTaken - b.timeTaken;
+                    return String(a.date).localeCompare(String(b.date));
+                });
+            }
+
+            const leaderboard = getLeaderboardEntries();
+            const targetEntry = (isHistoryMode && activeHistoryAttempt)
+                ? leaderboard.find(e => {
+                    const n1 = String(e.candidateName || '').trim().toLowerCase();
+                    const n2 = String(activeHistoryAttempt.candidateName || '').trim().toLowerCase();
+                    return n1 && n1 === n2;
+                }) || currentAttempt
+                : currentAttempt;
+
+            // Competition rank: students with a higher score occupy earlier positions.
+            // Equal scores receive the same rank (1, 1, 3), which is the standard exam convention.
+            const rank = 1 + leaderboard.filter(e => Number(e.marks) > Number(targetEntry.marks)).length;
+
+            // Percentile = percentage of students scoring below this student's score.
+            const lowerCount = leaderboard.filter(e => Number(e.marks) < Number(targetEntry.marks)).length;
+            const percentile = leaderboard.length <= 1
+                ? 100
+                : Math.max(0, Math.min(100, (lowerCount / (leaderboard.length - 1)) * 100));
+
+            // 3. Update result identity/details from the starting page
+            const paperEl = document.getElementById('paper-name-display');
+            const subjectEl = document.getElementById('subject-display');
+            const startDateEl = document.getElementById('current-date-display');
+            const resultCandidate = isHistoryMode && activeHistoryAttempt
+                ? (activeHistoryAttempt.candidateName || '')
+                : ((document.getElementById('candidate-name') || {}).value || '');
+            document.getElementById('res-paper-name').innerText = isHistoryMode && activeHistoryAttempt && activeHistoryAttempt.mockName ? activeHistoryAttempt.mockName : (paperEl ? paperEl.textContent.trim() : 'Round 1 Challenge Series');
+            document.getElementById('res-subject').innerText = isHistoryMode && activeHistoryAttempt && activeHistoryAttempt.subject ? activeHistoryAttempt.subject : (subjectEl ? subjectEl.textContent.trim() : 'Sectional Mock');
+            document.getElementById('res-candidate-name').innerText = resultCandidate.trim() || 'Aspirant';
+            document.getElementById('res-date').innerText = isHistoryMode && activeHistoryAttempt && activeHistoryAttempt.date ? activeHistoryAttempt.date : (startDateEl ? startDateEl.textContent.trim() : new Date().toLocaleDateString('en-GB'));
+
+            // 4. Update DOM Stats
+			document.getElementById('res-total').innerText = rawData.length;
+            document.getElementById('res-score').innerText = `${score.toFixed(1)} / ${MAX_SCORE}`;
+            document.getElementById('res-attempted').innerText = attempted;
+            document.getElementById('res-correct').innerText = correct;
+            document.getElementById('res-wrong').innerText = wrong;
+            document.getElementById('res-accuracy').innerText = `${accuracy}%`;
+            document.getElementById('res-rank').innerText = rank.toLocaleString();
+            const participantEl = document.getElementById('res-participant-count');
+            if (participantEl) participantEl.innerText = leaderboard.length.toLocaleString();
+            document.getElementById('res-percentile').innerText = `${percentile.toFixed(2)}%`;
+
+            // 4. Psychological Feedback Generator
+            let fbMsg, fbSub, fbColor;
+            if (score >= 40) {
+                fbMsg = "Excellent performance! You are on the path of selection.";
+                fbSub = "Target next mock: Maintain this consistency and aim for 45+.";
+                fbColor = "bg-green-50";
+            } else if (score >= 35) {
+                fbMsg = "Very Good attempt! Selection zone ke paas ho.";
+                fbSub = "Suggest improvement + push for 40+ next time.";
+                fbColor = "bg-blue-50";
+            } else if (score >= 25) {
+                fbMsg = "Decent start but needs solid improvement.";
+                fbSub = "Focus on weak areas and accuracy. Next target: 35+.";
+                fbColor = "bg-yellow-50";
+            } else {
+                fbMsg = "No issue, this is your starting point.";
+                fbSub = "Deeply analyze your mistakes below. Build concepts before speed.";
+                fbColor = "bg-red-50";
+            }
+            
+            document.getElementById('res-feedback-msg').innerText = fbMsg;
+            document.getElementById('res-feedback-sub').innerText = fbSub;
+            document.getElementById('res-feedback-bg').className = `absolute top-0 right-0 w-32 h-32 opacity-20 rounded-bl-full transform translate-x-10 -translate-y-10 ${fbColor}`;
+
+            // 5. Smart Insights
+            let insightsHTML = '';
+            if (wrong > 4 && accuracy > 0) {
+                insightsHTML += `<div class="bg-red-50 p-4 rounded-lg border border-red-100"><div class="font-bold text-red-700 mb-1">Mistake Pattern</div>You are losing heavy marks due to negative scoring. Focus on 100% accuracy rather than blind attempts.</div>`;
+            } else if (attempted < 15) {
+                insightsHTML += `<div class="bg-orange-50 p-4 rounded-lg border border-orange-100"><div class="font-bold text-orange-700 mb-1">Low Attempt Rate</div>Speed is an issue. Skip lengthy questions quickly to scan the whole paper.</div>`;
+            } else {
+                insightsHTML += `<div class="bg-green-50 p-4 rounded-lg border border-green-100"><div class="font-bold text-green-700 mb-1">Good Selection Strategy</div>Your attempt vs accuracy ratio looks stable. Keep hunting for the easiest questions first.</div>`;
+            }
+
+            let maxTime = 0, slowQ = 0;
+            userState.forEach((s, i) => { if(s.timeSpent > maxTime) { maxTime = s.timeSpent; slowQ = i+1; } });
+            if (maxTime > 90) {
+                insightsHTML += `<div class="bg-purple-50 p-4 rounded-lg border border-purple-100"><div class="font-bold text-purple-700 mb-1">Time Trap Detected</div>You wasted too much time (approx ${Math.round(maxTime/60)} mins) on Q${slowQ}. Learn to skip ego-battles.</div>`;
+            } else {
+                insightsHTML += `<div class="bg-blue-50 p-4 rounded-lg border border-blue-100"><div class="font-bold text-blue-700 mb-1">Time Management</div>Time distribution looks decent. Remember the 3-5 sec rule for every question.</div>`;
+            }
+            document.getElementById('res-insights').innerHTML = insightsHTML;
+
+            renderAnalysisList('all');
+        }
+
+        function filterAnalysis(type) {
+            document.querySelectorAll('.an-filter').forEach(btn => {
+                btn.classList.remove('bg-blue-600', 'text-white');
+                btn.classList.add('bg-white', 'text-slate-600');
+            });
+            event.target.classList.add('bg-blue-600', 'text-white');
+            event.target.classList.remove('bg-white', 'text-slate-600');
+            renderAnalysisList(type);
+        }
+
+        function renderAnalysisList(filter) {
+            const container = document.getElementById('analysis-container');
+            let html = '';
+
+            rawData.forEach((q, idx) => {
+                const state = userState[idx];
+                const isAttempted = state.selectedOption !== null;
+                const isCorrect = isAttempted && state.selectedOption === q.ans;
+                
+                if (filter === 'correct' && !isCorrect) return;
+                if (filter === 'wrong' && (!isAttempted || isCorrect)) return;
+                if (filter === 'skipped' && isAttempted) return;
+
+                let badge = '';
+                if (!isAttempted) badge = '<span class="bg-slate-200 text-slate-700 px-3 py-1 rounded-full text-xs font-bold uppercase">Skipped</span>';
+                else if (isCorrect) badge = '<span class="bg-green-100 text-green-700 border border-green-200 px-3 py-1 rounded-full text-xs font-bold uppercase"><i class="fas fa-check mr-1"></i> Correct</span>';
+                else badge = '<span class="bg-red-100 text-red-700 border border-red-200 px-3 py-1 rounded-full text-xs font-bold uppercase"><i class="fas fa-times mr-1"></i> Incorrect</span>';
+
+                let optionsHtml = '';
+                q.optE.forEach((optText, i) => {
+                    let optClass = "border-slate-200 bg-white";
+                    let marker = "";
+                    
+                    if (i === q.ans) {
+                        optClass = "border-green-500 bg-green-50 font-bold text-green-900"; 
+                        marker = '<i class="fas fa-check-circle text-green-500 ml-auto"></i>';
+                    } else if (isAttempted && state.selectedOption === i) {
+                        optClass = "border-red-500 bg-red-50 font-bold text-red-900"; 
+                        marker = '<i class="fas fa-times-circle text-red-500 ml-auto"></i>';
+                    }
+
+                    optionsHtml += `
+                        <div class="p-3 border rounded mb-2 flex items-center ${optClass}">
+                            <span class="mr-3 font-semibold">${String.fromCharCode(65 + i)}.</span> 
+                            <span>${optText}</span>
+                            ${marker}
+                        </div>
+                    `;
+                });
+
+                html += `
+                    <div class="bg-white rounded-xl shadow-sm border border-slate-200 overflow-hidden">
+                        <div class="bg-slate-50 border-b border-slate-200 p-4 flex justify-between items-center">
+                            <span class="font-bold text-slate-800">Question ${idx + 1}</span>
+                            ${badge}
+                        </div>
+                        <div class="p-5">
+                            <div class="mb-6">
+                                <p class="text-slate-800 font-medium mb-3 whitespace-pre-wrap"><span class="font-bold text-blue-600">EN:</span> ${q.eng}</p>
+                                <p class="text-slate-600 font-medium whitespace-pre-wrap"><span class="font-bold text-blue-600">HI:</span> ${q.hin}</p>
+                            </div>
+                            
+                            <div class="mb-6 max-w-3xl">
+                                ${optionsHtml}
+                            </div>
+                            
+                            <div class="mb-6 p-4 bg-slate-50 rounded border border-slate-200 flex flex-wrap gap-4 text-sm">
+                                <div><span class="text-slate-500 font-semibold">Your Answer:</span> <span class="font-bold ${isCorrect ? 'text-green-600' : (isAttempted ? 'text-red-600' : 'text-slate-500')}">${isAttempted ? String.fromCharCode(65 + state.selectedOption) : 'Not Attempted'}</span></div>
+                                <div><span class="text-slate-500 font-semibold">Correct Answer:</span> <span class="font-bold text-green-600">${String.fromCharCode(65 + q.ans)}</span></div>
+                                <div><span class="text-slate-500 font-semibold">Time Spent:</span> <span class="font-bold text-slate-700">${state.timeSpent} sec</span></div>
+                            </div>
+
+                            <div class="bg-blue-50/50 rounded-lg border border-blue-100 p-5 mt-4">
+                                <h4 class="font-bold text-blue-800 flex items-center gap-2 mb-3">
+                                    <i class="fas fa-book-open"></i> Detailed Solution
+                                </h4>
+                                <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                                    <div>
+                                        <div class="text-xs font-bold text-blue-500 mb-2 uppercase tracking-wider">English Explanation</div>
+                                        <div class="text-slate-700 text-sm whitespace-pre-wrap leading-relaxed">${q.solE}</div>
+                                    </div>
+                                    <div>
+                                        <div class="text-xs font-bold text-blue-500 mb-2 uppercase tracking-wider">Hindi Explanation</div>
+                                        <div class="text-slate-700 text-sm whitespace-pre-wrap leading-relaxed">${q.solH}</div>
+                                    </div>
+                                </div>
+                                <div class="mt-4 pt-3 border-t border-blue-200/50 text-center">
+                                    <p class="text-xs font-semibold text-slate-500">For advanced approaches and doubt solving, ask in the <a href="https://t.me/ExamRojgaar" target="_blank" class="text-blue-600 underline">ER-UPDATES Telegram Group</a>.</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                `;
+            });
+
+            container.innerHTML = html;
+        }
+
+        switchScreen('home-screen');
+    </script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            const el = document.getElementById('current-date-display');
+            if (el) {
+                const d = new Date();
+                el.textContent = String(d.getDate()).padStart(2, '0') + '/' +
+                    String(d.getMonth() + 1).padStart(2, '0') + '/' + d.getFullYear();
+            }
+        });
+    </script>
+</body>
+</html>
